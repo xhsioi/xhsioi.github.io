@@ -33,8 +33,16 @@
   </div></header>
   <main id="main">
 <article class="reader">
-  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-25">2025.12.25</time></div><h1>20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 5 分钟阅读</span></div>
+  <header class="post-header">
     
+<div class="panel-art panel-oracle" aria-hidden="true">
+  <img src="/medias/panels/oracle.webp" width="1100" height="600" alt="" fetchpriority="high">
+</div>
+
+    <div class="banner-copy">
+    <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-25">2025.12.25</time></div><h1>20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 5 分钟阅读</span></div>
+    
+    </div>
   </header>
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B"><span class="reading-toc-text">数据集构建流程</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E8%B4%A8%E9%87%8F%E9%AA%8C%E8%AF%81"><span class="reading-toc-text">数据集质量验证</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B%E4%B8%AD%E7%9A%84tricks"><span class="reading-toc-text">实验过程中的tricks</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B%E4%B8%AD%E5%BE%97%E5%88%B0%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">实验过程中得到的结论</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#COT%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="reading-toc-text">COT的作用</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="reading-toc-text">少样本学习的作用</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95%E2%80%94%E2%80%94%E5%AF%B9%E8%A1%A8%E6%A0%BC%E7%90%86%E8%A7%A3%E8%80%8C%E8%A8%80"><span class="reading-toc-text">看法——对表格理解而言</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>

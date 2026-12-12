@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/css/notebook.css">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js" defer></script><script src="/js/companion.js" defer></script>
+  <script src="/js/notebook.js" defer></script><script src="/js/companion.js?v=local1" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -26,7 +26,7 @@
       
     </nav>
     <div class="tools">
-      <button id="music" type="button" aria-label="背景音乐：Colors Flying High" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
+      <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
@@ -225,13 +225,12 @@
     <div><button type="button" id="pet-play">♫ 点歌</button><button type="button" id="pet-move">换边</button><button type="button" id="pet-hide">收起</button></div>
   </div>
 </aside>
-<aside id="jukebox" aria-label="背景音乐" data-track="5iksTXMTh-8" data-local="" hidden>
-  <div class="song-title"><strong>Colors Flying High</strong><button id="music-close" type="button" aria-label="停止并关闭音乐">×</button></div>
-  <div class="song-credit">LYN　/　PERSONA 5 ROYAL</div>
-  <div id="music-source"></div>
-  <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="12"></label><output for="volume">12%</output></div>
+<aside id="jukebox" aria-label="背景音乐" hidden>
+  <div class="song-title"><strong>P5 Style Acid Jazz</strong><button id="music-close" type="button" aria-label="收起播放器">×</button></div>
+  <div class="song-credit">XHSIOI　/　BACKGROUND MUSIC</div>
+  <audio id="music-source" src="/medias/p5_style_acid_jazz_bgm.mp3" loop preload="none"></audio>
+  <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
-  <a href="https://www.youtube.com/watch?v=5iksTXMTh-8" target="_blank" rel="noopener">在 YouTube 打开 ↗</a>
 </aside>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>

@@ -6,7 +6,7 @@
   const menu = byId('pet-menu');
   const music = byId('music');
   const box = byId('jukebox');
-  const source = byId('music-source');
+  const audio = byId('music-source');
   const play = byId('playback');
   const volume = byId('volume');
   const status = byId('music-status');
@@ -72,98 +72,83 @@
     else if (!box.hidden) { closeMusic(); music.focus(); }
   });
 
-  let player, audio, timer, request = 0, playing = false;
-  volume.value = read('volume') ?? '12';
+  // Keep progress per tab: a new page can continue the track without a global playhead.
+  const positionKey = `notebook.position:${audio.getAttribute('src')}`;
+  let enabled = read('bgmPaused') !== 'true';
+  let needsGesture = false;
+  volume.value = read('bgmVolume') ?? volume.defaultValue;
   function setVolume() {
     box.querySelector('output').value = `${volume.value}%`;
-    if (audio) audio.volume = volume.valueAsNumber / 100;
-    player?.setVolume?.(volume.valueAsNumber);
+    audio.volume = volume.valueAsNumber / 100;
+    audio.muted = volume.valueAsNumber === 0;
   }
   setVolume();
-  volume.oninput = () => { setVolume(); save('volume', volume.value); };
-  function update(isPlaying, message = '') {
-    clearTimeout(timer);
-    playing = isPlaying;
+  volume.oninput = () => { setVolume(); save('bgmVolume', volume.value); };
+
+  function update(playing, message = '') {
     companion.classList.toggle('listening', playing);
+    music.classList.toggle('playing', playing && !audio.muted);
     play.textContent = playing ? '暂停' : '播放';
     status.textContent = message;
   }
+  audio.onplaying = () => { needsGesture = false; update(true); };
+  audio.onpause = () => update(false);
+  audio.onvolumechange = () => music.classList.toggle('playing', !audio.paused && !audio.muted);
+  function start() {
+    if (!enabled) return;
+    needsGesture = false;
+    if (audio.error) audio.load();
+    audio.play().catch(error => {
+      if (!enabled || error.name === 'AbortError' || !audio.paused) return;
+      needsGesture = error.name === 'NotAllowedError';
+      update(false, needsGesture ? '轻触页面或按键即可播放。' : '音乐加载失败，点击播放重试。');
+    });
+  }
+  function unlock(event) {
+    if (!needsGesture || !event.isTrusted || event.target.closest?.('#playback, #pet-play')) return;
+    if (event.type === 'keydown' && (event.key === 'Escape' || event.ctrlKey || event.metaKey || event.altKey)) return;
+    start();
+  }
+  document.addEventListener('click', unlock, true);
+  document.addEventListener('keydown', unlock, true);
+  function resume() {
+    enabled = read('bgmPaused') !== 'true';
+    try {
+      const position = Number(sessionStorage.getItem(positionKey));
+      if (position > 0) audio.currentTime = position;
+    } catch {}
+    start();
+  }
+  window.addEventListener('pagehide', () => {
+    if (audio.readyState > 0) {
+      try { sessionStorage.setItem(positionKey, audio.currentTime); } catch {}
+    }
+    audio.pause();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
+  resume();
+
   function closeMusic() {
-    request++;
-    audio?.pause();
-    audio = null;
-    player?.destroy?.();
-    player = null;
-    source.replaceChildren();
-    update(false);
     music.setAttribute('aria-expanded','false');
     box.hidden = true;
   }
   function openMusic() {
     showMenu(false);
-    if (!box.hidden) return;
     music.setAttribute('aria-expanded','true');
     box.hidden = false;
-    const version = ++request;
-    const active = () => version === request;
-    const failed = () => {
-      if (!active()) return;
-      update(false, '无法播放，请重试或在 YouTube 打开。');
-      play.textContent = '重试';
-    };
-    update(false, '正在加载…');
-    timer = setTimeout(failed, 12000);
-    if (box.dataset.local) {
-      audio = new Audio(box.dataset.local);
-      audio.loop = true;
-      setVolume();
-      audio.onplaying = () => active() && update(true);
-      audio.onpause = () => active() && update(false);
-      audio.onerror = failed;
-      audio.play().catch(failed);
-      return;
-    }
-    function ready() {
-      if (!active()) return;
-      const slot = document.createElement('div');
-      source.replaceChildren(slot);
-      player = new YT.Player(slot, {
-        videoId: box.dataset.track, width: '100%', height: 202,
-        playerVars: { playsinline: 1, loop: 1, playlist: box.dataset.track, origin: location.origin },
-        events: {
-          onReady: e => {
-            if (!active()) return;
-            setVolume();
-            update(false, '若未自动播放，请点击播放。');
-            e.target.playVideo();
-          },
-          onStateChange: e => {
-            if (!active()) return;
-            if (e.data === 1) update(true);
-            if (e.data === 2 || e.data === 0) update(false);
-          },
-          onError: failed
-        }
-      });
-    }
-    if (window.YT?.Player) ready();
-    else {
-      window.onYouTubeIframeAPIReady = ready;
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.onerror = failed;
-      document.head.append(tag);
-    }
   }
-  play.onclick = () => {
-    if (play.textContent === '重试') { closeMusic(); openMusic(); return; }
-    if (audio) {
-      if (playing) audio.pause();
-      else audio.play().catch(() => update(false, '音频暂时无法播放。'));
-    } else if (playing) player?.pauseVideo?.();
-    else { setVolume(); player?.playVideo?.(); }
-  };
+  function togglePlayback() {
+    enabled = audio.paused;
+    save('bgmPaused', !enabled);
+    if (enabled) start();
+    else audio.pause();
+  }
+  play.onclick = togglePlayback;
   music.onclick = () => box.hidden ? openMusic() : closeMusic();
   byId('music-close').onclick = () => { closeMusic(); music.focus(); };
-  byId('pet-play').onclick = () => { openMusic(); play.focus(); };
+  byId('pet-play').onclick = () => {
+    openMusic();
+    if (audio.paused) togglePlayback();
+    play.focus();
+  };
 })();

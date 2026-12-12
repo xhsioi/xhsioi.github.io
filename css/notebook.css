@@ -234,12 +234,10 @@ kbd{font:700 12px var(--mono);padding:2px 5px;border:1px solid;border-bottom-wid
 #jukebox strong{font:italic 24px/1.2 var(--display);text-transform:uppercase}
 #jukebox #music-close{font-size:22px;line-height:1.1}
 .song-credit{font:700 12px/1.5 var(--mono);color:var(--deep);margin:3px 0 8px}
-#music-source iframe{display:block;width:100%;height:202px;border:0}
 .music-controls{margin-top:10px}.music-controls label{flex:1;min-width:0;white-space:nowrap}
 #volume{min-width:0;width:100%;accent-color:var(--red)}
-#music-status,#jukebox a{font-size:12px;display:block;margin-top:5px}
-#jukebox a{text-decoration:underline}
-#music[aria-expanded=true]{color:#ff4561}
+#music-status:not(:empty){font-size:12px;display:block;margin-top:5px}
+#music.playing,#music[aria-expanded=true]{color:#ff4561}
 @keyframes swish{to{transform:rotate(18deg)}}
 @keyframes nod{to{transform:rotate(-8deg) translateY(-3px)}}
 @media(prefers-reduced-motion:no-preference){

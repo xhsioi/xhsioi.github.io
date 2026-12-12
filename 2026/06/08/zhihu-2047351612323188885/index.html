@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>RL 面试问题详解 — Infra 部分 · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-06-08">2026.06.08</time></div><h1>RL 面试问题详解 — Infra 部分</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 24 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q1-%E4%B8%8D%E8%80%83%E8%99%91-CPU-offload%EF%BC%8CGRPO-%E8%AE%AD%E7%BB%83%E6%97%B6%E6%98%BE%E5%AD%98%E9%87%8C%E6%9C%89%E5%87%A0%E4%B8%AA%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%80%83%E8%99%91%E4%BA%86%E8%83%BD%E7%9C%81%E5%A4%9A%E5%B0%91%E6%98%BE%E5%AD%98%EF%BC%9F"><span class="reading-toc-text">Q1: 不考虑 CPU offload，GRPO 训练时显存里有几个模型，考虑了能省多少显存？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q2-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86%EF%BC%9AKV-Cache-%E4%BC%A0%E8%BE%93%E4%BC%98%E5%8C%96%E3%80%81%E5%A4%9A%E5%8D%A1%E9%80%9A%E4%BF%A1%E4%BC%98%E5%8C%96%E7%AD%96%E7%95%A5"><span class="reading-toc-text">Q2: 分布式推理：KV Cache 传输优化、多卡通信优化策略</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q3-INT8-%E4%B8%8E-FP8-%E4%BC%98%E5%8A%A3%E5%AF%B9%E6%AF%94%EF%BC%8C%E8%AE%AD%E6%8E%A8%E5%88%86%E5%88%AB%E7%94%A8%E4%BB%80%E4%B9%88%E7%B2%BE%E5%BA%A6"><span class="reading-toc-text">Q3: INT8 与 FP8 优劣对比，训推分别用什么精度</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q4-RL-rollout-%E4%B8%AD%E7%9A%84%E9%95%BF%E5%B0%BE%E9%97%AE%E9%A2%98%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E6%9C%89%E5%93%AA%E4%BA%9B%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%9F"><span class="reading-toc-text">Q4: RL rollout 中的长尾问题是什么，有哪些解决方案？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q5-Continuous-Batching-%E5%9C%A8-RL-%E8%AE%AD%E7%BB%83%E6%97%B6%E4%BC%9A%E6%9C%89%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%EF%BC%8CvLLM-%E5%92%8C-SGLang-%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="reading-toc-text">Q5: Continuous Batching 在 RL 训练时会有什么问题，vLLM 和 SGLang 的区别？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q6-vLLM-SGLang-%E6%80%8E%E4%B9%88%E7%9C%8B%E5%88%A9%E7%94%A8%E7%8E%87%EF%BC%8CKV-Cache-%E5%9C%A8%E8%AE%AD%E7%BB%83%E9%87%8C%E7%9A%84%E5%88%A9%E7%94%A8%E7%8E%87%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9F"><span class="reading-toc-text">Q6: vLLM &#x2F; SGLang 怎么看利用率，KV Cache 在训练里的利用率怎么看？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q7-%E5%A4%9A%E6%9C%BA%E5%A4%9A%E5%8D%A1-RL-%E8%AE%AD%E7%BB%83%E6%97%B6%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%EF%BC%9F"><span class="reading-toc-text">Q7: 多机多卡 RL 训练时如何实现反向传播？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q8-RL-%E8%AE%AD%E7%BB%83%E6%9C%89%E5%93%AA%E4%BA%9B%E5%BC%82%E6%AD%A5%E6%A1%86%E6%9E%B6%EF%BC%8C%E8%A7%A3%E5%86%B3%E4%BA%86%E5%90%8C%E6%AD%A5%E8%AE%AD%E7%BB%83%E7%9A%84%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="reading-toc-text">Q8: RL 训练有哪些异步框架，解决了同步训练的什么问题？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q9-AReaL-%E6%88%96%E5%85%B6%E4%BB%96-partially-rollout-%E6%A1%86%E6%9E%B6%EF%BC%8C%E5%9C%A8-rollout-%E6%97%B6%EF%BC%8C%E4%BC%9A%E4%B8%8D%E4%BC%9A%E4%BF%9D%E5%AD%98%E4%B9%8B%E5%89%8D-policy-%E7%9A%84-KV-cache%EF%BC%9F"><span class="reading-toc-text">Q9: AReaL 或其他 partially rollout 框架，在 rollout 时，会不会保存之前 policy 的 KV cache？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q10-MoE-%E7%9A%84-EP-%E5%AF%B9-throughput-%E7%9A%84%E5%BD%B1%E5%93%8D"><span class="reading-toc-text">Q10: MoE 的 EP 对 throughput 的影响</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q11-Long-context-%E5%9C%BA%E6%99%AF%E4%B8%8B%E7%9A%84-compute-communication-overlap%EF%BC%8CMegatron-%E5%92%8C-FSDP-%E5%90%84%E8%87%AA%E7%9A%84-parallelism"><span class="reading-toc-text">Q11: Long context 场景下的 compute-communication overlap，Megatron 和 FSDP 各自的 parallelism</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q12-%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%A8%A1%E5%BC%8F%E6%80%8E%E4%B9%88%E5%BC%80%EF%BC%8C%E4%BB%80%E4%B9%88%E6%98%AF-batch-invariance%EF%BC%8C%E6%98%AF%E4%BB%80%E4%B9%88%E5%AF%BC%E8%87%B4%E7%9A%84%EF%BC%8C%E6%9C%89%E6%B2%A1%E6%9C%89-atom-add%EF%BC%8Catom-add-%E8%83%BD%E8%A7%A3%E5%86%B3%E5%90%97%EF%BC%9F"><span class="reading-toc-text">Q12: 确定性模式怎么开，什么是 batch invariance，是什么导致的，有没有 atom add，atom add 能解决吗？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q13-AReaL-%E5%92%8C-Slime-%E5%AF%B9-RL-rollout-bottleneck-%E7%9A%84%E7%90%86%E8%A7%A3%E6%9C%89%E4%BB%80%E4%B9%88%E4%B8%8D%E5%90%8C%EF%BC%9F"><span class="reading-toc-text">Q13: AReaL 和 Slime 对 RL rollout bottleneck 的理解有什么不同？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q14-Full-async-staleness-%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%8C%E8%AE%AD%E7%BB%83%E6%97%B6%E5%A4%A7%E6%A6%82%E6%98%AF%E5%A4%9A%E5%B0%91%EF%BC%9F"><span class="reading-toc-text">Q14: Full async staleness 怎么看，训练时大概是多少？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q15-Slime-%E9%87%8C-data-%E6%80%8E%E4%B9%88%E6%B5%81%EF%BC%8CMegatron-%E6%80%8E%E4%B9%88%E7%BB%93%E5%90%88%EF%BC%8Closs-%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F"><span class="reading-toc-text">Q15: Slime 里 data 怎么流，Megatron 怎么结合，loss 怎么算？</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Q16-VeRL-TRL-Unsloth-AReaL-Slime-%E4%BD%A0%E4%BC%9A%E9%80%89%E5%93%AA%E4%B8%AA%EF%BC%9F"><span class="reading-toc-text">Q16: VeRL &#x2F; TRL &#x2F; Unsloth &#x2F; AReaL &#x2F; Slime 你会选哪个？</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/2047351612323188885">知乎专栏</a></p>
+</blockquote>
+<p>参考2026 年 RL 方向面经合集 - sheriyuo的文章 - 知乎</p>
+<p><a href="https://zhuanlan.zhihu.com/p/2046740446353811230">2026 年 RL 方向面经合集</a>，</p>
+<p>解析基于claude code+glm5.1生成，感谢大佬提供的问题~</p>
+<hr>
+<h3 id="Q1-不考虑-CPU-offload，GRPO-训练时显存里有几个模型，考虑了能省多少显存？">Q1: 不考虑 CPU offload，<a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=GRPO&amp;zhida_source=entity">GRPO</a> 训练时显存里有几个模型，考虑了能省多少显存？</h3>
+<p>详细分析</p>
+<p><strong>不考虑 CPU Offload 时</strong>，GRPO 显存中有 <strong>3 个模型</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>是否必须</th>
+<th>参数量占比</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=Actor&amp;zhida_source=entity">Actor</a> (Policy Model)</td>
+<td>必须</td>
+<td>1x</td>
+<td>当前策略，前向+反向</td>
+</tr>
+<tr>
+<td>Reference Model</td>
+<td>必须</td>
+<td>1x</td>
+<td>计算 KL 散度的参考，冻结参数，仅前向</td>
+</tr>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=Reward+Model&amp;zhida_source=entity">Reward Model</a></td>
+<td>必须</td>
+<td>1x</td>
+<td>给 response 打分，冻结参数，仅前向</td>
+</tr>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=Critic&amp;zhida_source=entity">Critic</a> (Value Network)</td>
+<td>不需要</td>
+<td>0x</td>
+<td>GRPO 用组内相对优势替代</td>
+</tr>
+</tbody>
+</table>
+<p>对比 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=PPO&amp;zhida_source=entity">PPO</a> 需要 4 个模型（Actor + Critic + Ref + Reward），GRPO 省掉了 Critic。</p>
+<p>以 7B 模型（BF16）为例：</p>
+<ul>
+<li>单模型参数显存：7B × 2 bytes = 14 GB</li>
+<li>GRPO 总参数显存：3 × 14 GB = <strong>42 GB</strong></li>
+<li>PPO 总参数显存：4 × 14 GB = <strong>56 GB</strong></li>
+</ul>
+<p>还需考虑 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=optimizer+states&amp;zhida_source=entity">optimizer states</a> 和 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=activations&amp;zhida_source=entity">activations</a>：</p>
+<ul>
+<li>Actor 的 optimizer states (AdamW)：7B × (2+2) bytes = 28 GB</li>
+<li>Actor 的 gradients：7B × 2 bytes = 14 GB</li>
+</ul>
+<p><strong>考虑 CPU Offload 后能省多少</strong></p>
+<table>
+<thead>
+<tr>
+<th>Offload 策略</th>
+<th>节省显存 (7B)</th>
+<th>GPU 保留</th>
+<th>延迟代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无 offload</td>
+<td>0</td>
+<td>~84 GB</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Ref+Reward offload</td>
+<td>28 GB</td>
+<td>~56 GB</td>
+<td>rollout 搬运延迟</td>
+</tr>
+<tr>
+<td>+Optimizer offload</td>
+<td>56 GB</td>
+<td>~28 GB</td>
+<td>每步 CPU↔GPU 通信</td>
+</tr>
+<tr>
+<td>全部 offload</td>
+<td>~70 GB</td>
+<td>~14 GB (仅 Actor)</td>
+<td>严重通信瓶颈</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最实用方案</strong>：Ref+Reward offload + Optimizer offload，总共可省约 <strong>64% 的显存</strong>（从 84GB 降到 30GB），通过 layer-wise offload 和通信-计算 overlap 缓解延迟。</p>
+<p>面试精简回答</p>
+<p>不考虑 CPU offload，GRPO 显存中有 <strong>3 个模型</strong>：Actor、Reference Model、Reward Model（相比 PPO 省掉了 Critic）。以 7B BF16 为例，纯参数占 42GB，加上 optimizer 和梯度约 84GB。考虑 CPU offload 后，最实用方案是将 Ref 和 Reward offload 到 CPU（省 28GB），同时 optimizer states 也 offload（再省 28GB），总共可省约 <strong>64% 的显存</strong>，代价是 CPU↔GPU 搬运延迟，可通过 layer-wise offload 和通信-计算 overlap 缓解。</p>
+<hr>
+<h3 id="Q2-分布式推理：KV-Cache-传输优化、多卡通信优化策略">Q2: 分布式推理：KV Cache 传输优化、多卡通信优化策略</h3>
+<p>详细分析</p>
+<p><strong>1. KV Cache 通信优化</strong></p>
+<p><strong>Sequence Parallelism / <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=Ring+Attention&amp;zhida_source=entity">Ring Attention</a></strong></p>
+<p>将序列维度切分到多卡，通过环形 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=P2P&amp;zhida_source=entity">P2P</a> 通信完成 attention 计算，通信量从 O(N²) 降到 O(N²/TP)，与计算 overlap。</p>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=Prefix+Caching&amp;zhida_source=entity">Prefix Caching</a></strong></p>
+<p>系统 prompt 部分的 KV cache 在请求间共享。RL 中同一 prompt 被多次采样，prompt KV 可完全复用。</p>
+<p><strong>KV Cache 量化</strong></p>
+<p>FP8/INT8 量化 KV cache：显存占用和传输带宽减半，对 perplexity 影响可忽略。</p>
+<p><strong>PagedAttention (<a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=vLLM&amp;zhida_source=entity">vLLM</a>)</strong></p>
+<p>KV cache 按 block 管理（类似虚拟内存分页），消除内部碎片，支持 COW 跨请求共享。</p>
+<p><strong>2. 多卡通信优化</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>通信原语</th>
+<th>通信量</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准 TP</td>
+<td>AllReduce</td>
+<td>O(b×s×h) × 2</td>
+<td>单机内</td>
+</tr>
+<tr>
+<td>Sequence Parallel</td>
+<td>AllGather + ReduceScatter</td>
+<td>O(b×s×h/TP) × 2</td>
+<td>单机内</td>
+</tr>
+<tr>
+<td>Ring Attention</td>
+<td>P2P 通信</td>
+<td>O(b×s×h/TP) × TP步</td>
+<td>超长序列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>跨节点</strong>：节点内 NVLink + SP 减少通信量，节点间 IB + 通信计算 overlap 隐藏延迟。推理场景可采用 Prefill/Decode 分离架构。</p>
+<p>面试精简回答</p>
+<p>KV Cache 传输优化的核心策略包括：(1) Sequence Parallelism/Ring Attention 将序列维度切分到多卡，通过环形 P2P 通信替代 AllReduce，通信量从 O(N²) 降至 O(N²/TP)；(2) Prefix Caching 复用共享 prompt 的 KV cache，对 RL 场景同一 prompt 多次采样尤为有效；(3) KV Cache 量化（FP8/INT8）将存储和传输带宽减半。多卡通信方面，节点内用 NVLink + SP 减少通信量，节点间用 IB + 通信计算 overlap，推理可采用 Prefill/Decode 分离架构。</p>
+<hr>
+<h3 id="Q3-INT8-与-FP8-优劣对比，训推分别用什么精度">Q3: INT8 与 FP8 优劣对比，训推分别用什么精度</h3>
+<p>详细分析</p>
+<p><strong>1. FP8 vs INT8 核心区别</strong></p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>指数位</th>
+<th>尾数位</th>
+<th>动态范围</th>
+<th>量化方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP8 E4M3</td>
+<td>4</td>
+<td>3</td>
+<td>±448</td>
+<td>浮点（非均匀）</td>
+</tr>
+<tr>
+<td>FP8 E5M2</td>
+<td>5</td>
+<td>2</td>
+<td>±57344</td>
+<td>浮点（非均匀）</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>-</td>
+<td>7</td>
+<td>[-128, 127]</td>
+<td>均匀量化</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>FP8</strong> 天然适配非均匀分布，对 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=outlier&amp;zhida_source=entity">outlier</a> 更鲁棒</li>
+<li><strong>INT8</strong> 对 outlier 敏感，需 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=SmoothQuant&amp;zhida_source=entity">SmoothQuant</a> 等预处理</li>
+</ul>
+<p><strong>2. 训练精度推荐</strong></p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>推荐精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前向（权重/激活）</td>
+<td>BF16 / FP8 E4M3</td>
+</tr>
+<tr>
+<td>反向（梯度）</td>
+<td>BF16 / FP8 E5M2</td>
+</tr>
+<tr>
+<td>Optimizer States</td>
+<td>FP32</td>
+</tr>
+<tr>
+<td>梯度累积</td>
+<td>FP32</td>
+</tr>
+</tbody>
+</table>
+<p>FP8 训练需要 <strong>delayed scaling</strong> 技术（用上一步的 max 值 scale 当前步），部分敏感层（embedding、lm_head）保持 BF16。</p>
+<p><strong>3. 推理精度推荐</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W8A16</td>
+<td>INT8 或 FP8 E4M3</td>
+</tr>
+<tr>
+<td>W8A8</td>
+<td>FP8 E4M3（对激活 outlier 更鲁棒）</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>FP8 E5M2</td>
+</tr>
+<tr>
+<td>A100 等旧硬件</td>
+<td>INT8 + SmoothQuant/GPTQ</td>
+</tr>
+<tr>
+<td>H100/MI300X</td>
+<td>FP8（2x 吞吐提升）</td>
+</tr>
+</tbody>
+</table>
+<p>面试精简回答</p>
+<p>FP8 是浮点格式（E4M3 精度优先，E5M2 范围优先），天然适配 LLM 非均匀分布，对 outlier 更鲁棒；INT8 是均匀量化，对 outlier 敏感但工具链成熟。训练推荐 BF16 为主、选择性使用 FP8（前向 E4M3、梯度 E5M2、optimizer 保持 FP32），需要 delayed scaling。推理推荐 FP8 W8A8（H100 上有 2x 吞吐提升），A100 上用 INT8 + SmoothQuant/GPTQ，KV Cache 量化推荐 FP8 E5M2。</p>
+<hr>
+<h3 id="Q4-RL-rollout-中的长尾问题是什么，有哪些解决方案？">Q4: RL rollout 中的长尾问题是什么，有哪些解决方案？</h3>
+<p>详细分析</p>
+<p><strong>长尾问题</strong>：不同 prompt 生成的 response 长度差异极大（可达 100 倍），导致：</p>
+<ol>
+<li><strong>推理效率</strong>：短请求被长请求阻塞，GPU 利用率极低</li>
+<li><strong>训练效率</strong>：Padded batch 大量 padding tokens 浪费算力（可超 75%）</li>
+<li><strong>训练稳定性</strong>：超长 response 质量差、reward 噪声大</li>
+</ol>
+<p><strong>解决方案</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>原理</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequence Packing</td>
+<td>多个短序列 pack 到同一 slot，用 cu_seqlens 做 variable-length attention</td>
+<td>消除 padding，利用率接近 100%</td>
+</tr>
+<tr>
+<td>长度分桶调度</td>
+<td>相近长度的 prompt 组 batch</td>
+<td>减少 padding 浪费</td>
+</tr>
+<tr>
+<td>分离式 Rollout</td>
+<td>长短序列分配不同 worker</td>
+<td>避免互相阻塞</td>
+</tr>
+<tr>
+<td>软截断+长度惩罚</td>
+<td>超长 response 加 reward 惩罚</td>
+<td>防止冗长输出</td>
+</tr>
+<tr>
+<td>自适应 group size</td>
+<td>长 prompt 减少采样数</td>
+<td>均衡计算量</td>
+</tr>
+</tbody>
+</table>
+<p>面试精简回答</p>
+<p>RL rollout 的长尾问题指不同 prompt 生成的 response 长度差异极大，导致：(1) batch 内短请求被长请求阻塞；(2) 训练时大量 padding 浪费算力（可超 75%）；(3) 超长 response 质量差、reward 噪声大。核心解决方案包括 Sequence Packing（cu_seqlens 做 variable-length attention，消除 padding）、长度分桶调度、分离式 Rollout、软截断+长度惩罚、自适应 group size。</p>
+<hr>
+<h3 id="Q5-Continuous-Batching-在-RL-训练时会有什么问题，vLLM-和-SGLang-的区别？">Q5: Continuous Batching 在 RL 训练时会有什么问题，vLLM 和 SGLang 的区别？</h3>
+<p>详细分析</p>
+<p><strong>Continuous Batching 在 RL 中的四个核心问题</strong>：</p>
+<ol>
+<li><strong>KV Cache 生命周期冲突</strong>：RL 需要 KV cache 留到后续 KL/reward 计算，但 continuous batching 用完即释放</li>
+<li><strong>组完整性</strong>：GRPO 需要同一 prompt 的所有 response 同时完成才能计算组内优势，与”不等”理念矛盾</li>
+<li><strong>Prefix cache 驱逐</strong>：LRU 可能在请求间隙驱逐 prompt KV cache</li>
+<li><strong>权重同步</strong>：正在生成的请求用旧权重，新请求用新权重，违反 on-policy 假设</li>
+</ol>
+<p><strong>vLLM vs SGLang 核心区别</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>vLLM</th>
+<th>SGLang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KV Cache 管理</td>
+<td>PagedAttention (block-level 虚拟内存)</td>
+<td><a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=RadixAttention&amp;zhida_source=entity">RadixAttention</a> (前缀树的 KV cache 共享)</td>
+</tr>
+<tr>
+<td>Prefix Caching</td>
+<td>automatic_prefix_caching (COW)</td>
+<td>原生基于 radix tree 的 prefix 复用</td>
+</tr>
+<tr>
+<td>权重更新</td>
+<td>需要重启或 hack</td>
+<td>原生 update_weights API</td>
+</tr>
+<tr>
+<td>RL 集成</td>
+<td>OpenRLHF 等使用</td>
+<td>VeRL 等使用</td>
+</tr>
+<tr>
+<td>RL 场景性能</td>
+<td>基准</td>
+<td>比vLLM 快 20-40%</td>
+</tr>
+</tbody>
+</table>
+<p>RadixAttention 在 RL 场景的优势：同一 prompt 采样 G 个 response 时，所有请求直接共享 radix tree 中的 prompt 节点，比 vLLM 的 COW 机制更高效。</p>
+<p>面试精简回答</p>
+<p>Continuous batching 在 RL 训练中面临四个核心问题：(1) KV cache 生命周期冲突——RL 需要保留 KV cache 到后续计算，但 continuous <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=3&amp;q=batching&amp;zhida_source=entity">batching</a> 用完即释放；(2) GRPO 需要组完整性，与”不等”矛盾；(3) Prefix cache 可能被驱逐；(4) 权重同步违反 on-policy 假设。vLLM 用 PagedAttention + COW 做 prefix 复用，SGLang 用 RadixAttention（前缀树组织 KV cache）天然更高效，且原生支持 <code>update_weights</code> API，对 RL 训练更友好，实测在 RL rollout 场景比 vLLM 快 20-40%。</p>
+<hr>
+<h3 id="Q6-vLLM-SGLang-怎么看利用率，KV-Cache-在训练里的利用率怎么看？">Q6: vLLM / SGLang 怎么看利用率，KV Cache 在训练里的利用率怎么看？</h3>
+<p>详细分析</p>
+<p><strong>1. vLLM/SGLang 的利用率指标</strong></p>
+<p>通过 Prometheus metrics 查看，核心指标：</p>
+<ul>
+<li><code>gpu_cache_usage_perc</code>：KV cache 使用率（理想 70-90%）</li>
+<li><code>num_preemptions</code>：抢占次数（应为 0）</li>
+<li><code>num_requests_running/waiting</code>：请求状态</li>
+<li>SGLang 额外有 Radix Tree 命中率</li>
+</ul>
+<p><strong>诊断逻辑</strong>：</p>
+<ul>
+<li>Cache usage &lt; 50% → 增加并发</li>
+<li>Preemption &gt; 0 → 增大 cache 容量或启用量化/prefix caching</li>
+<li>Compute &lt; 50% → memory-bound，增加 batch size</li>
+</ul>
+<p><strong>2. RL 训练中的 KV Cache 利用率</strong></p>
+<p>RL 的三阶段不平衡：</p>
+<ul>
+<li>Rollout：需要 KV cache</li>
+<li>Ref Logprob：需要 KV cache（如果复用 rollout 的 KV → 利用率高）</li>
+<li>Training：<strong>不需要</strong> KV cache（GPU 内存浪费）</li>
+</ul>
+<p>综合利用率 = 按时间加权各阶段 KV 使用率</p>
+<p><strong>优化方向</strong>：</p>
+<ol>
+<li>Disaggregated 架构分离 rollout/training GPU</li>
+<li>动态内存池让 KV cache 和 activation memory 复用同一块显存</li>
+<li>Sequence packing 减少 padding 浪费</li>
+<li>SGLang 的 RadixAttention 在 RL 场景通过前缀复用提升 KV cache 有效利用率</li>
+</ol>
+<p>面试精简回答</p>
+<p>vLLM/SGLang 的利用率主要通过 Prometheus metrics 查看，核心指标是 <code>gpu_cache_usage_perc</code>（KV cache 使用率，理想 70-90%）和 <code>num_preemptions</code>。RL 训练中 KV cache 利用率的问题在于三阶段不平衡——rollout 阶段需要 KV cache，training 阶段完全不需要。优化方向：Disaggregated 架构分离 rollout/training GPU、动态内存池让 KV cache 和 activation memory 复用、Sequence packing、SGLang 的 RadixAttention 通过前缀复用提升有效利用率。</p>
+<hr>
+<h3 id="Q7-多机多卡-RL-训练时如何实现反向传播？">Q7: 多机多卡 RL 训练时如何实现反向传播？</h3>
+<p>详细分析</p>
+<p><strong>核心原则</strong>：只有 Actor 做反向传播，其他模型（Ref、Reward）仅前向。</p>
+<p><strong>典型架构</strong>：TP 放节点内（利用 NVLink 高带宽做 AllReduce）、DP 放节点间（仅梯度同步，通信量小）</p>
+<p><strong>ZeRO-3 下的反向传播</strong>：</p>
+<ol>
+<li>前向：AllGather 获取完整参数 → 计算 → 释放</li>
+<li>反向：AllGather 参数 → 计算梯度 → ReduceScatter 梯度 → 释放参数</li>
+<li>Optimizer step：更新本地分片</li>
+</ol>
+<p><strong>权重同步的挑战</strong>（rollout engine vs training engine）：</p>
+<ul>
+<li>OpenRLHF：通过 NCCL Broadcast 或 checkpoint 加载同步</li>
+<li>Verl：GPU 共置（co-locate）+ 显存直接拷贝，更高效</li>
+</ul>
+<p><strong>TP 下的反向传播通信</strong>：</p>
+<ul>
+<li>前向 1 次 AllReduce</li>
+<li>反向 1 次 ReduceScatter</li>
+<li>权重梯度在每个 TP rank 上相同，只需一个 rank 做 optimizer step</li>
+</ul>
+<p>面试精简回答</p>
+<p>多机多卡 RL 反向传播的核心是只有 Actor 做反向传播。典型架构是 TP 放节点内、DP 放节点间。ZeRO-3 下前向 AllGather 获取参数、反向 AllGather 参数 + ReduceScatter 梯度。RL 特有的挑战是 rollout engine 和 training engine 的权重同步——OpenRLHF 通过 NCCL Broadcast 或 checkpoint 加载，Verl 通过 GPU 共置 + 显存直接拷贝实现更高效的同步，并用时分复用解决 rollout 和 training 的显存竞争。</p>
+<hr>
+<h3 id="Q8-RL-训练有哪些异步框架，解决了同步训练的什么问题？">Q8: RL 训练有哪些异步框架，解决了同步训练的什么问题？</h3>
+<p>详细分析</p>
+<p><strong>同步训练的问题</strong>：GPU 利用率仅 30-50%，大量 GPU 闲置，阶段间必须等待。</p>
+<p><strong>异步框架对比</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>核心设计</th>
+<th>GPU 利用率</th>
+<th>Staleness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRLHF (半异步)</td>
+<td>Ray Actor 将不同模型独立部署，Reward 和 Ref 并行</td>
+<td>50-70%</td>
+<td>~0</td>
+</tr>
+<tr>
+<td>Verl (全异步+共置)</td>
+<td>Rollout 和 Training 共享 GPU 时分复用，权重同步零开销</td>
+<td>80-95%</td>
+<td>1-2 steps</td>
+</tr>
+<tr>
+<td>AReaL (完全异步)</td>
+<td>Producer-Consumer 模式，通过 Replay Buffer 连接</td>
+<td>85-95%</td>
+<td>3-15 steps</td>
+</tr>
+<tr>
+<td>GRPO 异步变体</td>
+<td>天然友好（无 Critic、组内相对优势对 off-policy 更鲁棒）</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p><strong>异步训练的稳定性处理</strong>：</p>
+<ul>
+<li>重要性采样修正</li>
+<li>限制滞后步数 K（经验值 K=1-4）</li>
+<li>V-trace 修正（来自 IMPALA）</li>
+<li>GRPO 的组内相对优势对 staleness 更鲁棒</li>
+</ul>
+<p><strong>实际性能</strong>（7B 模型，32 GPUs）：</p>
+<ul>
+<li>同步：Step time ~300s, GPU utilization ~40%</li>
+<li>全异步(Verl)：Step time ~150s, GPU utilization ~85%</li>
+<li>完全异步(AReaL)：Step time ~120s, GPU utilization ~90%</li>
+</ul>
+<p>面试精简回答</p>
+<p>RL 异步框架主要包括：OpenRLHF（半异步，Ray Actor 部署，Reward/Ref 并行但阶段间仍同步）；Verl（全异步+共置，Rollout/Training 共享 GPU 时分复用，GPU 利用率从 40% 提升到 85%）；AReaL（完全异步，Producer-Consumer 模式，但需处理 staleness）。异步训练解决的核心问题是同步训练中 GPU 严重闲置和阶段间流水线气泡，全异步可提升到 85-95% 利用率，代价是需要处理 off-policy 带来的训练稳定性问题。</p>
+<hr>
+<h3 id="Q9-AReaL-或其他-partially-rollout-框架，在-rollout-时，会不会保存之前-policy-的-KV-cache？">Q9: AReaL 或其他 partially rollout 框架，在 rollout 时，会不会保存之前 policy 的 KV cache？</h3>
+<p>详细分析</p>
+<p><strong>区分两个层面</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>层面</th>
+<th>是否保存 KV Cache</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一 segment 内的自回归生成</td>
+<td>是</td>
+<td>标准自回归优化，复用 KV Cache</td>
+</tr>
+<tr>
+<td>跨 policy version 的 segment</td>
+<td>通常不保存</td>
+<td>KV Cache 与模型权重绑定，不同 policy 的 KV 值不兼容</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么跨 policy 的 KV Cache 不能直接复用？</strong></p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><msub><mi>W</mi><mi>K</mi></msub><mo>⋅</mo><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">K_t = W_K \cdot x_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>, <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><msub><mi>W</mi><mi>V</mi></msub><mo>⋅</mo><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">V_t = W_V \cdot x_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>。当 policy 更新后 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>K</mi></msub><mi mathvariant="normal">/</mi><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">W_K/W_V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 已变，用旧 KV 与新 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">W_Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">Q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 做注意力计算在数学上不正确。</p>
+<p><strong>AReaL 的实际做法</strong>：每次 policy 更新后需要清空 KV Cache 并重新 prefill，这是 async RL 系统 throughput 的一个重要 overhead。</p>
+<p><strong>理论上的近似方案</strong>（但实践中很少用）：假设 policy 更新很小，<a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=2&amp;q=KV+%E5%80%BC&amp;zhida_source=entity">KV 值</a>变化不大，可近似复用。但误差不可控。LoRA 场景下可部分复用 base model 的 KV Cache。</p>
+<p>面试精简回答</p>
+<p>在 AReaL 等 partial rollout 框架中，<strong>同一 segment 内会正常复用 KV Cache</strong>，但<strong>跨 policy version 的 KV Cache 不会保存和复用</strong>。原因是 KV Cache 与模型权重严格绑定（<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><msub><mi>W</mi><mi>K</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">K=W_Kx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span></eq>, <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>W</mi><mi>V</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">V=W_Vx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span></eq>），policy 更新后 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>K</mi></msub><mi mathvariant="normal">/</mi><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">W_K/W_V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 已变，旧 KV 与新 Q 做注意力计算在数学上不正确。因此每次 policy 更新后需要清空 KV Cache 并重新 prefill，这也是 async RL 系统 throughput 的一个重要 overhead 来源。</p>
+<hr>
+<h3 id="Q10-MoE-的-EP-对-throughput-的影响">Q10: MoE 的 EP 对 throughput 的影响</h3>
+<p>详细分析</p>
+<p><strong>EP 引入的通信模式</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>通信操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispatch</td>
+<td>All-to-All (发送)</td>
+<td>Token 发送到持有目标 Expert 的 GPU</td>
+</tr>
+<tr>
+<td>Expert Compute</td>
+<td>本地计算</td>
+<td>各 GPU 在本地 Expert 上做 FFN</td>
+</tr>
+<tr>
+<td>Combine</td>
+<td>All-to-All (接收)</td>
+<td>Expert 输出发回原始 GPU</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键 <a href="https://zhida.zhihu.com/search?content_id=276479081&amp;content_type=Article&amp;match_order=1&amp;q=tradeoff&amp;zhida_source=entity">tradeoff</a></strong>：</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>EP_size</mtext><mo>↑</mo><mo>⇒</mo><mtext>计算时间</mtext><mo>↓</mo><mo separator="true">,</mo><mtext>通信时间</mtext><mo>↑</mo></mrow><annotation encoding="application/x-tex">\text{EP\_size} \uparrow \Rightarrow \text{计算时间} \downarrow, \text{通信时间} \uparrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">EP_size</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↑⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord cjk_fallback">计算时间</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↓</span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">通信时间</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↑</span></span></span></span></eq></p>
+<p><strong>EP 的两大 throughput 杀手</strong>：</p>
+<ol>
+<li><strong>All-to-All 通信难以与计算 overlap</strong>（存在严格数据依赖链：dispatch → compute → combine）</li>
+<li><strong>负载不均</strong>：Router 倾向某些 Expert → 最忙 GPU 成为瓶颈，等效 throughput 损失 20-40%</li>
+</ol>
+<p><strong>DeepSeek-V3 的优化</strong>：shared expert + routed expert 混合设计，减少约 30-40% 的 All-to-All 通信量。</p>
+<p>面试精简回答</p>
+<p>EP 将 MoE 的不同 Expert 分布到多卡上，引入 dispatch 和 combine 两次 All-to-All 通信。EP 的核心 throughput 问题是：1）All-to-All 通信难以与计算 overlap（严格数据依赖链）；2）Router 导致的负载不均使最忙 GPU 成为瓶颈，等效吞吐损失可达 20-40%。DeepSeek-V3 通过 shared expert + routed expert 混合设计减少了约 30-40% 的 All-to-All 通信。EP 通常与 DP/TP 组合使用，需要在通信开销和计算效率间找平衡。</p>
+<hr>
+<h3 id="Q11-Long-context-场景下的-compute-communication-overlap，Megatron-和-FSDP-各自的-parallelism">Q11: Long context 场景下的 compute-communication overlap，Megatron 和 FSDP 各自的 parallelism</h3>
+<p>详细分析</p>
+<p><strong>Megatron-LM 的 Long Context 策略：TP + SP + Context Parallelism (Ring Attention)</strong></p>
+<ul>
+<li><strong>SP</strong>：将 LayerNorm 等操作的 activation 沿 sequence 切分，显存降为 1/TP_size</li>
+<li><strong>Ring Attention</strong>：序列切分到 N 卡，通过环形传递 KV block，attention 计算与通信 overlap</li>
+<li>TP 的 All-Reduce 通信量与 seq_len 成正比</li>
+</ul>
+<p><strong>FSDP 的 Long Context 策略：参数分片 + Prefetch</strong></p>
+<ul>
+<li><strong>核心优势</strong>：All-Gather/Reduce-Scatter 通信量只与参数量有关，<strong>与 seq_len 无关</strong></li>
+<li>通过 prefetch 下一层参数实现 overlap</li>
+<li>但缺少原生 sequence parallelism，activation 显存压力大</li>
+</ul>
+<p><strong>对比</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Megatron</th>
+<th>FSDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通信量 vs seq_len</td>
+<td>成正比</td>
+<td>无关</td>
+</tr>
+<tr>
+<td>Activation 显存</td>
+<td>SP 切分后降为 1/TP</td>
+<td>需 activation checkpointing</td>
+</tr>
+<tr>
+<td>长序列处理</td>
+<td>Ring Attention / CP</td>
+<td>依赖 Flash Attention</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Long Context 的真正瓶颈</strong>往往不是通信，而是 activation 显存和 attention 的 O(N²) 计算。</p>
+<p>面试精简回答</p>
+<p>Megatron 在 Long Context 下主要依赖 TP + SP + Context Parallelism（Ring Attention）：SP 切分 activation 节省显存，Ring Attention 实现计算与通信 overlap，但 TP All-Reduce 通信量与 seq_len 成正比。FSDP 的核心优势是通信量与 seq_len 无关，通过 prefetch 实现 overlap，但缺少原生 SP，activation 显存压力大。Long Context 下的真正瓶颈往往不是通信而是 activation 显存和 attention 的 O(N²) 计算，因此 Megatron 的 Context Parallelism 是处理超长序列的关键技术。</p>
+<hr>
+<h3 id="Q12-确定性模式怎么开，什么是-batch-invariance，是什么导致的，有没有-atom-add，atom-add-能解决吗？">Q12: 确定性模式怎么开，什么是 batch invariance，是什么导致的，有没有 atom add，atom add 能解决吗？</h3>
+<p>详细分析</p>
+<p><strong>1. 确定性模式开启</strong></p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">torch.use_deterministic_mode(True)
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p><strong>2. Batch Invariance 定义</strong></p>
+<p>同一 sample 在不同 batch 组合下，前向传播输出应完全一致：</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">;</mo><mtext>batch</mtext><mo>=</mo><mo stretchy="false">[</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mo separator="true">,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">]</mo><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">;</mo><mtext>batch</mtext><mo>=</mo><mo stretchy="false">[</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x_i; \text{batch}=[x_1, ..., x_n]) = f(x_i; \text{batch}=[x_i])</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">batch</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">...</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">])</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">batch</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">])</span></span></span></span></eq></p>
+<p><strong>3. 丧失原因——核心是 GPU 浮点加法不满足结合律</strong></p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi>c</mi><mo mathvariant="normal">≠</mo><mi>a</mi><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mspace width="1em"/><mtext>在浮点数下</mtext></mrow><annotation encoding="application/x-tex">(a+b)+c \neq a+(b+c) \quad \text{在浮点数下}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord cjk_fallback">在浮点数下</span></span></span></span></span></eq></p>
+<p>不同 batch 大小 → CUDA reduction 执行顺序不同 → 结果不同。</p>
+<p>其他原因：Fused Kernel 的 reduction 顺序、Padding 差异、Tensor Core 混合精度。</p>
+<p><strong>4. Atom Add 能否解决？</strong></p>
+<p><strong>不能</strong>。atomicAdd 保证线程安全（不丢更新），但执行顺序仍不确定。浮点加法不满足结合律 → 不同顺序 = 不同结果 → batch invariance 仍然丧失。</p>
+<p><strong>5. 真正的解决方案</strong></p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>确定性排序 reduction</td>
+<td>性能损失 2-5x</td>
+</tr>
+<tr>
+<td>FP32 累积</td>
+<td>显存增加</td>
+</tr>
+<tr>
+<td>Per-sample 独立计算</td>
+<td>Throughput 大幅下降</td>
+</tr>
+</tbody>
+</table>
+<p>在 RL 训练中，batch invariance 误差通常在 1e-5 到 1e-3 量级，一般可容忍。</p>
+<p>面试精简回答</p>
+<p>确定性模式通过 <code>torch.use_deterministic_mode(True)</code> + 设置 <code>CUBLAS_WORKSPACE_CONFIG</code> 开启。Batch invariance 指同一 sample 在不同 batch 组合下输出应完全一致，丧失的核心原因是 GPU 浮点加法不满足结合律——不同 batch 大小导致 CUDA reduction 顺序不同。Atom Add 不能解决此问题，因为它只保证线程安全，执行顺序仍不确定。真正的解决方案包括确定性排序 reduction、FP32 累积或 per-sample 独立计算，但都有性能代价。RL 训练中误差通常在 1e-5 到 1e-3 量级，一般可容忍。</p>
+<hr>
+<h3 id="Q13-AReaL-和-Slime-对-RL-rollout-bottleneck-的理解有什么不同？">Q13: AReaL 和 Slime 对 RL rollout bottleneck 的理解有什么不同？</h3>
+<p>详细分析</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>AReaL</th>
+<th>Slime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>瓶颈定义</td>
+<td>Rollout 的自回归生成速度是瓶颈</td>
+<td>Rollout-Training 之间的资源利用率和数据流编排是瓶颈</td>
+</tr>
+<tr>
+<td>优化粒度</td>
+<td>Trajectory-level</td>
+<td>Token/Segment-level</td>
+</tr>
+<tr>
+<td>GPU 分配</td>
+<td>Rollout 和 Training 分开，各自独占</td>
+<td>共享同一组 GPU，时分复用</td>
+</tr>
+<tr>
+<td>Staleness 处理</td>
+<td>容忍 staleness</td>
+<td>通过快速切换减少 staleness（1-3 steps）</td>
+</tr>
+<tr>
+<td>与 Megatron 的结合</td>
+<td>用 vLLM 做 rollout，不直接用 Megatron</td>
+<td>深度整合 Megatron，rollout 和 training 共享同一套并行策略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AReaL</strong> 认为 rollout 太慢，需要加速或接受 staleness。</p>
+<p><strong>Slime</strong> 认为 rollout 和 Training 的资源浪费才是问题——当两者各自独占 GPU 时，总有一方在空闲。解决方案是让 rollout 和 training 共享同一组 GPU 和 Megatron 并行排布，通过交替执行消除空闲。</p>
+<p>面试精简回答</p>
+<p>AReaL 认为 rollout 瓶颈的根源是自回归生成的串行性导致生成速度慢，解决方案是分离 rollout/training 的 GPU、用 vLLM 加速、容忍 async staleness。Slime 认为真正的瓶颈不是生成速度本身，而是 rollout 与 training 之间的资源浪费和数据流编排——当两者各自独占 GPU 时总有一方在空闲。Slime 的解决方案是让 rollout 和 training 共享同一组 GPU 和 Megatron 并行排布，通过交替执行消除空闲，同时实现 token/segment 级别的细粒度调度。核心差异：AReaL 从”加速 rollout”出发，Slime 从”最大化整体 GPU 利用率”出发。</p>
+<hr>
+<h3 id="Q14-Full-async-staleness-怎么看，训练时大概是多少？">Q14: Full async staleness 怎么看，训练时大概是多少？</h3>
+<p>详细分析</p>
+<p><strong>Staleness 定义</strong>：Rollout 使用的 policy 版本落后于最新训练版本的步数。</p>
+<p><strong>实际数值</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>配置</th>
+<th>Staleness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AReaL (7B)</td>
+<td>8 GPU rollout, 8 GPU training</td>
+<td>3-8 steps</td>
+</tr>
+<tr>
+<td>AReaL (70B)</td>
+<td>32 GPU rollout, 32 GPU training</td>
+<td>5-15 steps</td>
+</tr>
+<tr>
+<td>OpenRLHF</td>
+<td>Async mode</td>
+<td>2-10 steps</td>
+</tr>
+<tr>
+<td>Slime</td>
+<td>Shared GPU, alternating</td>
+<td>1-3 steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Staleness 对训练的影响</strong>：</p>
+<ul>
+<li>PPO：stale ≤ 3 几乎无影响，3-10 轻微下降，&gt;30 可能不稳定</li>
+<li>GRPO：容忍度更高（无 value function），stale ≤ 10 影响较小</li>
+</ul>
+<p><strong>控制策略</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>Staleness 控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定期同步</td>
+<td>Staleness ≤ N</td>
+</tr>
+<tr>
+<td>最大阈值</td>
+<td>硬性上限</td>
+</tr>
+<tr>
+<td>IS 修正</td>
+<td>不控制 staleness，修正其影响</td>
+</tr>
+<tr>
+<td>Slime 交替执行</td>
+<td>1-2 steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实践中 staleness ≈ 5-10 是 throughput 和训练质量的合理平衡点。</strong></p>
+<p>面试精简回答</p>
+<p>Full async staleness 指 rollout 使用的 policy 版本落后于最新训练版本的步数。实际系统中，7B 模型 staleness 通常 3-8 steps，70B 可达 5-15 steps，Slime 通过共享 GPU 交替执行可控制在 1-3 steps。PPO 对 staleness 较敏感（≤3 无影响，&gt;30 可能不稳定），GRPO 容忍度更高。实践中 staleness ≈ 5-10 是 throughput 和训练质量的合理平衡点，可通过定期同步、最大阈值、IS 修正或 Slime 式交替执行来控制。</p>
+<hr>
+<h3 id="Q15-Slime-里-data-怎么流，Megatron-怎么结合，loss-怎么算？">Q15: Slime 里 data 怎么流，Megatron 怎么结合，loss 怎么算？</h3>
+<p>详细分析</p>
+<p><strong>1. Slime 的数据流</strong></p>
+<p>全在同一组 GPU 上完成，避免跨 GPU 组搬运：</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">Prompt → Rollout (inference) → Reward → Advantage → Training → 下一轮<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><strong>2. 与 Megatron 的结合</strong></p>
+<p>Rollout 和 Training 共享同一套 TP+PP+DP 并行排布：</p>
+<ul>
+<li><strong>TP</strong>：两个阶段行为一致</li>
+<li><strong>PP</strong>：Rollout 时有较大 bubble（自回归生成只有一个序列在 pipeline 中流动），Slime 通过增加 batch size 填满 pipeline 和交替调度缓解</li>
+<li><strong>DP</strong>：Training 时不同 DP rank 处理不同 prompt，Rollout 时独立生成</li>
+</ul>
+<p><strong>Weight 切换</strong>：Rollout 和 Training 共享权重，切换只需切换模式，无需数据搬运。</p>
+<p><strong>3. Loss 计算（以 GRPO 为例）</strong></p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text"># 1. 用当前 policy 重算 log_prob
+new_log_probs = current_policy.forward(trajectories)  # Megatron TP+PP forward
+
+# 2. 计算 ratio + clip
+ratio = exp(new_log_probs - old_log_probs)
+clipped_ratio = clamp(ratio, 1-eps, 1+eps)
+
+# 3. GRPO loss
+loss = -min(ratio * advantages, clipped_ratio * advantages).mean()
+
+# 4. 可选 KL penalty
+loss += beta * compute_kl(current_policy, reference_policy, trajectories)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>Loss 在 PP 的最后一个 stage 计算，TP rank 间 All-Reduce 同步。</p>
+<p>面试精简回答</p>
+<p>Slime 的数据流核心是 prompt→rollout→reward→advantage→training 全在同一组 GPU 上完成。与 Megatron 的结合方式是 rollout 和 training 共享同一套 TP+PP+DP 并行排布：TP 两阶段一致；PP 在 rollout 时有 bubble，通过增加 batch size 和交替调度缓解；权重无需在 GPU 组间搬运，切换只切换模式。Loss 以 GRPO 为主：当前 policy 重算 log_prob，做 PPO-style clip，advantage 在 group 内归一化，在 PP 最后一个 stage 计算 loss 并 backward。</p>
+<hr>
+<h3 id="Q16-VeRL-TRL-Unsloth-AReaL-Slime-你会选哪个？">Q16: VeRL / TRL / Unsloth / AReaL / Slime 你会选哪个？</h3>
+<p>详细分析</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>核心定位</th>
+<th>优势</th>
+<th>劣势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VeRL</td>
+<td>通用 RLHF 训练框架</td>
+<td>FSDP + Ray，部署简单，模块化</td>
+<td>Throughput 不如 Megatron（约 30-50% 差距）</td>
+</tr>
+<tr>
+<td>TRL</td>
+<td>HF 生态的 RL 库</td>
+<td>上手最快，算法最全，社区最大</td>
+<td>不适合大规模训练（无 TP/PP）</td>
+</tr>
+<tr>
+<td>Unsloth</td>
+<td>快速微调工具</td>
+<td>手写 CUDA kernel，2x 加速</td>
+<td>本质是微调工具，RL 功能有限</td>
+</tr>
+<tr>
+<td>AReaL</td>
+<td>高吞吐 RL 训练系统</td>
+<td>vLLM rollout + async</td>
+<td>Rollout/Training 分离导致资源浪费</td>
+</tr>
+<tr>
+<td>Slime</td>
+<td>Megatron-native RL 系统</td>
+<td>共享 GPU + Megatron，throughput 最高，staleness 最小</td>
+<td>强依赖 Megatron，学习曲线陡峭</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选型决策树</strong>：</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">快速实验/小模型 (&lt; 7B) → TRL
+中等规模 (7B-30B, 8-32 GPU) → VeRL
+SFT + 简单 GRPO → Unsloth
+大规模 (70B+, 64+ GPU) + 有 Megatron 经验 → Slime
+大规模 + 需要灵活性 → AReaL<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>面试精简回答</p>
+<p>选型取决于场景：快速实验和小模型选 TRL（HF 生态完整、上手快）；中等规模（7-30B, 8-32 GPU）选 VeRL（FSDP + Ray，部署比 Megatron 简单，throughput 可接受）；大规模（70B+, 64+ GPU）选 Slime（Megatron-native 共享 GPU 排布，throughput 最高，staleness 最小 1-3 steps）；Unsloth 仅适合 SFT + 简单 GRPO。核心 tradeoff 是 Megatron 的 throughput 优势 vs 部署维护复杂度——大规模训练必须承受 Megatron 的复杂度来换取 throughput，中小规模则 VeRL 在工程效率和性能间取得最佳平衡。</p>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2026/06/09/zhihu-2047692889384292931/"><small>← 较新</small>RL面试问题详解</a><a href="/2026/06/08/zhihu-2047350053023527386/"><small>较早 →</small>RL 面试问题详解 — 算法部分</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

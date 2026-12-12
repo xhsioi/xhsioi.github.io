@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20251222论文阅读-Mid-Training of Large Language Models: A Survey · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-22">2025.12.22</time></div><h1>20251222论文阅读-Mid-Training of Large Language Models: A Survey</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 7 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#GNS%E7%90%86%E8%AE%BA"><span class="reading-toc-text">GNS理论</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E7%9A%84%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80"><span class="reading-toc-text">中期训练的理论基础</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="reading-toc-text">中期训练常用数据集</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E6%9E%84%E5%BB%BA%E7%89%B9%E7%82%B9"><span class="reading-toc-text">中期训练数据集的构建特点</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E9%80%82%E7%94%A8%E7%9A%84%E5%9C%BA%E6%99%AF"><span class="reading-toc-text">中期训练适用的场景</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#A-%E5%AD%A6%E4%B9%A0%E7%8E%87%E9%80%80%E7%81%AB%E4%B8%8E%E6%94%B6%E6%95%9B%E4%BC%98%E5%8C%96-Learning-Rate-Annealing"><span class="reading-toc-text">A. 学习率退火与收敛优化 (Learning Rate Annealing)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#B-%E8%83%BD%E5%8A%9B%E7%89%B9%E5%8C%96%E4%B8%8E%E8%A1%A5%E7%9F%AD%E6%9D%BF-Capability-Specialization"><span class="reading-toc-text">B. 能力特化与补短板 (Capability Specialization)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#C-%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E6%89%A9%E5%B1%95-Long-context-Extension"><span class="reading-toc-text">C. 长上下文扩展 (Long-context Extension)</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%AA%E6%9D%A5%E7%A0%94%E7%A9%B6%E6%96%B9%E5%90%91"><span class="reading-toc-text">未来研究方向</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">结论</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1986532539326825883">知乎专栏</a></p>
+</blockquote>
+<p><img src="/image/studio/630e30e760f8f1772b29a2e7.jpg" alt=""></p>
+<p>前沿模型训练过程的各个阶段</p>
+<h2 id="前言">前言</h2>
+<p>之所以想要阅读这篇论文，是因为之前对<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=mid-train&amp;zhida_source=entity">mid-train</a>不是很了解，没有形成一个较为完整的体系，所以简单学习一下这个过渡阶段的训练是如何实现的。</p>
+<h2 id="预备知识">预备知识</h2>
+<h3 id="GNS理论"><a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=GNS%E7%90%86%E8%AE%BA&amp;zhida_source=entity">GNS理论</a></h3>
+<p>梯度噪声尺度是由 OpenAI 在其早期 Scaling Law 研究（McCandlish et al., 2018）中提出的一个指标。它用于衡量训练过程中“真实梯度信号”与“由于小批量采样导致的梯度噪声”之间的比例。</p>
+<p>GNS（通常记为 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">B</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{B}_{p}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0304em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0304em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 或 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">B</mi><mrow><mi>n</mi><mi>o</mi><mi>i</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{B}_{noise}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0304em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0304em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">se</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>）被定义为单样本梯度方差与真实梯度幅度的比值，这个比值 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">B</mi><mrow><mi>n</mi><mi>o</mi><mi>i</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{B}_{noise}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0304em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0304em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">se</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 具有物理含义：它代表了模型在不损失训练效率的情况下，所能使用的<strong>最大有效批量大小（Batch Size）</strong>。</p>
+<ul>
+<li><strong>低质量/冗余数据</strong>：如果数据高度重复或包含大量无意义噪声，梯度的方向会变得随机且发散，导致梯度方差 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>tr</mtext><mo stretchy="false">(</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{tr}(\Sigma)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">tr</span></span><span class="mopen">(</span><span class="mord">Σ</span><span class="mclose">)</span></span></span></span></eq> 增大，而有效信号 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>g</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|g|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></eq> 减小。此时 GNS 较小，增加计算量（加大 Batch Size）对提升模型性能的边际收益极低。</li>
+<li><strong>高质量/复杂数据</strong>：中训阶段引入的高质量数据（如代码、数学证明）具有更强的结构性。这类数据能诱导出更大的梯度方差，但这种方差往往带有更明确的方向性，从而提高了 GNS。</li>
+</ul>
+<h2 id="背景">背景</h2>
+<p>中训（Mid-training）是衔接大规模预训练（Pre-training）与监督微调（SFT）之间的关键阶段。此时模型已从数万亿 token 中习得通用语言模式，但面临边际效用递减的问题。通过引入一个“退火（Annealing）”阶段，模型可以在高质量、高密度的语料上进一步精炼参数，从而在逻辑推理、代码编写和长上下文处理上实现飞跃。</p>
+<h2 id="中期训练的理论基础">中期训练的理论基础</h2>
+<p>论文从三个维度解释了中训为何有效：</p>
+<ul>
+<li><strong>梯度噪声尺度 (Gradient Noise Scale, GNS)</strong>：高质量数据会诱导出更大的梯度方差。根据 GNS 理论，这有助于模型逃离尖锐的局部最小值，避免在后期训练中陷入过拟合的平台期。</li>
+<li><strong>信息瓶颈 (Information Bottleneck, IB)</strong>：在学习率衰减阶段，模型会经历从“记忆”到“压缩”的转变。通过过滤掉噪声特征，模型能更好地提取出对预测任务最关键的语义结构。</li>
+<li><strong>课程学习 (Curriculum Learning)</strong>：中训本质上是一种从易到难、从宽泛到专业的课程安排。这种结构化的数据输入能显著提高模型学习复杂技能（如多步推理）的效率。</li>
+</ul>
+<h2 id="中期训练常用数据集">中期训练常用数据集</h2>
+<p>中训强调“质量胜过数量”，其核心数据集包括：</p>
+<ul>
+<li><strong>精选网页与教育数据</strong>：如 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=FineWeb-Edu&amp;zhida_source=entity">FineWeb-Edu</a> 和 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=DCLM-baseline&amp;zhida_source=entity">DCLM-baseline</a>。</li>
+<li><strong><a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=STEM&amp;zhida_source=entity">STEM</a> 与逻辑类数据</strong>：包括 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=Stack+v2&amp;zhida_source=entity">Stack v2</a>（代码）、<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=OpenWebMath&amp;zhida_source=entity">OpenWebMath</a>（数学）。</li>
+<li><strong>指令对齐数据</strong>：如 UltraChat、<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=EvolInstruct&amp;zhida_source=entity">EvolInstruct</a> 等 QA 格式语料，用于提前建立指令遵循能力。</li>
+<li><strong>合成语料</strong>：如 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=Cosmopedia&amp;zhida_source=entity">Cosmopedia</a>（合成教科书），用于补充稀缺领域的知识密度。</li>
+<li><strong>长文本语料</strong>：通过书籍、代码库提取天然的长依赖数据。</li>
+</ul>
+<p><img src="/image/studio/affff7f7112666e9a4b06f6b.jpg" alt=""></p>
+<p>中期训练常见的数据集（网页数据、代码、数学推理、指令数据等）</p>
+<h3 id="中期训练数据集的构建特点">中期训练数据集的构建特点</h3>
+<ul>
+<li>适度重复和重写高质量数据可以替代规模效应。<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=OLMo+2&amp;zhida_source=entity">OLMo 2</a> [63] 及相关研究探讨了重复和重写的作用。重复几次高价值数据（例如数学示例）可以提升性能，但超过一定次数后收益会递减。</li>
+<li>将任务重写为更易于理解的格式（例如内联注释或简化提示）可以显著提高性能，优于结构相似但未重写的版本，尤其在数学推理方面。</li>
+<li>保持分布的连续性可以防止灾难性遗忘。OpenCoder [85] 强调了训练中期分布偏移的风险，即训练中期语料库与预训练语料库之间的不匹配会导致灾难性遗忘和泛化能力下降。</li>
+</ul>
+<h2 id="中期训练适用的场景">中期训练适用的场景</h2>
+<p>根据论文中的技术总结，中训主要应用于以下三个核心场景：</p>
+<h3 id="A-学习率退火与收敛优化-Learning-Rate-Annealing">A. 学习率退火与收敛优化 (Learning Rate Annealing)</h3>
+<p>中训通常涉及复杂的 LR 调度。除了传统的余弦衰减，论文提到了 <strong>WSD（<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=Warmup-Stable-Decay&amp;zhida_source=entity">Warmup-Stable-Decay</a>）</strong> 调度器，其衰减函数 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(s-T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></eq> 在后期急剧下降，能使损失函数在极短时间内降至更优水平。</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mn>0.5</mn><mfrac><mrow><mi>s</mi><mo>−</mo><mi>S</mi></mrow><mn>5000</mn></mfrac></msup></mrow><annotation encoding="application/x-tex">f(s - T) = 0.5^{ \frac{s - S}{5000} }</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9735em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9735em;"><span style="top:-3.363em;margin-right:0.05em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mopen nulldelimiter sizing reset-size3 size6"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8721em;"><span style="top:-2.656em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">5000</span></span></span></span><span style="top:-3.2255em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line mtight" style="border-bottom-width:0.049em;"></span></span><span style="top:-3.384em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.344em;"><span></span></span></span></span></span><span class="mclose nulldelimiter sizing reset-size3 size6"></span></span></span></span></span></span></span></span></span></span></span></span></span></eq></p>
+<p>例如，在 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq> 接近总步数 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq> 时，模型能快速吸收高质量数据的信号。</p>
+<h3 id="B-能力特化与补短板-Capability-Specialization">B. 能力特化与补短板 (Capability Specialization)</h3>
+<p>如 <strong><a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=MAP-Neo&amp;zhida_source=entity">MAP-Neo</a></strong> 和 <strong>OLMo 2</strong> 等模型。中训期间增加代码与数学数据的配比，可以实现性能的非线性增长。论文提到，即使是很小比例的领域数据，在中训阶段引入也能产生巨大的基准测试uplift。</p>
+<h3 id="C-长上下文扩展-Long-context-Extension">C. 长上下文扩展 (Long-context Extension)</h3>
+<p>主要介绍了<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=ABF&amp;zhida_source=entity">ABF</a>、PI、NTK、<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=NTP&amp;zhida_source=entity">NTP</a> 和 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=LongRoPE&amp;zhida_source=entity">LongRoPE</a>五种拓展方法的实现。</p>
+<ul>
+<li>
+<p>**位置内插 (Position Interpolation, PI)：**当推理长度 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{target}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 大于训练长度 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>t</mi><mi>r</mi><mi>a</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{train}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">ain</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 时，将位置索引等比例缩小。</p>
+</li>
+<li>
+<p>**NTK-aware 插值：**认为高频信息（局部关系）比低频信息（长程关系）对压缩更敏感</p>
+</li>
+<li>
+<p>**NTK-by-parts (NTP)：**根据波长 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 与上下文长度的关系，将维度划分为三部分：</p>
+</li>
+<li>
+<p><strong>高频区</strong>：波长远小于窗口，不进行插值（保持原始频率）。</p>
+</li>
+<li>
+<p><strong>低频区</strong>：波长远大于窗口，完全进行位置内插（PI）。</p>
+</li>
+<li>
+<p><strong>过渡区</strong>：介于两者之间，进行类似 NTK 的平滑缩放。</p>
+</li>
+<li>
+<p><strong>动态基频适配 (Adaptive Base Frequency, ABF)：<strong>目前 Llama-3, Qwen-2.5 等主流模型在</strong>中训阶段</strong>最常用的方法。不改变位置编码的形式，而是直接通过增大 RoPE 的基频 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></eq>（Base）来实现。</p>
+</li>
+</ul>
+<p>这些方法的优缺点如下：</p>
+<table>
+<thead>
+<tr>
+<th>核心维度</th>
+<th>关键技术 / 方法</th>
+<th>核心目标</th>
+<th>论文中的代表性模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据分布</td>
+<td>高质量过滤、合成数据 (Cosmopedia)、CoT/代码</td>
+<td>从“记忆”转为“推理”</td>
+<td>Qwen3, Phi-4, Llama 3</td>
+</tr>
+<tr>
+<td>LR 调度器</td>
+<td>WSD (热身-稳定-衰减)、Power 调度器、余弦退火</td>
+<td>稳定收敛，深度精炼参数</td>
+<td><a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=MiniCPM&amp;zhida_source=entity">MiniCPM</a>, DeepSeek-V3</td>
+</tr>
+<tr>
+<td>长文本扩展</td>
+<td>ABF (基频适配)、YaRN、LongRoPE</td>
+<td>扩展感知边界至 128K+</td>
+<td><a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=Llama+3.1&amp;zhida_source=entity">Llama 3.1</a>, InternLM2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="未来研究方向">未来研究方向</h2>
+<ul>
+<li><strong>动态课程设计</strong>：研究如何根据训练中的实时反馈（如 Loss 的导数）动态调整数据配比，而不是使用固定的混合比例。</li>
+<li><strong>长文本计算优化</strong>：虽然 RoPE 频率重映射解决了外推问题，但 KV 缓存的压力依然巨大。未来需要结合混合注意力（如 SSM 与 Attention 结合）来降低延迟。</li>
+<li><strong>退火时机的判定</strong>：目前何时开始中训仍靠经验，未来需要更有力的理论（如光谱特征分析）来确定模型是否已达到预训练饱和点。</li>
+</ul>
+<h2 id="结论">结论</h2>
+<p>论文指出，中训不再是 LLM 开发中的一个“可选附件”，而是一个<strong>独立的、一致的训练范式</strong>。通过协同优化数据分布、学习率调度和上下文长度，中训能够在不显著增加总计算成本的前提下，极大地提升模型的专业能力和<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=%E9%B2%81%E6%A3%92%E6%80%A7&amp;zhida_source=entity">鲁棒性</a>。它是将基础模型（Foundation Model）转化为高性能应用模型的关键“炼金术”。</p>
+<p><img src="/image/studio/82d276f491a84929894a93ca.jpg" alt=""></p>
+<p>中期训练在各种模型中起到的作用</p>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/23/zhihu-1986849590062888885/"><small>← 较新</small>20251223论文阅读-Qwen-Image-Layered: Towards Inherent Editability via Layer Decomposition</a><a href="/2025/12/21/zhihu-1986120309431089147/"><small>较早 →</small>20251218论文阅读-Memory in the Age of AI Agents: A Survey</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

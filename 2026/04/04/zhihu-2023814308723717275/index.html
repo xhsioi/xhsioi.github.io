@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20260404论文阅读-Batched Contextual Reinforcement: A Task-Scaling Law for Efficient Reasoning · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-04-04">2026.04.04</time></div><h1>20260404论文阅读-Batched Contextual Reinforcement: A Task-Scaling Law for Efficient Reasoning</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 6 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%A0%B8%E5%BF%83%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">核心信息</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%A0%B8%E5%BF%83%E8%A6%81%E7%82%B9%E6%8F%90%E7%82%BC"><span class="reading-toc-text">核心要点提炼</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%A0%94%E7%A9%B6%E8%83%8C%E6%99%AF%E4%B8%8E%E5%8A%A8%E6%9C%BA"><span class="reading-toc-text">研究背景与动机</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A2%86%E5%9F%9F%E7%8E%B0%E7%8A%B6"><span class="reading-toc-text">领域现状</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%8E%B0%E6%9C%89%E6%96%B9%E6%B3%95%E7%9A%84%E5%B1%80%E9%99%90%E6%80%A7"><span class="reading-toc-text">现有方法的局限性</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%A0%94%E7%A9%B6%E5%8A%A8%E6%9C%BA"><span class="reading-toc-text">研究动机</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%96%B9%E6%B3%95%E6%A6%82%E8%BF%B0"><span class="reading-toc-text">方法概述</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3"><span class="reading-toc-text">核心思想</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%96%B9%E6%B3%95%E6%A1%86%E6%9E%B6"><span class="reading-toc-text">方法框架</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="reading-toc-text">整体架构</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="reading-toc-text">工作流程</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%BB%E5%8A%A1%E6%89%A9%E5%B1%95%E5%AE%9A%E5%BE%8B"><span class="reading-toc-text">任务扩展定律</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87"><span class="reading-toc-text">训练目标</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%BB%E8%A6%81%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">主要结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%BB%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">主实验结果</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B6%88%E8%9E%8D%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">消融实验</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%B1%80%E9%99%90%E6%80%A7"><span class="reading-toc-text">局限性</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%88%91%E7%9A%84%E7%90%86%E8%A7%A3"><span class="reading-toc-text">我的理解</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/2023814308723717275">知乎专栏</a></p>
+</blockquote>
+<h2 id="核心信息">核心信息</h2>
+<ul>
+<li><strong>论文ID</strong>：arXiv:2604.02322</li>
+<li><strong>作者</strong>：Bangji Yang, Hongbo Ma, Jiajun Fan, Ge Liu</li>
+<li><strong>发布时间</strong>：2026-04-02</li>
+<li><strong>链接</strong>：<a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2604.02322">arXiv</a> | <a href="https://link.zhihu.com/?target=https%3A//arxiv.org/pdf/2604.02322v1">PDF</a></li>
+<li><strong>领域</strong>：大语言模型（LLM）高效推理</li>
+</ul>
+<h2 id="核心要点提炼">核心要点提炼</h2>
+<ul>
+<li><strong>研究背景</strong>：LLM推理需要大量token开销，尤其是在数学推理任务中</li>
+<li><strong>研究动机</strong>：通过批量处理实现推理效率的提升</li>
+<li><strong>核心方法</strong>：在共享上下文窗口内同时解决N个问题，利用问题间的共享知识和推理模式</li>
+<li><strong>主要结果</strong>：15.8%-62.6%的token减少，同时保持或提升准确率</li>
+<li><strong>研究意义</strong>：发现了<a href="https://zhida.zhihu.com/search?content_id=272563124&amp;content_type=Article&amp;match_order=1&amp;q=%E4%BB%BB%E5%8A%A1%E6%89%A9%E5%B1%95%E5%AE%9A%E5%BE%8B&amp;zhida_source=entity">任务扩展定律</a>，为LLM高效推理提供了新范式</li>
+</ul>
+<h2 id="研究背景与动机">研究背景与动机</h2>
+<h3 id="领域现状">领域现状</h3>
+<p>大型语言模型（LLM）在数学推理任务中取得了显著进展，但推理过程中的token消耗带来了显著的计算成本。标准推理范式是单问题逐一解决（N=1），每个问题都需要独立构建prompt和完整的推理链，导致：</p>
+<ol>
+<li><strong>冗余计算</strong>：相似问题的共同知识（如基本定理、通用解法）需要在每个问题的推理中重复计算</li>
+<li><strong>资源浪费</strong>：上下文窗口的容量未被充分利用</li>
+<li><strong>效率瓶颈</strong>：随着问题数量增加，计算成本线性增长</li>
+</ol>
+<h3 id="现有方法的局限性">现有方法的局限性</h3>
+<ol>
+<li><strong>显式长度惩罚</strong>：通过限制最大生成长度来减少token使用，但会导致： 模型会找到绕过长度限制的对抗性策略；为满足长度约束而牺牲解答质量；</li>
+<li><strong>单一问题推理</strong>：无法利用问题间的共享信息</li>
+<li><strong>后训练方法缺失</strong>：缺乏针对批量推理场景的专门训练方法</li>
+</ol>
+<h3 id="研究动机">研究动机</h3>
+<p>基于以下观察：</p>
+<ul>
+<li><strong>上下文窗口的冗余容量</strong>：大多数情况下，上下文窗口远未填满</li>
+<li><strong>问题间的知识共性</strong>：数学问题往往共享知识点和解题策略</li>
+<li><strong>扩展定律的潜力</strong>：如果存在精度与token使用的权衡关系，则存在优化空间</li>
+</ul>
+<h2 id="方法概述">方法概述</h2>
+<h3 id="核心思想">核心思想</h3>
+<p>BCR的核心思想是在<strong>共享上下文窗口</strong>内同时解决N个相关或不相关的数学问题，通过以下机制实现高效推理：</p>
+<ol>
+<li><strong>共享知识提取</strong>：问题间的共同知识点（如基本定理、定义）只计算一次</li>
+<li><strong>推理模式复用</strong>：相似的解题策略在不同问题间复用</li>
+<li><strong>隐式预算约束</strong>：通过训练过程自然形成，而非显式惩罚</li>
+</ol>
+<h3 id="方法框架">方法框架</h3>
+<h3 id="整体架构">整体架构</h3>
+<p><img src="/image/studio/0a1d94e4ee21534e97968df7.jpg" alt=""></p>
+<blockquote>
+<p>图1：BCR方法示意。(a) 标准单问题推理（N=1）：每个问题P1-P4独立求解，每个问题约消耗200 tokens，总计800 tokens。(b) 批量上下文强化（N=4）：所有问题在共享上下文窗口内同时求解，共享”Common Knowledge”（公共知识）和”Approaches”（方法），总token消耗仅约120 tokens。</p>
+</blockquote>
+<h3 id="工作流程">工作流程</h3>
+<p><strong>N=1模式（标准推理）</strong>：</p>
+<ul>
+<li>每个问题独立构建prompt</li>
+<li>包含问题描述、上下文信息、CoT提示</li>
+<li>每个问题独立生成推理链</li>
+<li>token消耗：每个问题约200 tokens</li>
+</ul>
+<p><strong>N&gt;1模式（BCR推理）</strong>：</p>
+<ul>
+<li>将N个问题打包到同一上下文窗口</li>
+<li>共享的知识点和方法论作为”Common Knowledge”</li>
+<li>各问题的具体推理仍然独立进行</li>
+<li>通过特殊的训练目标学习何时共享、何时独立</li>
+<li>token消耗：随N增加而减少</li>
+</ul>
+<h3 id="任务扩展定律">任务扩展定律</h3>
+<p>BCR发现了关键的任务扩展定律：</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>Token</mtext><mrow><mi>p</mi><mi>e</mi><mi>r</mi><mo>−</mo><mi>p</mi><mi>r</mi><mi>o</mi><mi>b</mi><mi>l</mi><mi>e</mi><mi>m</mi></mrow></msub><mo>∝</mo><msup><mi>N</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\text{Token}_{per-problem} \propto N^{-\alpha}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord text"><span class="mord">Token</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7713em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0037em;">α</span></span></span></span></span></span></span></span></span></span></span></span></eq></p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Accuracy</mtext><mo>≈</mo><msub><mtext>Accuracy</mtext><mn>0</mn></msub><mo>−</mo><mi>β</mi><mo>⋅</mo><msup><mi>N</mi><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">\text{Accuracy} \approx \text{Accuracy}_0 - \beta \cdot N^{\gamma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Accuracy</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9275em;vertical-align:-0.2441em;"></span><span class="mord"><span class="mord text"><span class="mord">Accuracy</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0556em;">γ</span></span></span></span></span></span></span></span></span></span></span></span></eq></p>
+<p>其中：</p>
+<ul>
+<li><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha \gt  0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></eq>：token减少的扩展指数</li>
+<li><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo separator="true">,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\beta, \gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span></eq>：准确率下降的扩展参数</li>
+<li>关键发现：<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></eq> 通常足够大，使得在合理N值下，token减少的收益超过准确率的损失</li>
+</ul>
+<h3 id="训练目标">训练目标</h3>
+<p>BCR的训练目标包含：</p>
+<ol>
+<li><strong>批量强化学习目标</strong>：同时优化N个问题的联合性能</li>
+<li><strong>隐式预算约束</strong>：通过课程学习（<a href="https://zhida.zhihu.com/search?content_id=272563124&amp;content_type=Article&amp;match_order=1&amp;q=curriculum&amp;zhida_source=entity">curriculum</a> learning）逐渐增加N</li>
+<li><strong>对抗性梯度规避</strong>：避免显式长度惩罚带来的梯度问题</li>
+</ol>
+<h2 id="主要结果">主要结果</h2>
+<h3 id="主实验结果">主实验结果</h3>
+<p><img src="/image/studio/7c0bc0d493948b5c7d0824e5.jpg" alt=""></p>
+<blockquote>
+<p>图2：5个数学基准上的实验结果对比（N=1 vs N=4）。图中展示了准确率（Accuracy）和token消耗（Token）的权衡。</p>
+</blockquote>
+<p><strong>关键发现</strong>：</p>
+<ul>
+<li><strong>Token减少</strong>：N=4时，token消耗减少15.8%-62.6%</li>
+<li><strong>准确率提升</strong>：在多个基准上N=4的准确率反而高于N=1</li>
+<li><strong>免费午餐</strong>：批量推理在减少计算的同时提升了性能</li>
+</ul>
+<h3 id="消融实验">消融实验</h3>
+<p><strong>扩展定律验证</strong>：</p>
+<ul>
+<li>随着N从1增加到8，per-problem token消耗持续下降</li>
+<li>准确率在N≤4时保持稳定，N&gt;4后开始下降</li>
+<li>最优平衡点通常在N=4附近</li>
+</ul>
+<p><strong>训练动态分析</strong>：</p>
+<p><img src="/image/studio/6e0672f12487b6ccca51b15f.jpg" alt=""></p>
+<blockquote>
+<p>图3：训练动态分析。(a) 不同N值下模型性能随训练步数的变化；(b) 任务扩展定律的验证，展示了token消耗与N的关系。</p>
+</blockquote>
+<h2 id="局限性">局限性</h2>
+<ul>
+<li>BCR主要适用于结构化推理任务（如数学），在开放域任务上的效果待验证</li>
+<li>N值的选择需要根据任务特点调整，过大的N可能导致性能下降</li>
+<li>训练过程需要课程学习策略，直接训练N&gt;1效果不佳</li>
+</ul>
+<h2 id="我的理解">我的理解</h2>
+<p>这篇论文提出的<strong>Batched Contextual Reinforcement</strong> 框架主要采用了**<a href="https://zhida.zhihu.com/search?content_id=272563124&amp;content_type=Article&amp;match_order=1&amp;q=GRPO&amp;zhida_source=entity">GRPO</a>** 这一强化学习方法，并将其与一种简化的、非多阶段的课程组织形式（分层采样）相结合，以实现高效的推理。其奖励的设计是比较简单的，不包括任何的长度惩罚：</p>
+<ul>
+<li>准确率奖励 (<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_{acc}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>)：通过符号等价检查或数值比较，验证 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq> 个问题的每个答案是否正确。</li>
+<li>格式奖励 (<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>f</mi><mi>m</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_{fmt}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq>)：验证模型是否按照要求的结构（如使用 ### Problem X 标签）输出了答案。</li>
+</ul>
+<p>在这个过程中，课程学习主要体现在难度分层上：</p>
+<ul>
+<li><strong>难度代理</strong>：使用基础模型在每个问题上生成的平均推理长度作为难度的衡量指标。</li>
+<li><strong>分层采样</strong>：将数据集划分为不同的难度层级。在构建包含 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq> 个问题的训练组时，确保每个组的平均难度大致均匀。</li>
+<li><strong>隐式瓶颈</strong>：通过设置固定的总 Token 预算 <eq><span class="katex-error" title="ParseError: KaTeX parse error: Expected &#x27;EOF&#x27;, got &#x27;&amp;&#x27; at position 4: B\_&amp;̲#123;max&amp;#125;" style="color:#cc0000">B\_&amp;#123;max&amp;#125;</span></eq>，在不同难度的题目之间创造竞争。模型必须学会在简单题目上“省着花” Token，以便为难题留出足够的推理空间。</li>
+</ul>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2026/04/05/zhihu-2024129069713822067/"><small>← 较新</small>20260405论文阅读-SKILL0: In-Context Agentic Reinforcement Learning for Skill Internalization</a><a href="/2026/02/28/zhihu-2011073739752769408/"><small>较早 →</small>202601-02：记录与自省</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

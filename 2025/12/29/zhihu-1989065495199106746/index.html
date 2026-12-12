@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20251229论文阅读-Step-DeepResearch Technical Report · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-29">2025.12.29</time></div><h1>20251229论文阅读-Step-DeepResearch Technical Report</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 9 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E5%B7%A5%E4%BD%9C"><span class="reading-toc-text">相关工作</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%90%84%E7%B1%BBdeepresearch%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D"><span class="reading-toc-text">各类deepresearch框架介绍</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA%E6%96%B9%E6%B3%95"><span class="reading-toc-text">数据集构建方法</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%A7%84%E5%88%99%E4%B8%8E%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3"><span class="reading-toc-text">规则与任务分解</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B7%B1%E5%BA%A6%E6%90%9C%E7%B4%A2%E4%B8%8E%E4%BF%A1%E6%81%AF%E8%8E%B7%E5%8F%96"><span class="reading-toc-text">深度搜索与信息获取</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%8D%E6%80%9D%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81"><span class="reading-toc-text">反思、验证与交叉验证</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8A%A5%E5%91%8A%E7%94%9F%E6%88%90"><span class="reading-toc-text">报告生成</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="reading-toc-text">训练过程</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Mid-Training"><span class="reading-toc-text">Mid-Training</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#SFT"><span class="reading-toc-text">SFT</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#RL"><span class="reading-toc-text">RL</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9E%B6%E6%9E%84%E5%AE%9E%E7%8E%B0%E4%B8%AD%E7%9A%84%E7%BB%86%E8%8A%82"><span class="reading-toc-text">架构实现中的细节</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA"><span class="reading-toc-text">数据集构建</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">评估结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86"><span class="reading-toc-text">评估标准</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86%E7%9A%84%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86"><span class="reading-toc-text">评估标准的评估标准</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C-2"><span class="reading-toc-text">评估结果</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1989065495199106746">知乎专栏</a></p>
+</blockquote>
+<p>标签：Agentic RL；<a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Mid-training&amp;zhida_source=entity">Mid-training</a></p>
+<p>项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/stepfun-ai/StepDeepResearch">https://github.com/stepfun-ai/StepDeepResearch</a></p>
+<p><img src="/image/studio/f240fe1e005e27a2ed6e76be.jpg" alt=""></p>
+<p>整体架构</p>
+<h2 id="前言">前言</h2>
+<p>这篇论文主要关注agent中的web搜索和长篇报告的撰写，其核心的“原子能力拆解”和“强化学习训练范式”感觉可以迁移到我的文档理解agent中。研究这一篇论文也是想看一下agentic rl的发展现状。这里的原子能力提升，我觉得很像之前AgentEvolver那一篇提到的各个阶段使用小模型进行专业领域任务。</p>
+<h2 id="预备知识">预备知识</h2>
+<h2 id="背景">背景</h2>
+<p>当前智能体在处理研究任务时面临三大挑战：</p>
+<ol>
+<li><strong>任务错位</strong>：现有的基准测试（如 BrowseComp）多为有标准答案的多跳问答，而真实研究是开放且迭代的。</li>
+<li><strong>能力碎片化</strong>：智能体往往表现得像高效的爬虫，缺乏将碎片信息整合为深度论点的能力。</li>
+<li><strong>成本昂贵</strong>：依赖大型闭源模型（如 o1, <a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Gemini+2.0&amp;zhida_source=entity">Gemini 2.0</a>）导致推理成本极高。</li>
+</ol>
+<h2 id="贡献">贡献</h2>
+<ul>
+<li><strong>模型成果</strong>：推出了 32B 参数的 <strong>Step-DeepResearch</strong>，在性能上媲美 OpenAI 和 Gemini 的顶级服务。</li>
+<li><strong>方法论</strong>：提出了基于原子能力（Atomic Capabilities）的数据合成策略与三阶段训练流程。</li>
+<li><strong>基准测试</strong>：发布了 <strong>ADR-Bench</strong>，一个包含 9 大领域、针对中文真实研究场景的高质量基准测试。</li>
+</ul>
+<h2 id="相关工作">相关工作</h2>
+<h3 id="各类deepresearch框架介绍">各类<a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=deepresearch&amp;zhida_source=entity">deepresearch</a>框架介绍</h3>
+<ul>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=OpenAI+DeepResearch&amp;zhida_source=entity">OpenAI DeepResearch</a> &amp; <a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Gemini+DeepResearch&amp;zhida_source=entity">Gemini DeepResearch</a></strong></p>
+</li>
+<li>
+<p><strong>机制</strong>：将推理模型（如 o3-mini 或 Gemini Thinking）与异步任务管理结合。Gemini 引入了“动态研究蓝图（Dynamic Research Blueprints）”，允许根据反馈实时调整计划。</p>
+</li>
+<li>
+<p><strong>优点</strong>：利用了顶尖模型的极强推理能力；支持超长上下文（Gemini 达 1M tokens），能同时处理大量检索信息。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：<strong>系统复杂度极高</strong>，需要精密的异步编排；推理成本昂贵。</p>
+</li>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Claude+Research&amp;zhida_source=entity">Claude Research</a> &amp; Perplexity <a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Deep+Research&amp;zhida_source=entity">Deep Research</a></strong></p>
+</li>
+<li>
+<p><strong>机制</strong>：Claude 采用 Agentic 方式进行多次相互构建的搜索；Perplexity 则侧重于将 Bing 式索引与 LLM 结合，利用重排序（Reranking）提升精度。</p>
+</li>
+<li>
+<p><strong>优点</strong>：搜索实时性强，用户交互体验好。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：往往倾向于执行预定义的 SOP（标准作业程序），在面对极其开放或非典型的研究任务时，灵活性不足。</p>
+</li>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Kimi-Researcher&amp;zhida_source=entity">Kimi-Researcher</a> &amp; <a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=DeepResearcher&amp;zhida_source=entity">DeepResearcher</a> (基于 GRPO)</strong></p>
+</li>
+<li>
+<p><strong>机制</strong>：通过大规模强化学习（如 DeepSeek 提出的 GRPO 算法）在真实网页环境中进行端到端训练，使模型涌现出规划、验证和反思行为。</p>
+</li>
+<li>
+<p><strong>优点</strong>：<strong>原生性强</strong>，模型能自发进行纠错和路径调整；长程推理能力稳健。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：训练难度极大，对环境反馈的质量依赖性高。</p>
+</li>
+</ul>
+<p>整体上可以分成外部工作流框架和端到端的内化框架，具体特点如下：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>外部工作流框架 (如 <a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=LangChain&amp;zhida_source=entity">LangChain</a>/OpenAI)</th>
+<th>端到端内化框架 (如 Step-DeepResearch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实现逻辑</td>
+<td>靠外部代码/多 Agent 强制编排步调</td>
+<td>靠模型自身的“大脑”决定下一步做什么</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>较低（受限于预设流程）</td>
+<td>较高（能根据搜索结果自发调整路径）</td>
+</tr>
+<tr>
+<td>系统复杂性</td>
+<td>高（需要维护复杂的异步状态机）</td>
+<td>低（模型即系统，结构简洁）</td>
+</tr>
+<tr>
+<td>性能上限</td>
+<td>取决于底座模型和 Prompt 质量</td>
+<td>取决于训练数据的质量和 RL 策略</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>高（通常调用闭源模型 API）</td>
+<td>极低（可私有化部署中等规模开源模型）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="数据集构建方法">数据集构建方法</h2>
+<h3 id="规则与任务分解">规则与任务分解</h3>
+<p>利用 QwQ-32b 作为难度过滤器，剔除简单任务。通过知识图谱生成具有深度逻辑关联的复杂查询，训练模型将模糊意图拆解为可执行的子计划。</p>
+<h3 id="深度搜索与信息获取">深度搜索与信息获取</h3>
+<p>构建“主动阅读”数据，模拟模型阅读长篇学术文档的过程。通过 <strong><code>Search Agent</code></strong> 模拟真实网页交互，训练模型识别关键证据而非盲目抓取。</p>
+<h3 id="反思、验证与交叉验证">反思、验证与交叉验证</h3>
+<p>建立<strong>错误反思循环</strong>。当模型给出错误答案时，通过“结果验证 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></eq> 多轮反思”生成正负轨迹，训练模型在面对不可靠信息时具备证伪能力。</p>
+<h3 id="报告生成">报告生成</h3>
+<p>将报告撰写拆解为“初步草拟”与“精细打磨”。利用专家轨迹训练模型学习如何进行结构化组织，避免简单的信息堆砌。</p>
+<h2 id="训练过程">训练过程</h2>
+<p>基座模型：Qwen2.5-32B-Base</p>
+<h3 id="Mid-Training">Mid-Training</h3>
+<ul>
+<li><strong>32K 阶段</strong>：涵盖 150B Token，重点是内化原子能力。如图显示，随着 Token 量增加，模型在 FRAMES 等复杂任务上的表现呈线性增长。</li>
+<li><strong>128K 阶段</strong>：引入显式工具调用，在长上下文中强化规划与检索能力。</li>
+</ul>
+<p><img src="/image/studio/cfcbc2dba09bc7a614bb4b91.jpg" alt=""></p>
+<h3 id="SFT">SFT</h3>
+<p>使用前述合成的原子能力数据进行全量微调，使模型熟练掌握 ReAct 格式。</p>
+<h3 id="RL">RL</h3>
+<p>数据合成过程：</p>
+<ul>
+<li>高质量的示例和模板生成初始任务描述、评估标准；</li>
+<li>对评估标准进行简单的理由生成和归因；</li>
+</ul>
+<p>奖励设计：</p>
+<ul>
+<li>
+<p>宽松的内容奖励：评分标准的质量往往比裁判模型的绝对性能更为关键（也就是prompt写的越好效果就会越好？）</p>
+</li>
+<li>
+<p>严格的格式奖励：二进制信号，只有1和0：</p>
+</li>
+<li>
+<p>对于正向评分标准：我们将“完全满足”映射到 1，并将“部分满足”和“不满足”统一映射为 0。这种方法强调“除非完全满足否则无奖励”的原则，防止模型利用低质量的生成。</p>
+</li>
+<li>
+<p>对于负面评分标准：我们将“不满意”映射为 0，而“部分满意”和“完全满意”统一映射为 1。这确保了对期望结果的任何偏离都会受到惩罚，帮助模型避免不希望的行为。</p>
+</li>
+</ul>
+<p>核心算法：PPO</p>
+<h2 id="架构实现中的细节">架构实现中的细节</h2>
+<ul>
+<li>知识密集型文档检索：针对专业文献、财务报告和官方白皮书等长文档，系统采用包含超过 2000 万高质量项目的专用知识库。索引采用段落级粒度，避免因导入整篇文档引入的噪声。通过召回特定语义段落，模型以更低 token 成本获取高密度信息。</li>
+<li>权威感知排序启发式：在排序阶段，系统集成了权威提升因子。当语义相关性得分相近时，算法优先选择来自权威网站的内容，确保研究论点基于可验证的事实。此外，定制的搜索参数接口允许系统根据查询意图动态调整搜索行为。</li>
+<li>多模态感知工具：对于非结构化数据，我们集成了专用模块，包括 file_parser（文档解析）、asr（音频转写）和 analyze_image（图像分析），确保对复杂研究材料的高质量理解。</li>
+<li>感知优化型弹性浏览器：我们为研究任务引入了一种视觉冗余消除策略。该系统通过计算连续操作页面截图之间的 PHash（感知哈希）距离，动态识别视觉差异。在页面更新可忽略的情况下，系统抑制基于图像的反馈，并切换到纯文本流。该策略确保代理实时控制页面状态，同时显著减少多模态标记冗余。</li>
+</ul>
+<h2 id="数据集构建">数据集构建</h2>
+<p>领域：法律、计算机与信息技术、教育、金融与商业、科学与工程、社会生活、文学与艺术、医疗保健和政治。</p>
+<p><img src="/image/studio/6eee2ea3b3fba2dbfc63dcc3.jpg" alt=""></p>
+<h2 id="评估结果">评估结果</h2>
+<h3 id="评估标准">评估标准</h3>
+<p>采用多维度指标：信息完整性（Completeness）、内容深度（Depth）、需求契合度（Fitness）及可读性（<a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Readability&amp;zhida_source=entity">Readability</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>评估维度</th>
+<th>关注点 (Focus)</th>
+<th>详细准则与判断标准 (Detailed Criteria)</th>
+<th>场景化侧重建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息完整性 (Completeness)</td>
+<td>广度与覆盖面</td>
+<td>• 是否涵盖了任务的所有关键方面？（如行业分析需包含市场规模、竞争格局、政策背景等）。• 是否存在明显的信息遗漏？• 对于多部分组成的复杂指令，是否回应了所有的子问题？</td>
+<td>研究型任务：优先考虑覆盖面的完整性。</td>
+</tr>
+<tr>
+<td>内容深度 (Depth)</td>
+<td>洞察力与证据</td>
+<td>• 具体数据：是否使用了具体的数字/百分比（如“500亿市场”）而非模糊描述（如“市场很大”）。• 逻辑推演：是简单的搜索结果堆砌，还是进行了有效的逻辑归纳和推导？• 核心见解：是否触及了问题的关键点并提供了有价值的结论？</td>
+<td>分析型任务：优先考虑挖掘的深度。</td>
+</tr>
+<tr>
+<td>需求契合度 (Fitness)</td>
+<td>相关性与准确性</td>
+<td>• 意图理解：模型是否真正理解了用户的背景和深层意图？• 指令遵循：是否满足了格式限制？（如 SWOT 分析、表格输出等）。• 事实准确性：关键结论和数据点是否经过事实核查并准确无误？</td>
+<td>决策型任务：优先考虑结论的准确与对位。</td>
+</tr>
+<tr>
+<td>可读性 (Readability)</td>
+<td>组织与呈现</td>
+<td>• 视觉辅助：处理复杂信息（如时间线、对比）时，是否使用了合适的图表/Markdown 表格？• 结构层次：标题、加粗、摘要的使用是否让内容易于快速扫视？• 易读性：是否通过示例解释了艰深概念？是否有关键总结帮助理解？</td>
+<td>方案型任务：优先考虑步骤的可操作性与清晰度。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="评估标准的评估标准">评估标准的评估标准</h3>
+<p>为了保证评估的严谨性，论文提出了 Rubrics 构建的五大原则（<strong>Table 5</strong>），包括原子性（Atomicity）和可验证性（Verifiability）。</p>
+<h3 id="评估结果-2">评估结果</h3>
+<ul>
+<li><strong>ResearchRubrics</strong>：Step-DeepResearch 得分为 <strong>61.42</strong>，在性价比曲线上处于绝对领先地位。</li>
+<li><strong>细粒度对比</strong>：在与 OpenAI DeepResearch 和 Gemini DeepResearch 的对比中，Step-DeepResearch 在可读性和需求契合度上表现优异，虽然在极高难度的专业推理深度上受限于参数量略逊于顶级闭源模型，但整体 Elo 分数极高。</li>
+</ul>
+<p><img src="/image/studio/434fdbe6ce8ce4f53ea800d9.jpg" alt=""></p>
+<h2 id="看法">看法</h2>
+<ul>
+<li>有时间找一篇deepresearch的综述进行详细理解，对整个deepresearch的框架有一定的了解。</li>
+<li>这些指标构建方法和具体的评估标准应该mark一下，未来实验可能用的上。</li>
+<li>写论文的时候发现通过了内测审核，这周测试一下，整理出来分析结果。</li>
+</ul>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/30/zhihu-1989373584032945972/"><small>← 较新</small>20251230论文阅读-TableMind: An Autonomous Programmatic Agent for Tool-Augmented Table Reasoning</a><a href="/2025/12/26/zhihu-1987921859023509264/"><small>较早 →</small>20251226论文阅读-MemEvolve: Meta-Evolution of Agent Memory Systems</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

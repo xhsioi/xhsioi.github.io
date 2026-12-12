@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20260105论文阅读-RECURSIVE LANGUAGE MODELS · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-01-05">2026.01.05</time></div><h1>20260105论文阅读-RECURSIVE LANGUAGE MODELS</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 8 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#REPL"><span class="reading-toc-text">REPL</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE"><span class="reading-toc-text">实验设置</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="reading-toc-text">数据集</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">模型</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%96%B9%E6%B3%95%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">具体方法实现</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">实验结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%88%E6%9E%9C%E5%88%86%E6%9E%90"><span class="reading-toc-text">效果分析</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%80%97%E6%97%B6%E5%88%86%E6%9E%90"><span class="reading-toc-text">耗时分析</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%88%90%E6%9C%AC%E5%88%86%E6%9E%90"><span class="reading-toc-text">成本分析</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">结论</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90"><span class="reading-toc-text">一个例子</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%8E%AF%E5%A2%83%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="reading-toc-text">环境初始化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#root%E6%A8%A1%E5%9E%8B%E5%86%B3%E7%AD%96"><span class="reading-toc-text">root模型决策</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BB%93%E6%9E%9C%E5%8F%8D%E9%A6%88%E5%92%8C%E9%80%92%E5%BD%92%E8%B0%83%E7%94%A8"><span class="reading-toc-text">结果反馈和递归调用</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AD%90%E6%A8%A1%E5%9E%8B%E5%86%85%E9%83%A8%E8%AE%A1%E7%AE%97%EF%BC%88%E9%80%92%E5%BD%92%EF%BC%89"><span class="reading-toc-text">子模型内部计算（递归）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BB%93%E6%9E%9C%E6%B1%87%E6%80%BB"><span class="reading-toc-text">结果汇总</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1991533513304982013">知乎专栏</a></p>
+</blockquote>
+<p>标签：长上下文压缩；REPL 环境；</p>
+<p>项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/alexzhang13/rlm">https://github.com/alexzhang13/rlm</a></p>
+<p>原作者博客：<a href="https://link.zhihu.com/?target=https%3A//alexzhang13.github.io/blog/2025/rlm/">https://alexzhang13.github.io/blog/2025/rlm/</a></p>
+<h2 id="前言">前言</h2>
+<p>从最初的<a href="https://zhida.zhihu.com/search?content_id=268591762&amp;content_type=Article&amp;match_order=1&amp;q=Lingua&amp;zhida_source=entity">Lingua</a>开始，再到现在的<a href="https://zhida.zhihu.com/search?content_id=268591762&amp;content_type=Article&amp;match_order=1&amp;q=LLM&amp;zhida_source=entity">LLM</a>Lingua、minference、<a href="https://zhida.zhihu.com/search?content_id=268591762&amp;content_type=Article&amp;match_order=1&amp;q=deepseek-ocr&amp;zhida_source=entity">deepseek-ocr</a>、C3等等，我们可以看到上下文压缩是走的两条路，即直接对输入的文本进行压缩，实现文本-文本的处理；另一种是在编码中、编码之后对token进行优化，是模型内部的优化(kv-cache、压缩编码token等)。这一篇是第一种方法的又一种新实现，类似于现在一部分agent应用的记忆系统实现，将长上下文当作环境变量处理，让各种模型在环境中与长上下文进行交互。</p>
+<h2 id="预备知识">预备知识</h2>
+<h3 id="REPL">REPL</h3>
+<p><strong>REPL</strong> 是 <strong>Read-Eval-Print Loop</strong>（读取-求值-打印-循环）的缩写。它通常指代一种简单的、交互式的编程环境，比如你打开终端输入 <strong><code>python</code></strong> 后看到的那个可以边输入代码边看结果的窗口。</p>
+<ul>
+<li><strong>Read (读取)</strong>：环境读取模型生成的代码。</li>
+<li><strong>Eval (求值)</strong>：环境执行（运行）这段代码。</li>
+<li><strong>Print (打印)</strong>：将运行结果（输出、报错、变量值）返回给模型。</li>
+<li><strong>Loop (循环)</strong>：模型根据结果，继续思考并写下下一段代码。</li>
+</ul>
+<h2 id="背景">背景</h2>
+<p>尽管现代 LLMs 的上下文窗口在不断扩大，但模型在接近窗口极限时往往表现出性能显著下降的现象，即“上下文腐烂”。如图片左侧所示，即使是 GPT-5 这样的尖端模型，随着输入长度从 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">2^{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span></span></span></span></span></span></span></span></eq> 扩展到 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">2^{18}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">18</span></span></span></span></span></span></span></span></span></span></span></span></eq> 令牌，其在复杂任务（如 OOLONG）上的表现也会迅速恶化。目前的解决方法如上下文压缩或检索往往会丢失细粒度信息，无法处理需要对全文进行密集访问的任务。</p>
+<p><img src="/image/studio/b021075e86b9434423089168.jpg" alt=""></p>
+<p>随着输入长度和任务复杂度的增加，GPT-5 的性能显著下降，而 RLM 则保持强劲性能。红色区域之外的输入无法适应 GPT-5 的 272K token 上下文窗口，但 RLM 能有效地处理它们。</p>
+<h2 id="贡献">贡献</h2>
+<p>论文提出了一种将长提示词视为“外部环境变量”而非直接输入的新范式。其核心贡献包括：</p>
+<ul>
+<li><strong>RLM 推理策略</strong>：将长提示词加载到 Python REPL 环境中，允许模型通过编写代码（如正则搜索、切片）来探索上下文。</li>
+<li><strong>程序化递归</strong>：模型可以根据需要调用自身（子 LLM 调用）来处理提示词的特定片段，并汇总结果。</li>
+<li><strong>性能突破</strong>：RLMs 成功处理了超出模型物理窗口两个数量级的输入（达 10M+ 令牌），且在复杂推理任务中显著优于基础模型和常见的长文本插件。</li>
+</ul>
+<h2 id="实验设置">实验设置</h2>
+<h3 id="数据集">数据集</h3>
+<p>实验涵盖了不同复杂度和信息密度的任务，以验证模型在不同处理成本下的表现：</p>
+<ul>
+<li><strong>S-NIAH</strong>：大海捞针测试，信息处理成本随长度保持常数。</li>
+<li><strong>BrowseComp-Plus (1K documents)</strong>：深度搜索任务，包含 1000 个文档，约 6M-11M 令牌。</li>
+<li><strong>OOLONG</strong>：长文本推理基准，处理成本随长度线性增长 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></eq>，即推理过程需要结合文档中的所有信息。</li>
+<li><strong>OOLONG-Pairs</strong>：论文改进的合成任务，要求对文本块进行两两组合推理，处理成本呈平方增长 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></eq>。</li>
+<li><strong>LongBench-v2 CodeQA</strong>：代码库理解任务。</li>
+</ul>
+<h3 id="模型">模型</h3>
+<p>使用的模型包括闭源的 <strong>GPT-5</strong> 和开源的 <strong><a href="https://zhida.zhihu.com/search?content_id=268591762&amp;content_type=Article&amp;match_order=1&amp;q=Qwen3-Coder-480B-A35B&amp;zhida_source=entity">Qwen3-Coder-480B-A35B</a></strong>。</p>
+<h2 id="具体方法实现">具体方法实现</h2>
+<p>RLM 的实现逻辑如图所示。模型并不直接读取 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></eq>，而是在 REPL 环境中将 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></eq> 设为一个变量名。系统提供：</p>
+<ol>
+<li><code>context</code> 变量：存储长文本。</li>
+<li><code>llm_query</code> 函数：允许模型在环境内部发起递归调用。</li>
+<li>代码执行能力：模型编写 Python 代码（如 <code>chunk = context[:10000]</code>）来分解任务。</li>
+</ol>
+<p><img src="/image/studio/0f22015681d06ef2b018397b.jpg" alt=""></p>
+<p>它将输入提示作为变量加载到 Python REPL 环境 E 中，并编写代码来窥探、分解并在变量的程序片段上递归地调用自身</p>
+<h2 id="实验结果">实验结果</h2>
+<h3 id="效果分析">效果分析</h3>
+<ul>
+<li>在 <strong>OOLONG-Pairs</strong>（平方复杂度）任务中，基础 GPT-5 的 F1 分数接近 0%，而 RLM(GPT-5) 达到了 58%。</li>
+<li>在 <strong>BrowseComp-Plus</strong>（10M 级令牌）中，RLM(GPT-5) 的准确率为 91.33%，远超摘要代理（Summary agent）的 70.47% 和基础模型的失败表现。</li>
+<li>RLM 的性能随长度增加的衰减速度远慢于基础模型，证明了其在长文本处理上的稳定性。</li>
+</ul>
+<p><img src="/image/studio/076529d5ff8fd4942e256fcc.jpg" alt=""></p>
+<p>不同方法在复杂度不同的长上下文基准测试中的性能比较。灰色部分是每个任务上每种方法的平均 API 成本±标准差</p>
+<h3 id="耗时分析">耗时分析</h3>
+<p>这是 RLM 目前的局限性。如下图所示，由于 RLM 采用顺序/阻塞式的递归调用，其运行时间（runtime）具有很高的方差，且通常比单次模型调用更长。</p>
+<p><img src="/image/studio/c1f606c2dcd4ebe572cbfa32.jpg" alt=""></p>
+<p>GPT-5 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp（1K）上所有方法的运行时四分位数。绘制了 25 分位、50 分位、75 分位和 95 分位数</p>
+<p><img src="/image/studio/d68bb1fab3cd4159ddef4903.jpg" alt=""></p>
+<p>Qwen3-Coder-480B 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp（1K）上的运行时间分位数图</p>
+<h3 id="成本分析">成本分析</h3>
+<p>如效果分析中的图所示，RLM 的平均成本与基础模型调用相当，甚至在某些长文本任务中更便宜，因为模型可以有选择地查看上下文。<strong>但在极端情况下（长轨迹），成本会显著增加。</strong></p>
+<h2 id="结论">结论</h2>
+<p>RLMs 是处理长文本的一种模型无关且通用的推理策略。通过将符号操作（代码）与神经推理（递归调用）结合，RLM 避开了 Transformer 物理窗口的硬性限制。但是可以看到，直接对prompt进行交互虽然能一定程度上优化长下文遗忘的问题，但是会带来不稳定的成本消耗和时间消耗。</p>
+<h2 id="一个例子">一个例子</h2>
+<p>总感觉不看例子很难理解他的交互是如何实现的。</p>
+<h3 id="环境初始化">环境初始化</h3>
+<p>启动一个 <strong>Python REPL（交互式编程环境）</strong>。</p>
+<ul>
+<li><strong>输入变量：</strong> <strong><code>context</code></strong> = [存储了 1000 个文档字符串的列表]</li>
+<li><strong>可用函数：</strong> <strong><code>llm_query(task_description, text_snippet)</code></strong>（这是递归调用的核心）。</li>
+</ul>
+<h3 id="root模型决策">root模型决策</h3>
+<p><strong>THINK:</strong> 我需要找到关于 2023 年选美比赛的信息。我先用正则搜索关键词“beauty pageant”或“contest”，看看哪些文档提到了这些。</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text"># 根模型生成的代码
+import re
+keywords = ["beauty pageant", "winner", "2023", "celebration"]
+matches = []
+
+for i, doc in enumerate(context):
+    if any(k in doc.lower() for k in keywords):
+        matches.append((i, doc[:200])) # 记录文档索引和前 200 个字符预览
+
+print(f"找到 &#123;len(matches)&#125; 个匹配文档：&#123;matches&#125;")<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="结果反馈和递归调用">结果反馈和递归调用</h3>
+<p>OBSERVATION：<strong>找到 2 个匹配文档：索引为 6 和 852</strong></p>
+<p><strong>THINK:</strong> 文档 6 似乎包含相关信息。我将调用 <strong><code>llm_query</code></strong> 让子模型提取具体名字。</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text"># 根模型生成的第二段代码
+# 调用子模型，只把文档 6 的内容传给它
+sub_task = "从这段文本中提取 2023 年选美冠军的名字。如果找不到，请说明原因。"
+snippet = context[6]
+answer_6 = llm_query(sub_task, snippet)
+
+print(f"文档 6 的提取结果: &#123;answer_6&#125;")<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="子模型内部计算（递归）">子模型内部计算（递归）</h3>
+<ul>
+<li><strong>子模型的输入：</strong> 只有文档 6 的内容（可能只有几千字，完全在窗口内）。</li>
+<li><strong>子模型输出：</strong> “在文档 6 中提到，2023 年庆典的选美冠军是 Maria Dalmacio。”</li>
+</ul>
+<h3 id="结果汇总">结果汇总</h3>
+<p>root模型收到子模型的回答 <strong><code>answer_6</code></strong>。</p>
+<p><strong>THINK:</strong> 我已经拿到了确切的名字。为了保险，我简单检查一下文档 852，发现它只是个活动预告。现在可以给出结论了。</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text"># 根模型最后的操作
+FINAL("2023 年该小镇选美比赛的冠军是 Maria Dalmacio。")<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<h2 id="看法">看法</h2>
+<p>从研究趋势来看，RLM 代表了逻辑推理思维在长文本领域的应用。其通过增加推理时的计算量来换取更高的准确度，这与近期流行的强化学习推理模型思路一致。未来的改进方向可能包括：</p>
+<ul>
+<li><strong>训练专用模型</strong>：目前的 RLM 是通过 Prompting 实现的，如果针对性地训练模型作为某个节点进行决策，性能可能会更强，多个小模型的本地部署在降低调用成本的同时，还可以针对场景进行推理过程的优化。</li>
+<li><strong>并行化执行</strong>：解决目前顺序调用导致的延迟问题，后续应该优化子模型的调用方式。（优先级最高）</li>
+<li>递归深度：这里通过实验可以注意到，作者为了简化实验和控制成本，将最大递归深度设置为了 1。更长的轨迹或许能带来更多的性能提升，但是随之而来的耗时问题就要更加严重了。</li>
+</ul>
+<p>看完之后，我感觉和RAG很像，只是这里的检索换成了LLM进行代码检索，更加灵活了。</p>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2026/01/06/zhihu-1991904045598793736/"><small>← 较新</small>20260106论文阅读-OpenOneRec Technical Report</a><a href="/2026/01/04/zhihu-1991135555778525019/"><small>较早 →</small>20260104论文阅读-Evaluating Parameter Efficient Methods for RLVR</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

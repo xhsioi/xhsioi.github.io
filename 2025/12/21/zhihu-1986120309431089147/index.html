@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20251218论文阅读-Memory in the Age of AI Agents: A Survey · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-21">2025.12.21</time></div><h1>20251218论文阅读-Memory in the Age of AI Agents: A Survey</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 9 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">智能体记忆的定义</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#LLM%E8%AE%B0%E5%BF%86"><span class="reading-toc-text">LLM记忆</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%88RAG%EF%BC%89"><span class="reading-toc-text">检索增强生成（RAG）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B"><span class="reading-toc-text">上下文工程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E8%A1%A8%E7%8E%B0%E5%BD%A2%E5%BC%8F"><span class="reading-toc-text">智能体记忆的表现形式</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E4%BD%9C%E7%94%A8%E5%92%8C%E7%9B%AE%E7%9A%84"><span class="reading-toc-text">智能体记忆的作用和目的</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E4%BA%8B%E5%AE%9E%E8%AE%B0%E5%BF%86-Factual-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E4%B8%80%E8%87%B4%E6%80%A7%E2%80%9D%E4%B8%8E%E2%80%9C%E7%9F%A5%E8%AF%86%E2%80%9D"><span class="reading-toc-text">1. 事实记忆 (Factual Memory) —— 解决“一致性”与“知识”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E7%BB%8F%E9%AA%8C%E8%AE%B0%E5%BF%86-Experiential-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E8%87%AA%E8%BF%9B%E5%8C%96%E2%80%9D%E4%B8%8E%E2%80%9C%E8%83%BD%E5%8A%9B%E2%80%9D"><span class="reading-toc-text">2. 经验记忆 (Experiential Memory) —— 解决“自进化”与“能力”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E5%B7%A5%E4%BD%9C%E8%AE%B0%E5%BF%86-Working-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E6%B3%A8%E6%84%8F%E5%8A%9B%E2%80%9D%E4%B8%8E%E2%80%9C%E6%8E%A8%E7%90%86%E6%95%88%E7%8E%87%E2%80%9D"><span class="reading-toc-text">3. 工作记忆 (Working Memory) —— 解决“注意力”与“推理效率”</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E5%8A%A8%E6%80%81%E5%8F%98%E5%8C%96%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">智能体记忆的动态变化实现</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E8%AE%B0%E5%BF%86%E7%9A%84%E5%BD%A2%E6%88%90-Formation-%E2%80%94%E2%80%94-%E4%BB%8E%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E5%88%B0%E8%AE%B0%E5%BF%86%E5%8D%95%E5%85%83"><span class="reading-toc-text">1. 记忆的形成 (Formation) —— 从原始数据到记忆单元</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E8%AE%B0%E5%BF%86%E7%9A%84%E6%BC%94%E5%8C%96-Evolution-%E2%80%94%E2%80%94-%E7%BB%B4%E6%8A%A4%E8%AE%B0%E5%BF%86%E5%BA%93%E7%9A%84%E8%B4%A8%E9%87%8F"><span class="reading-toc-text">2. 记忆的演化 (Evolution) —— 维护记忆库的质量</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E8%AE%B0%E5%BF%86%E7%9A%84%E6%A3%80%E7%B4%A2-Retrieval-%E2%80%94%E2%80%94-%E5%9C%A8%E6%AD%A3%E7%A1%AE%E7%9A%84%E6%97%B6%E9%97%B4%E8%8E%B7%E5%8F%96%E6%AD%A3%E7%A1%AE%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">3. 记忆的检索 (Retrieval) —— 在正确的时间获取正确的信息</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E6%9C%AA%E6%9D%A5%E5%8F%91%E5%B1%95%E6%96%B9%E5%90%91"><span class="reading-toc-text">智能体记忆的未来发展方向</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E8%BF%88%E5%90%91%E5%85%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E7%9A%84%E8%AE%B0%E5%BF%86%E8%AE%BE%E8%AE%A1-Automation-Oriented-Memory-Design"><span class="reading-toc-text">1. 迈向全自动化的记忆设计 (Automation-Oriented Memory Design)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E9%A9%B1%E5%8A%A8%E7%9A%84%E8%AE%B0%E5%BF%86-RL-driven-Memory"><span class="reading-toc-text">2. 强化学习驱动的记忆 (RL-driven Memory)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E5%A4%9A%E6%A8%A1%E6%80%81%E8%AE%B0%E5%BF%86-Multimodal-Memory"><span class="reading-toc-text">3. 多模态记忆 (Multimodal Memory)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#4-%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%85%B1%E4%BA%AB%E8%AE%B0%E5%BF%86-Shared-Memory-for-Multi-Agent"><span class="reading-toc-text">4. 多智能体共享记忆 (Shared Memory for Multi-Agent)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-%E8%AE%B0%E5%BF%86%E7%9A%84%E5%8F%AF%E4%BF%A1%E4%B8%8E%E5%AE%89%E5%85%A8-Trustworthiness"><span class="reading-toc-text">5. 记忆的可信与安全 (Trustworthiness)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#6-%E7%94%9F%E6%88%90%E5%BC%8F%E8%AE%B0%E5%BF%86%E4%B8%8E%E7%B1%BB%E4%BA%BA%E8%AE%A4%E7%9F%A5-Generative-Human-like"><span class="reading-toc-text">6. 生成式记忆与类人认知 (Generative &amp; Human-like)</span></a></li></ol></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1986120309431089147">知乎专栏</a></p>
+</blockquote>
+<p><img src="/image/studio/b65d8f887dafcf3273a01bb7.jpg" alt=""></p>
+<p>多种记忆形式和记忆分类</p>
+<h2 id="智能体记忆的定义">智能体记忆的定义</h2>
+<h3 id="背景">背景</h3>
+<p>当基于 LLM 的智能体与环境交互时，其瞬时观察 o 通常不足以进行有效的决策。因此，智能体依赖于从先前交互中获取的额外信息。这种记忆的形式多样，包括文本缓冲区、键值存储、向量数据库、图结构或任何混合表示形式。</p>
+<p><img src="/image/studio/53b10a4012db615e95bd8628.jpg" alt=""></p>
+<p>智能体记忆、RAG、上下文工程、大模型记忆的关系</p>
+<h3 id="LLM记忆">LLM记忆</h3>
+<p>关注于LLM 内部记忆：</p>
+<ul>
+<li>管理转换器的键-值（KV）缓存；</li>
+<li>设计长上下文处理机制；</li>
+<li>修改模型架构：RWKV、<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=Mamba&amp;zhida_source=entity">Mamba</a>、基于扩散的 LM；</li>
+</ul>
+<p>LLM记忆和agent记忆有重叠的部分：</p>
+<ul>
+<li>少样本学习：few-shot</li>
+<li>自我反思：Self-refine</li>
+<li><a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=kv+cache&amp;zhida_source=entity">kv cache</a>压缩：<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=AutoCompressor&amp;zhida_source=entity">AutoCompressor</a>, SnapKV</li>
+</ul>
+<h3 id="检索增强生成（RAG）">检索增强生成（RAG）</h3>
+<p>区别：</p>
+<ul>
+<li>
+<p>RAG：</p>
+</li>
+<li>
+<p>主要是在 LLM 中增加对静态知识源的访问，无论是平面文档存储、结构化知识库，还是外部索引的大型语料库以支持按需检索；</p>
+</li>
+<li>
+<p>RAG 主要应用于为 LLMs 增强来自外部的、用于单个推理任务的较大上下文；</p>
+</li>
+<li>
+<p>评估指标：需要多跳查询和知识密集型基准测试</p>
+</li>
+<li>
+<p>分类：</p>
+</li>
+<li>
+<p>模块化RAG：将检索流程分解为明确指定的组件，如索引、候选检索、重新排序、过滤和上下文组装，这些组件以很大程度上静态和管道化的方式运行</p>
+</li>
+<li>
+<p>图RAG：，范围从知识图谱到概念图谱或文档-实体关系，并利用图遍历或基于图的排序算法来检索上下文</p>
+</li>
+<li>
+<p>agent RAG：PlanRAG、Self-RAG</p>
+</li>
+<li>
+<p>agent记忆：</p>
+</li>
+<li>
+<p>在智能体与环境的持续交互中实例化的，将智能体自身行动和环境反馈生成的新信息不断纳入持久记忆库；</p>
+</li>
+<li>
+<p>智能体记忆系统通常在需要持续多轮交互、时间依赖性或环境驱动适应的设置中进行评估；</p>
+</li>
+<li>
+<p>评估指标：长上下文对话评估、复杂问题解决和深度研究基准测试、终身学习基准测试；</p>
+</li>
+</ul>
+<h3 id="上下文工程">上下文工程</h3>
+<h2 id="智能体记忆的表现形式">智能体记忆的表现形式</h2>
+<ul>
+<li>
+<p>记忆的存储位置和表现形式：</p>
+</li>
+<li>
+<p>token级记忆：以显式和离散单元组织的记忆，这些单元可以单独访问、修改和重建。</p>
+</li>
+<li>
+<p>1D记忆：记忆以单元序列或单元包的形式累积（例如，片段、轨迹、块）。这些单元可能包括文本片段、用户画像、经验轨迹、它们对应的向量表示或多模态条目。</p>
+</li>
+<li>
+<p>2D记忆：单元通过图、树、表等方式相关联，没有跨层关系。结构明确，但非分层，其中邻接性、父子顺序或语义分组等关系被编码在同一个平面内。</p>
+</li>
+<li>
+<p>3D记忆：跨越多层并具有层间链接的结构，形成体积化或分层内存。</p>
+</li>
+</ul>
+<p><img src="/image/studio/1115bb2b1735e08b1bd536b8.jpg" alt=""></p>
+<p>三种token级记忆的实现形式</p>
+<ul>
+<li>
+<p>相关工作：</p>
+</li>
+<li>
+<p>检索精度优化：将信息压缩成紧凑的寓意表示或者qa对；通过句法元组将数据进行<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=%E4%BA%94%E5%85%83%E7%BB%84&amp;zhida_source=entity">五元组</a>切分（主语、谓语、宾语、修饰语、上下文）（SemanticAnchor (Chatterjee and Agarwal, 2025)）；</p>
+</li>
+<li>
+<p>多模态记忆存储：转换为轻量级语言描述；</p>
+</li>
+<li>
+<p>视频记忆存储：储存最近帧的特征、将短期记忆和长期记忆分开（一个库存储视频原始视觉特征，一个保留查询嵌入）</p>
+</li>
+<li>
+<p>3D记忆：GraphRAG、ILM-TR、EMG-RAG等等，往往都是树状类型、子类索引和实体级知识图谱等多个层次构成</p>
+</li>
+<li>
+<p>参数化记忆：存储在模型参数中的记忆，其中信息通过参数空间的统计模式编码</p>
+</li>
+<li>
+<p>原始参数记忆：原始权重、偏差</p>
+</li>
+<li>
+<p>外部参数记忆：记忆存储在额外的或辅助的参数集中，例如适配器、<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=LoRA&amp;zhida_source=entity">LoRA</a> 模块或轻量级代理模型。这些方法引入新参数来承载记忆，而无需修改原始模型权重。</p>
+</li>
+<li>
+<p>相关工作：</p>
+</li>
+<li>
+<p>预训练阶段加入了记忆机制，解决长尾世界知识难以压缩到有限模型参数的问题（LMLM、HierMemLM）</p>
+</li>
+</ul>
+<p><img src="/image/studio/b530d52c69c09ebbacf77d07.jpg" alt=""></p>
+<p>参数化记忆的多种实现形式</p>
+<ul>
+<li>
+<p>潜在记忆（人类不可读）：以模型内部隐藏状态、连续表示或演变的潜在结构表示的记忆。（例如，KV 缓存、激活值、隐藏状态、潜在嵌入）</p>
+</li>
+<li>
+<p>生成：潜在记忆由独立模型或模块产生，然后作为可重用的内部表征提供给智能体。（类似prompt压缩）</p>
+</li>
+<li>
+<p>重用：潜在记忆直接从先前计算中继承，最突出的是 KV 缓存重用（在同一轮次内或跨轮次），以及传播隐藏状态的循环或状态控制器。</p>
+</li>
+<li>
+<p>转换：现有的潜在状态被转换为新的表示形式（例如，蒸馏、池化或压缩），以便代理在减少延迟和上下文占用空间的同时保留核心信息。</p>
+</li>
+</ul>
+<p><img src="/image/studio/bf58f475e493342571872dcf.jpg" alt=""></p>
+<p>潜在记忆的实现过程，包括生成、重用和转换（感觉比较硬核）</p>
+<h2 id="智能体记忆的作用和目的">智能体记忆的作用和目的</h2>
+<p>记忆是将“无状态”的大语言模型（LLM）转变为“有状态、可持续、可适应”的智能体的关键。论文将记忆的功能划分为三大支柱，解决了智能体“我是谁”、“怎么做”和“当下关注什么”的问题：</p>
+<h3 id="1-事实记忆-Factual-Memory-——-解决“一致性”与“知识”"><strong>1. 事实记忆 (Factual Memory) —— 解决“一致性”与“知识”</strong></h3>
+<ul>
+<li>
+<p><strong>定义：</strong> 存储关于用户、环境和世界的声明性知识（Declarative Knowledge）。</p>
+</li>
+<li>
+<p><strong>目的：</strong></p>
+</li>
+<li>
+<p><strong>用户侧（User Factual）：</strong> 维持<strong>对话连贯性</strong>和<strong>人设一致性</strong>。例如，记住用户的喜好、历史承诺，防止智能体“精神分裂”或重复提问。</p>
+</li>
+<li>
+<p><strong>环境侧（Environment Factual）：</strong> 维持对外部世界的认知，包括文档知识库、工具状态等，解决模型知识过时和幻觉问题。</p>
+</li>
+</ul>
+<h3 id="2-经验记忆-Experiential-Memory-——-解决“自进化”与“能力”"><strong>2. 经验记忆 (Experiential Memory) —— 解决“自进化”与“能力”</strong></h3>
+<ul>
+<li>
+<p><strong>定义：</strong> 存储过去的行动轨迹、思维链和反馈结果（类似于人类的程序性记忆）。</p>
+</li>
+<li>
+<p><strong>目的：</strong> 实现<strong>持续学习</strong>。智能体不应在同一个坑里跌倒两次。</p>
+</li>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=%E6%A1%88%E4%BE%8B%E5%BA%93&amp;zhida_source=entity">案例库</a> (Case-based)：</strong> 存储具体的成功/失败案例，用于参考。</p>
+</li>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=%E7%AD%96%E7%95%A5%E5%BA%93&amp;zhida_source=entity">策略库</a> (Strategy-based)：</strong> 从经历中提炼出抽象的规则、工作流或思维模板。</p>
+</li>
+<li>
+<p><strong>技能库 (Skill-based)：</strong> 将经验转化为可调用的代码、API 或工具，实现能力的固化。</p>
+</li>
+</ul>
+<h3 id="3-工作记忆-Working-Memory-——-解决“注意力”与“推理效率”"><strong>3. 工作记忆 (Working Memory) —— 解决“注意力”与“推理效率”</strong></h3>
+<ul>
+<li>
+<p><strong>定义：</strong> 对当前上下文窗口（Context Window）的主动管理机制，而不仅仅是被动的缓存。</p>
+</li>
+<li>
+<p><strong>目的：</strong> 在有限的 Token 预算下进行复杂推理。</p>
+</li>
+<li>
+<p><strong>单轮：</strong> 通过压缩无关信息，提高信息密度。</p>
+</li>
+<li>
+<p><strong>多轮：</strong> 通过<strong>状态折叠 (State Folding)</strong> 和<strong>认知规划</strong>，将漫长的历史交互压缩为紧凑的“当前状态”，防止随着对话变长导致模型“窒息”或遗忘目标。</p>
+</li>
+</ul>
+<p><img src="/image/studio/3ab8f5726fbec8688fb38fd8.jpg" alt=""></p>
+<p>长期记忆和短期记忆的构成，感觉在业务场景中做的更多的是工作记忆</p>
+<h2 id="智能体记忆的动态变化实现">智能体记忆的动态变化实现</h2>
+<p>记忆不是静态的数据库，而是一个具有完整生命周期的动态过程。论文将其拆解为三个核心操作阶段：</p>
+<h3 id="1-记忆的形成-Formation-——-从原始数据到记忆单元"><strong>1. 记忆的形成 (Formation) —— 从原始数据到记忆单元</strong></h3>
+<p>智能体如何处理接收到的信息？</p>
+<ul>
+<li><strong>语义摘要：</strong> 将长对话压缩为精简的文本。</li>
+<li><strong>结构化构建：</strong> 提取实体关系，构建知识图谱（Knowledge Graph）或树状结构。</li>
+<li><strong>参数化内化 (Parametric Internalization)：</strong> <strong>这是最高级的形式</strong>。通过梯度更新（如模型编辑、LoRA），将外部知识直接“写”进模型的权重里，使其成为模型本能的一部分，无需检索即可调用。</li>
+</ul>
+<h3 id="2-记忆的演化-Evolution-——-维护记忆库的质量"><strong>2. 记忆的演化 (Evolution) —— 维护记忆库的质量</strong></h3>
+<p>随着时间推移，记忆库会变乱，因此需要动态维护：</p>
+<ul>
+<li><strong>整合 (Consolidation)：</strong> 将碎片化的短期记忆合并为长期见解（Insight）。例如，从多次对话中总结出“用户喜欢科幻片”。</li>
+<li><strong>更新 (Updating)：</strong> 解决冲突。当新信息与旧记忆矛盾时，通过修改数据库或模型编辑来修正认知。</li>
+<li><strong>遗忘 (Forgetting)：</strong> 模拟人类的遗忘机制，包括<strong>基于时间</strong>（丢弃最旧的）、<strong>基于频率</strong>（丢弃不常用的）和<strong>基于重要性</strong>（通过模型判断价值，丢弃无关琐事）的遗忘，以释放认知负荷。</li>
+</ul>
+<h3 id="3-记忆的检索-Retrieval-——-在正确的时间获取正确的信息"><strong>3. 记忆的检索 (Retrieval) —— 在正确的时间获取正确的信息</strong></h3>
+<p>这不再是简单的关键词匹配，而是一个复杂的认知决策：</p>
+<ul>
+<li><strong>时机与意图：</strong> 智能体自主决定“何时检索”以及“检索什么”（而不是每句话都去搜库）。</li>
+<li><strong>查询构造：</strong> 将用户的模糊问题重写为精准的检索语句。</li>
+<li><strong>检索策略：</strong> 结合<strong>语义检索</strong>（向量相似度）和<strong>图检索</strong>（利用知识图谱的关联性进行多跳推理）。</li>
+<li><strong>后处理：</strong> 对检索结果进行重排序和过滤，确保只有最有用的信息进入上下文。</li>
+</ul>
+<h2 id="智能体记忆的未来发展方向">智能体记忆的未来发展方向</h2>
+<p>论文指出了从当前的“RAG（检索增强）”向真正的“Agentic Memory（智能体记忆）”演进的几个关键趋势：</p>
+<h3 id="1-迈向全自动化的记忆设计-Automation-Oriented-Memory-Design"><strong>1. 迈向全自动化的记忆设计 (Automation-Oriented Memory Design)</strong></h3>
+<ul>
+<li>目前的记忆结构（如 Key-Value 对、图谱）多为人为设计。未来，智能体可能<strong>自主发明</strong>最适合任务的记忆存储格式，甚至人类无法读懂，但机器效率极高。</li>
+</ul>
+<h3 id="2-强化学习驱动的记忆-RL-driven-Memory"><strong>2. 强化学习驱动的记忆 (RL-driven Memory)</strong></h3>
+<ul>
+<li>目前的记忆管理多基于规则（如 LRU 算法）。未来将转向<strong>端到端的强化学习</strong>。智能体通过与环境交互的奖励信号，自己学会“该记什么”、“该忘什么”以及“何时去回忆”，形成最优的记忆策略。</li>
+</ul>
+<h3 id="3-多模态记忆-Multimodal-Memory"><strong>3. <a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=2&amp;q=%E5%A4%9A%E6%A8%A1%E6%80%81%E8%AE%B0%E5%BF%86&amp;zhida_source=entity">多模态记忆</a> (Multimodal Memory)</strong></h3>
+<ul>
+<li>记忆将不再局限于文本。智能体将拥有包含视觉、听觉、触觉数据的统一记忆空间。未来的挑战在于如何将不同模态的数据对齐并压缩到同一个潜在空间（Latent Space）中。</li>
+</ul>
+<h3 id="4-多智能体共享记忆-Shared-Memory-for-Multi-Agent"><strong>4. 多智能体共享记忆 (<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=Shared+Memory&amp;zhida_source=entity">Shared Memory</a> for Multi-Agent)</strong></h3>
+<ul>
+<li><strong>群体记忆 (<a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=Swarm+Memory&amp;zhida_source=entity">Swarm Memory</a>)：</strong> 多个智能体共享一个中央知识库，实现“一人学习，全员即时掌握”。</li>
+<li><strong><a href="https://zhida.zhihu.com/search?content_id=267956520&amp;content_type=Article&amp;match_order=1&amp;q=%E5%BF%83%E6%99%BA%E7%90%86%E8%AE%BA&amp;zhida_source=entity">心智理论</a> (Theory of Mind)：</strong> 智能体记忆中不仅包含世界知识，还包含对其他智能体心理状态的建模，以支持复杂的协作。</li>
+</ul>
+<h3 id="5-记忆的可信与安全-Trustworthiness"><strong>5. 记忆的可信与安全 (Trustworthiness)</strong></h3>
+<ul>
+<li><strong>隐私与遗忘权：</strong> 如何确保敏感记忆被物理删除（Unlearning）。</li>
+<li><strong>抗幻觉：</strong> 记忆系统必须具备自我验证机制，防止错误的记忆导致连锁的推理错误。</li>
+</ul>
+<h3 id="6-生成式记忆与类人认知-Generative-Human-like"><strong>6. 生成式记忆与类人认知 (Generative &amp; Human-like)</strong></h3>
+<ul>
+<li><strong>生成式重构：</strong> 借鉴人类大脑，未来的记忆可能不是“回放录像”，而是基于当前上下文的<strong>生成式重构</strong>（Generative Reconstruction）。</li>
+<li><strong>睡眠整合机制：</strong> 引入类似于人类“睡眠”的离线阶段，让智能体在空闲时整理、压缩和优化记忆，将短期经历转化为长期智慧。</li>
+</ul>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/22/zhihu-1986532539326825883/"><small>← 较新</small>20251222论文阅读-Mid-Training of Large Language Models: A Survey</a><a href="/2025/12/21/zhihu-1986118885326471410/"><small>较早 →</small>20251220论文阅读-Gated Attention for Large Language Models</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

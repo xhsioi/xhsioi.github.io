@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20251226论文阅读-MemEvolve: Meta-Evolution of Agent Memory Systems · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-26">2025.12.26</time></div><h1>20251226论文阅读-MemEvolve: Meta-Evolution of Agent Memory Systems</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 9 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#EvolveLab%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">EvolveLab实现</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%86%85%E9%83%A8%E5%87%BD%E6%95%B0%E8%A7%A3%E6%9E%90"><span class="reading-toc-text">内部函数解析</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#12%E7%A7%8D%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">12种经典架构实现</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B5%81%E7%A8%8B%E7%A4%BA%E4%BE%8B"><span class="reading-toc-text">流程示例</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#MemEvolve%E5%85%83%E8%BF%9B%E5%8C%96%E8%AE%B0%E5%BF%86%E6%A1%86%E6%9E%B6%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">MemEvolve元进化记忆框架实现</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#A-%E5%86%85%E5%BE%AA%E7%8E%AF%EF%BC%9A%E7%BB%8F%E9%AA%8C%E8%BF%9B%E5%8C%96-Inner-Loop-Experience-Evolution"><span class="reading-toc-text">A. 内循环：经验进化 (Inner Loop: Experience Evolution)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#B-%E5%A4%96%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9E%B6%E6%9E%84%E8%BF%9B%E5%8C%96-Outer-Loop-Architectural-Evolution"><span class="reading-toc-text">B. 外循环：架构进化 (Outer Loop: Architectural Evolution)</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE"><span class="reading-toc-text">实验设置</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">实验结果</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%B1%80%E9%99%90%E6%80%A7"><span class="reading-toc-text">局限性</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">结论</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1987921859023509264">知乎专栏</a></p>
+</blockquote>
+<p>标签：智能体记忆；</p>
+<p>项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/bingreeky/MemEvolve">https://github.com/bingreeky/MemEvolve</a></p>
+<p><img src="/image/studio/59e6b9f299a43845c0cba71b.jpg" alt=""></p>
+<h2 id="前言">前言</h2>
+<p>智能体记忆之前接触过mem0等技术，要么是引入多种数据库改变存储、检索方法；要么就是进行记忆压缩，实时进行记忆的更新；显然这一篇更关注于记忆动态更新的论文，不同的是既有大模型内部记忆的更新，也有数据库的更新。</p>
+<h2 id="背景">背景</h2>
+<p>先前的工作（如 <strong>Voyager</strong>, <strong><a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=ExpeL&amp;zhida_source=entity">ExpeL</a></strong>, <strong>SkillWeaver</strong>）主要通过手动预设的记忆逻辑来运行。这些系统虽然能通过环境交互积累经验，但其底层逻辑（如何提取、如何检索）是固定的。</p>
+<ul>
+<li><strong>核心局限</strong>：目前的存储架构是“静态”的。虽然记忆促进了智能体层面的进化，但面对数学推理、网页操作或科学研究等迥异的任务时，一套固定的记忆管道无法实现针对性的效能优化。</li>
+</ul>
+<h2 id="贡献">贡献</h2>
+<ul>
+<li><strong><a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=EvolveLab&amp;zhida_source=entity">EvolveLab</a> 实现</strong>：论文推出了一个名为 <strong>EvolveLab</strong> 的模块化代码库，将 12 种代表性记忆系统统一拆解为四个标准组件：<strong>Encode（编码）、Store（存储）、Retrieve（检索）、Manage（管理）</strong>。</li>
+<li><strong>MemEvolve 框架</strong>：提出了一种元进化框架，能够同时进化“记忆内容”和“记忆代码”。</li>
+</ul>
+<p><img src="/image/studio/f49a8ae5c25ccde23af7f20c.jpg" alt=""></p>
+<p>可以看到，大部分的智能体、多智能体的框架在前期是没有记忆管理模块，同时编码、存储、检索和管理方式大有不同。</p>
+<h2 id="EvolveLab实现">EvolveLab实现</h2>
+<p>四个部分组成，包括：</p>
+<ul>
+<li><strong>Encode (编码器)</strong>：将原始的智能体执行轨迹 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></eq>（包含状态、动作、结果）转化为结构化的信息。它可以是简单的文本摘要，也可以是复杂的“失败模式分析”。</li>
+<li><strong>Store (存储器)</strong>：决定信息存放在哪。支持向量数据库（Vector DB）、知识图谱（KG）、JSON 格式或内存中的字典。</li>
+<li><strong>Retrieve (检索器)</strong>：在给定当前任务 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></eq> 时，决定提取哪些记忆。它可以基于语义相似度，也可以是基于规则的匹配，甚至是多级的“检索+重排”逻辑。</li>
+<li><strong>Manage (管理器)</strong>：处理记忆的生命周期。负责异步操作，如合并相似记忆、删除过时信息（忘记机制）或将零散经验固化为工具代码。</li>
+</ul>
+<h3 id="内部函数解析">内部函数解析</h3>
+<p>为了确保不同架构之间可以互换且能自动执行，EvolveLab 定义了一个高度标准化的 <strong>Abstract Base Class (ABC)</strong>。</p>
+<p>实现过程中的关键技术细节包括：</p>
+<ul>
+<li>
+<p><strong>标准化数据载体</strong>：</p>
+</li>
+<li>
+<p><code>MemoryItem</code>：统一的消息格式，不管是存一段话还是一个 Python 函数，都封装在这个类里。</p>
+</li>
+<li>
+<p><code>TrajectoryData</code>：封装了完整的任务历史，作为输入喂给 Encode 模块。</p>
+</li>
+<li>
+<p><strong>核心函数协议</strong>：</p>
+</li>
+<li>
+<p><code>provide_memory()</code>：智能体在决策前调用，输入当前上下文，返回检索到的记忆。</p>
+</li>
+<li>
+<p><code>take_in_memory()</code>：任务完成后调用，触发“编码-存储”流程。</p>
+</li>
+</ul>
+<h3 id="12种经典架构实现">12种经典架构实现</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>方法名称</th>
+<th>来源论文 (作者/年份)</th>
+<th>Encode (编码经验)</th>
+<th>Store (存储介质)</th>
+<th>Retrieve (检索策略)</th>
+<th>Manage (管理/优化)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>Voyager</td>
+<td>Wang et al. (2023.5)</td>
+<td>轨迹摘要与代码技巧</td>
+<td>向量数据库</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>II</td>
+<td>ExpeL</td>
+<td>Zhao et al. (2023.8)</td>
+<td>成功/失败的对比见解</td>
+<td>向量数据库</td>
+<td>对比学习检索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>III</td>
+<td>Generative</td>
+<td>Park et al. (2023.10)</td>
+<td>原始轨迹与反思见解</td>
+<td>向量数据库</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>IV</td>
+<td>DILU</td>
+<td>Wen et al. (2024.2)</td>
+<td>驾驶/操作轨迹</td>
+<td>向量数据库</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>V</td>
+<td>AWM</td>
+<td>Wang et al. (2024.9)</td>
+<td>工作流 (Workflows)</td>
+<td>向量数据库</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>VI</td>
+<td>Mobile-E</td>
+<td>Wang et al. (2025.1)</td>
+<td>操作提示与快捷方式</td>
+<td>向量数据库</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>VII</td>
+<td>Cheatsheet</td>
+<td>Suzgun et al. (2025.4)</td>
+<td>测试时学习的技巧</td>
+<td>JSON 文件</td>
+<td>语义搜索</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>VIII</td>
+<td>SkillWeaver</td>
+<td>Qiu et al. (2025.4)</td>
+<td>合成可重用 Python 函数</td>
+<td>工具库</td>
+<td>语义匹配</td>
+<td>技能剪枝 (Pruning)</td>
+</tr>
+<tr>
+<td>IX</td>
+<td>G-Memory</td>
+<td>Zhang et al. (2025.6)</td>
+<td>技巧与图形工作流</td>
+<td>知识图谱</td>
+<td>图检索+语义搜索</td>
+<td>情景整合</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Agent-KB</td>
+<td>Hu et al. (2025.7)</td>
+<td>结构化知识与工作流</td>
+<td>混合数据库</td>
+<td>混合搜索</td>
+<td>去重机制 (Deduplication)</td>
+</tr>
+<tr>
+<td>XI</td>
+<td>Memp</td>
+<td>(2025.8, 见附录)</td>
+<td>失败驱动的提示/流</td>
+<td>JSON 文件</td>
+<td>语义搜索</td>
+<td>基于失败的调整</td>
+</tr>
+<tr>
+<td>XII</td>
+<td>EvolveR</td>
+<td>Wu et al. (2025.10)</td>
+<td>技巧与工作流</td>
+<td>JSON 文件</td>
+<td>对比匹配</td>
+<td>更新与剪枝</td>
+</tr>
+</tbody>
+</table>
+<p>具体介绍：</p>
+<ul>
+<li>轨迹摘要：整体调用的过程、问答的过程进行压缩；</li>
+<li>代码技巧：整体动作存储为通用的python程序；</li>
+<li>反思见解：当任务得分 R=0 时，LLM 会对比当前的失败路径和库里的成功路径。</li>
+<li>工作流：不只是存文字，而是存一个 <strong>SOP（标准作业程序）</strong>。</li>
+</ul>
+<h3 id="流程示例">流程示例</h3>
+<ol>
+<li><strong>初始化</strong>：从 12 种基准架构中选择一个（或从零开始）。</li>
+<li><strong>执行</strong>：智能体调用 <strong><code>provide_memory</code></strong> 获取指导，完成任务后调用 <strong><code>take_in_memory</code></strong> 吸收经验。</li>
+<li><strong>反馈</strong>：系统收集成功率、耗时和 Token 消耗。</li>
+<li><strong>动态更新</strong>：如果是在进化模式下，外循环会修改上述四个模块中的一个或多个 Python 函数，生成一个新的 <strong><code>MemoryProvider</code></strong> 实例并重新开始测试。</li>
+</ol>
+<h2 id="MemEvolve元进化记忆框架实现">MemEvolve元进化记忆框架实现</h2>
+<p>MemEvolve 的运行逻辑由相互嵌套的“内循环”和“外循环”组成，实现了从“学习知识”到“学习如何学习”的跨越。</p>
+<h3 id="A-内循环：经验进化-Inner-Loop-Experience-Evolution">A. 内循环：经验进化 (Inner Loop: Experience Evolution)</h3>
+<p>这是智能体执行任务的阶段。</p>
+<ul>
+<li><strong>输入</strong>：一套当前的记忆架构 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Ω</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\Omega_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">Ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq>（由四个模块的代码组成）。</li>
+<li><strong>过程</strong>：智能体在基准测试（如 <a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=TaskCraft&amp;zhida_source=entity">TaskCraft</a>）中处理一批任务。</li>
+<li><strong>记忆更新</strong>：每完成一个任务，当前的编码器（Encode）和存储器（Store）会将轨迹转化为经验存入数据库。</li>
+<li><strong>输出反馈</strong>：任务结束后，系统记录该架构的<strong>性能向量 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">F_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq></strong>，包括：成功率 (Success Rate)、Token 消耗 (Cost) 和 响应延迟 (Latency)。</li>
+</ul>
+<h3 id="B-外循环：架构进化-Outer-Loop-Architectural-Evolution">B. 外循环：架构进化 (Outer Loop: Architectural Evolution)</h3>
+<p>这是“元进化”发生的阶段，类似于人类的“复盘与学习方法改进”。</p>
+<ul>
+<li>
+<p><strong>目标</strong>：通过修改记忆系统的 Python 代码，产生性能更好的新架构。</p>
+</li>
+<li>
+<p>各阶段实现：</p>
+</li>
+<li>
+<p>架构选择 (Architectural Selection)</p>
+</li>
+<li>
+<p>系统维护一个架构候选池。</p>
+</li>
+<li>
+<p>采用<strong>非支配排序（Non-dominated Sorting）</strong>，根据内循环反馈的 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">F_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 向量，找出处于“<a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=%E5%B8%95%E7%B4%AF%E6%89%98%E5%89%8D%E6%B2%BF&amp;zhida_source=entity">帕累托前沿</a>”的优秀架构。</p>
+</li>
+<li>
+<p>优先保留那些在“高成功率、低成本、低延迟”之间取得最佳平衡的架构作为“父代”。</p>
+</li>
+<li>
+<p><strong>诊断与设计 (Diagnosis &amp; Design）</strong></p>
+</li>
+<li>
+<p><strong>诊断 (Diagnosis)</strong>：LLM 调取内循环中失败任务的详细日志，分析瓶颈。</p>
+</li>
+<li>
+<p><em>例子</em>：诊断发现“Agent 检索回了 5 条不相关的旧经验，导致上下文过长且产生误导”。</p>
+</li>
+<li>
+<p><em>产出</em>：生成一个结构化的<strong>缺陷配置文件 (Defect Profile)</strong>。</p>
+</li>
+<li>
+<p><strong>设计 (Design)</strong>：基于缺陷报告，LLM 直接重写四个模块中的代码片段。</p>
+</li>
+<li>
+<p><em>例子</em>：LLM 决定在 <strong><code>Retrieve</code></strong> 模块中加入一个 <strong><code>LLM-based Guardrail</code></strong>（门控机制），在将记忆喂给 Agent 前先过滤掉无关条目。</p>
+</li>
+<li>
+<p><em>结果</em>：产生新的架构变体，进入下一轮迭代。</p>
+</li>
+</ul>
+<h2 id="实验设置">实验设置</h2>
+<ul>
+<li>
+<p><strong>实验设置</strong>：在 <strong><a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=GAIA&amp;zhida_source=entity">GAIA</a></strong>、<strong><a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=WebWalkerQA&amp;zhida_source=entity">WebWalkerQA</a></strong>、<strong>xBench-DS</strong> 和 <strong>TaskCraft</strong> 四个极具挑战性的基准上进行测试。</p>
+</li>
+<li>
+<p><strong>GAIA (General AI Assistants)：<strong>衡量智能体处理</strong>日常生活与通用办公</strong>中复杂、长程任务的能力。论文利用 GAIA 的 Level-1 任务进行记忆系统的演化，并在更难的级别上验证记忆系统在<strong>多步规划和工具调用</strong>中的稳定性。</p>
+</li>
+<li>
+<p><strong>WebWalkerQA：<strong>专注于</strong>复杂网页交互与网络搜索</strong>的基准测试，主要用于验证 MemEvolve 是否能演化出高效的<strong>网页搜索策略和导航记忆</strong>。实验显示，在这里进化的记忆能显著减少无效的点击和重复的搜索。</p>
+</li>
+<li>
+<p><strong>xBench-<a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=DeepSearch&amp;zhida_source=entity">DeepSearch</a> (xBench-DS)：<strong>针对</strong>深度搜索（<a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=Deep+Research&amp;zhida_source=entity">Deep Research</a>）和专业知识发现</strong>的评测，文中测试记忆系统在<strong>跨语言环境</strong>以及<strong>长篇幅信息过滤</strong>中的表现。</p>
+</li>
+<li>
+<p><strong>TaskCraft：<strong>一个灵活的、面向</strong>可编程工具操作和任务分解</strong>的合成基准。论文中提到，很多优秀的记忆架构（如 Riva, Cerebra）都是先在 TaskCraft 上通过多次演化迭代产生的，然后再被迁移（Zero-shot Transfer）到 GAIA 或 xBench 上。</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>核心挑战</th>
+<th>对记忆的需求</th>
+<th>论文中的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAIA</td>
+<td>任务长程、需操作文件</td>
+<td>记住操作步骤与中间结果</td>
+<td>跨领域泛化验证</td>
+</tr>
+<tr>
+<td>WebWalkerQA</td>
+<td>网页跳转、信息过载</td>
+<td>记住哪些网页已看、哪些链接有用</td>
+<td>网页任务效能测试</td>
+</tr>
+<tr>
+<td>xBench-DS</td>
+<td>中文、深度调研、细节定位</td>
+<td>建立事实间的逻辑关联</td>
+<td>专业搜索能力验证</td>
+</tr>
+<tr>
+<td>TaskCraft</td>
+<td>技能合成、API 序列优化</td>
+<td>将经验转化为可重用的代码工具</td>
+<td>演化训练与架构生成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="实验结果">实验结果</h2>
+<ul>
+<li><strong>大幅提升</strong>：MemEvolve 使 SmolAgent 和 Flash-Searcher 的性能最高提升了 <strong>17.06%</strong>。</li>
+<li><strong>通用性强</strong>：在 TaskCraft 上进化出的记忆架构，直接迁移到其他未见过的 Benchmark 甚至不同的 <a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=Backbone&amp;zhida_source=entity">Backbone</a> 模型（如 <a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=Kimi+K2&amp;zhida_source=entity">Kimi K2</a>, DeepSeek V3.2）时，依然表现优异</li>
+<li><strong>成本平衡</strong>：MemEvolve 在提升性能的同时，成功率的提升并未显著增加 API 调用成本。</li>
+</ul>
+<p><img src="/image/studio/46a4f1865df985db2153e138.jpg" alt=""></p>
+<p>不同agent框架在多种agent数据集上的表现</p>
+<p><img src="/image/studio/69d48dfee67885c4f41ece58.jpg" alt=""></p>
+<p>不同架构在参考得分、成本、时延、步骤等指标上不同</p>
+<h2 id="局限性">局限性</h2>
+<p>虽然论文展示了强大的进化能力，但仍存在以下限制：</p>
+<ul>
+<li><strong>领域跨度限制</strong>：从软件任务（网页、搜索）进化出的架构，可能难以直接适应具身智能（机器人动作）任务。</li>
+<li><strong>进化开销</strong>：外循环的“诊断与重新设计”依赖于昂贵的高能力模型。</li>
+</ul>
+<h2 id="结论">结论</h2>
+<p>MemEvolve 标志着智能体存储从手动配置向自主优化的跨越。通过将记忆系统代码化并引入元进化机制，AI 智能体不仅能从错误中学习知识，更能学会如何更有效地学习，为构建能够持续自我改进的长生命周期智能体提供了理论和工程支撑。</p>
+<h2 id="看法">看法</h2>
+<p>在构建文档理解的系统过程中，可以在多模态编码器（表格、图片、公式、文本等）的动态化上下手。</p>
+<ul>
+<li>对于<strong>超大型表格</strong>，进化出的编码器可能会放弃“全量转换”，转而进化出“<strong><a href="https://zhida.zhihu.com/search?content_id=268220966&amp;content_type=Article&amp;match_order=1&amp;q=Schema&amp;zhida_source=entity">Schema</a> 摘要+关键采样</strong>”的编码逻辑。</li>
+<li>对于<strong>复杂层次表</strong>，进化器可能会重写代码，引入“<strong>Markdown 树状结构转换</strong>”来保留行列的归属关系。</li>
+</ul>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/29/zhihu-1989065495199106746/"><small>← 较新</small>20251229论文阅读-Step-DeepResearch Technical Report</a><a href="/2025/12/25/zhihu-1987560093085098086/"><small>较早 →</small>20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

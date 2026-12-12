@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>论文阅读-A Survey of Analytic Rubrics for Holistic Reward Modeling in LLMs · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-06-16">2026.06.16</time></div><h1>论文阅读-A Survey of Analytic Rubrics for Holistic Reward Modeling in LLMs</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 15 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%80%E3%80%81%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%8A%A8%E6%9C%BA"><span class="reading-toc-text">一、核心问题与动机</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-1-%E9%97%AE%E9%A2%98%E8%83%8C%E6%99%AF"><span class="reading-toc-text">1.1 问题背景</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-2-%E5%9B%9B%E7%B1%BB-RM-%E8%8C%83%E5%BC%8F%E7%9A%84%E6%9D%83%E8%A1%A1"><span class="reading-toc-text">1.2 四类 RM 范式的权衡</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-3-%E4%BB%8E%E6%95%99%E8%82%B2%E8%AF%84%E4%BC%B0%E5%88%B0-RM-%E7%9A%84%E8%BF%81%E7%A7%BB"><span class="reading-toc-text">1.3 从教育评估到 RM 的迁移</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BA%8C%E3%80%81%E8%AE%BA%E6%96%87%E6%80%BB%E4%BD%93%E6%A1%86%E6%9E%B6"><span class="reading-toc-text">二、论文总体框架</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%89%E3%80%81Rubric-%E5%9F%BA%E7%A1%80-%C2%A73"><span class="reading-toc-text">三、Rubric 基础 (§3)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-1-Rubric-%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">3.1 Rubric 的形式化定义</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-2-Rubric-%E8%BE%93%E5%85%A5%E6%9D%A5%E6%BA%90"><span class="reading-toc-text">3.2 Rubric 输入来源</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-3-Rubric-%E5%90%88%E6%88%90%E7%AD%96%E7%95%A5"><span class="reading-toc-text">3.3 Rubric 合成策略</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-3-1-%E5%90%88%E6%88%90%E6%9D%A5%E6%BA%90"><span class="reading-toc-text">3.3.1 合成来源</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-3-2-%E5%90%88%E6%88%90%E9%80%82%E5%BA%94%E6%80%A7"><span class="reading-toc-text">3.3.2 合成适应性</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-4-Rubric-%E8%BE%93%E5%85%A5%E6%96%B9%E5%BC%8F"><span class="reading-toc-text">3.4 Rubric 输入方式</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%9B%E3%80%81Rubric-%E5%BB%BA%E6%A8%A1-%C2%A74"><span class="reading-toc-text">四、Rubric 建模 (§4)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#4-1-%E5%AD%A6%E4%BB%80%E4%B9%88%EF%BC%9F-What-to-Learn"><span class="reading-toc-text">4.1 学什么？(What to Learn?)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#4-2-%E6%80%8E%E4%B9%88%E5%AD%A6%EF%BC%9F-How-to-Learn"><span class="reading-toc-text">4.2 怎么学？(How to Learn?)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BA%94%E3%80%81Rubric-%E6%8E%A8%E7%90%86%E4%B8%8E%E8%81%9A%E5%90%88-%C2%A75"><span class="reading-toc-text">五、Rubric 推理与聚合 (§5)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-1-%E6%98%BE%E5%BC%8F%E8%81%9A%E5%90%88-Explicit-Aggregation"><span class="reading-toc-text">5.1 显式聚合 (Explicit Aggregation)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-1-1-%E7%BA%BF%E6%80%A7%E8%81%9A%E5%90%88"><span class="reading-toc-text">5.1.1 线性聚合</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-1-2-%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E8%81%9A%E5%90%88"><span class="reading-toc-text">5.1.2 结构感知聚合</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-2-%E9%9A%90%E5%BC%8F%E8%81%9A%E5%90%88-Implicit-Aggregation"><span class="reading-toc-text">5.2 隐式聚合 (Implicit Aggregation)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-3-%E6%98%BE%E5%BC%8F-vs-%E9%9A%90%E5%BC%8F%E8%81%9A%E5%90%88%E5%AF%B9%E6%AF%94"><span class="reading-toc-text">5.3 显式 vs. 隐式聚合对比</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%AD%E3%80%81%E4%BC%98%E5%8C%96%E5%BE%AA%E7%8E%AF%E4%B8%AD%E7%9A%84-Rubric-RM-%C2%A76"><span class="reading-toc-text">六、优化循环中的 Rubric RM (§6)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#6-1-%E5%9B%9B%E5%A4%A7%E8%A7%92%E8%89%B2"><span class="reading-toc-text">6.1 四大角色</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#6-2-%E7%AD%96%E7%95%A5%E5%AD%A6%E4%B9%A0%E4%B8%AD%E7%9A%84-Rubric"><span class="reading-toc-text">6.2 策略学习中的 Rubric</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#6-3-%E9%A2%86%E5%9F%9F%E9%80%82%E5%BA%94%E5%85%A8%E6%99%AF"><span class="reading-toc-text">6.3 领域适应全景</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%83%E3%80%81%E8%AF%84%E4%BC%B0%E4%BD%93%E7%B3%BB-%C2%A77"><span class="reading-toc-text">七、评估体系 (§7)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#7-1-%E5%9F%BA%E5%87%86%E5%85%A8%E6%99%AF"><span class="reading-toc-text">7.1 基准全景</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#7-2-%E8%AF%84%E4%BC%B0%E6%8C%87%E6%A0%87"><span class="reading-toc-text">7.2 评估指标</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%AB%E3%80%81%E6%8C%91%E6%88%98%E4%B8%8E%E6%9C%AA%E6%9D%A5%E6%96%B9%E5%90%91-%C2%A78"><span class="reading-toc-text">八、挑战与未来方向 (§8)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%91%E6%88%98-1-Rubric-%E8%B4%A8%E9%87%8F%E8%AF%84%E4%BC%B0"><span class="reading-toc-text">挑战 1: Rubric 质量评估</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%91%E6%88%98-2-%E4%BB%8E%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E4%B8%AD%E8%AF%86%E5%88%AB%E5%85%B1%E6%80%A7%E4%BB%B7%E5%80%BC"><span class="reading-toc-text">挑战 2: 从人类反馈中识别共性价值</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%91%E6%88%98-3-%E6%A0%87%E5%87%86%E9%97%B4%E5%85%B3%E7%B3%BB%E7%9A%84%E7%BB%93%E6%9E%84%E5%8C%96%E5%BB%BA%E6%A8%A1"><span class="reading-toc-text">挑战 3: 标准间关系的结构化建模</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%91%E6%88%98-4-RM-%E4%B8%8E%E7%AD%96%E7%95%A5%E7%9A%84%E8%81%94%E5%90%88%E4%BC%98%E5%8C%96"><span class="reading-toc-text">挑战 4: RM 与策略的联合优化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B9%9D%E3%80%81%E8%AE%BA%E6%96%87%E5%85%A8%E6%99%AF%E6%80%BB%E7%BB%93"><span class="reading-toc-text">九、论文全景总结</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/2050232723357414314">知乎专栏</a></p>
+</blockquote>
+<blockquote>
+<p><strong>论文</strong>: Seeing the Forest and the Trees: A Survey of Analytic Rubrics for Holistic <a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Reward+Model&amp;zhida_source=entity">Reward Model</a>ing in LLMs<br>
+<strong>作者</strong>: Mingqing Yuan, Xiaobo Liang, Qipeng Huang 等（苏州大学 / <a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=%E8%85%BE%E8%AE%AF%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80&amp;zhida_source=entity">腾讯金融科技</a> / 上海 AI 实验室）<br>
+<strong>资源</strong>: <a href="https://link.zhihu.com/?target=https%3A//github.com/EADMO/Rubric-RMs-Survey">GitHub 仓库</a></p>
+</blockquote>
+<h3 id="一、核心问题与动机">一、核心问题与动机</h3>
+<h3 id="1-1-问题背景">1.1 问题背景</h3>
+<p>在 LLM 对齐的 RL 范式中，Reward Model (RM) 充当人类偏好或规则的代理，将偏好转化为可训练的监督信号。然而，现有的 <strong><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Holistic+RM&amp;zhida_source=entity">Holistic RM</a></strong>（整体式奖励模型）将复杂的对齐过程视为”黑箱”，存在两层对齐风险：</p>
+<table>
+<thead>
+<tr>
+<th>对齐风险层级</th>
+<th>定义</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外部对齐 (Outer)</td>
+<td>指定的奖励是否忠实地捕捉了人类意图</td>
+<td>奖励的设计是否正确</td>
+</tr>
+<tr>
+<td>内部对齐 (Inner)</td>
+<td>学到的策略是否真正优化了指定奖励</td>
+<td>模型有没有出现钻空子的问题，是否真的在优化你给的奖励，还是在优化别的东西。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-2-四类-RM-范式的权衡">1.2 四类 RM 范式的权衡</h3>
+<p>论文在 Figure 1 中清晰展示了当前 RM 范式在对齐风险与可扩展性之间的权衡：</p>
+<p><img src="/image/studio/6f3fe62ded21fb38a12ee9c9.jpg" alt=""></p>
+<table>
+<thead>
+<tr>
+<th>RM 范式</th>
+<th>核心机制</th>
+<th>内部对齐风险</th>
+<th>外部对齐风险</th>
+<th>可扩展性</th>
+<th>关键局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Scalar+RM&amp;zhida_source=entity">Scalar RM</a></td>
+<td>标量偏好标注训练</td>
+<td>高</td>
+<td>中</td>
+<td>高</td>
+<td>黑箱打分，不可解释</td>
+</tr>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Generative+RM&amp;zhida_source=entity">Generative RM</a></td>
+<td>LLM 生成推理轨迹后判断</td>
+<td>高</td>
+<td>中</td>
+<td>高</td>
+<td>推理过程不可控</td>
+</tr>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Rule+RM&amp;zhida_source=entity">Rule RM</a></td>
+<td>人工指定规则</td>
+<td>低</td>
+<td>高</td>
+<td>低</td>
+<td>规则过窄，无法覆盖复杂意图</td>
+</tr>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Rubric+RM&amp;zhida_source=entity">Rubric RM</a></td>
+<td>多维显式可解释评分标准</td>
+<td>中低</td>
+<td>中低</td>
+<td>中</td>
+<td>需要高质量 rubric 构建</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心洞察</strong>: Rubric RM 在表达力、可控性和可扩展性之间提供了最有前景的平衡——通过将整体判断分解为多个显式、可检查的评估维度。</p>
+<h3 id="1-3-从教育评估到-RM-的迁移">1.3 从教育评估到 RM 的迁移</h3>
+<p>Rubric 概念源自教育评估和心理测量学：</p>
+<ul>
+<li><strong>整体评分 (Holistic Scoring)</strong> → 依赖评分者整体印象 → 容易受光环效应 (<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Halo+Effect&amp;zhida_source=entity">Halo Effect</a>) 等认知偏差影响</li>
+<li><strong>分析评分 (Analytic Scoring)</strong> → 分解为多个相对独立的评估维度 → 标准化评估过程、提高评分者间信度、提供更精准的反馈</li>
+</ul>
+<h3 id="二、论文总体框架">二、论文总体框架</h3>
+<p>论文从 <strong>四个核心视角</strong> 组织文献，形成统一的 Rubric RM 分析框架：</p>
+<p><img src="/image/studio/6591c8ea8a5050497e92c22d.jpg" alt=""></p>
+<table>
+<thead>
+<tr>
+<th>视角</th>
+<th>章节</th>
+<th>核心问题</th>
+<th>关键子问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 (<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Foundations&amp;zhida_source=entity">Foundations</a>)</td>
+<td>§3</td>
+<td>Rubric 从哪来、如何构建？</td>
+<td>Rubric 输入来源、合成策略、合成适应性、Rubric 内容</td>
+</tr>
+<tr>
+<td>建模 (Modeling)</td>
+<td>§4</td>
+<td>如何学习 Rubric RM 的组件？</td>
+<td>学什么（<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Generator&amp;zhida_source=entity">Generator</a> vs. Judge）、怎么学（<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=SFT&amp;zhida_source=entity">SFT</a>/DPO/<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=GRPO&amp;zhida_source=entity">GRPO</a>）</td>
+</tr>
+<tr>
+<td>推理 (Reasoning)</td>
+<td>§5</td>
+<td>如何从 Rubric 得到最终奖励？</td>
+<td>显式聚合（线性/结构感知）vs. 隐式聚合</td>
+</tr>
+<tr>
+<td>优化 (Optimization)</td>
+<td>§6</td>
+<td>Rubric RM 在优化循环中的角色？</td>
+<td>数据合成、策略学习、推理时验证、领域适应</td>
+</tr>
+</tbody>
+</table>
+<h3 id="三、Rubric-基础-§3">三、Rubric 基础 (§3)</h3>
+<h3 id="3-1-Rubric-的形式化定义">3.1 Rubric 的形式化定义</h3>
+<p>Rubric 被定义为一组结构化、显式、细粒度的自然语言评分标准：</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>c</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>c</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>c</mi><mi>K</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">C = \{c_1, c_2, \ldots, c_K\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></eq></p>
+<p>其中每个 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 表示一个显式评估标准。Rubric RM 的核心范式包含两个阶段：</p>
+<ol>
+<li><strong>Rubric 构建</strong> (Rubric Construction)：生成评估标准</li>
+<li><strong>Rubric 引导判断</strong> (Rubric-Guided Judgment)：基于标准进行评分</li>
+</ol>
+<h3 id="3-2-Rubric-输入来源">3.2 Rubric 输入来源</h3>
+<p>Rubric 的构建质量高度依赖输入上下文的丰富性。论文识别了两类关键上下文信号：</p>
+<table>
+<thead>
+<tr>
+<th>输入类型</th>
+<th>机制</th>
+<th>代表工作</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>专家指南</td>
+<td>预定义提取原则、人工标注</td>
+<td>RaR, <a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=RubricHub&amp;zhida_source=entity">RubricHub</a>, RLBFF</td>
+<td>提供显式标准，显著提升质量和一致性</td>
+<td>构建成本高、可扩展性有限</td>
+</tr>
+<tr>
+<td>事实信息</td>
+<td>外部检索知识、领域案例</td>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=DR+Tulu&amp;zhida_source=entity">DR Tulu</a>, ORBIT, RubricRAG, Agentic Rubrics</td>
+<td>减少幻觉，提高事实准确性</td>
+<td>依赖外部系统质量和可用性</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-3-Rubric-合成策略">3.3 Rubric 合成策略</h3>
+<p><img src="/image/studio/d88f9d4ccf9a22c646c99b4e.jpg" alt=""></p>
+<h3 id="3-3-1-合成来源">3.3.1 合成来源</h3>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>机制</th>
+<th>代表工作</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人类专家</td>
+<td>领域专家手工制定</td>
+<td>HealthBench, Kardia-R1</td>
+<td>对齐质量高、可解释性强</td>
+<td>规模受限、人力成本大</td>
+</tr>
+<tr>
+<td>合成方法</td>
+<td>LLM 自动生成 + 迭代精炼/过滤</td>
+<td>RLCF, ARR, RRD, AutoChecklist</td>
+<td>可扩展性好、领域覆盖广</td>
+<td>质量依赖模型内部知识和提示设计</td>
+</tr>
+</tbody>
+</table>
+<p>合成方法的演进路径：</p>
+<ul>
+<li><strong>简单提示</strong> → 直接 prompt LLM 生成 <a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=2&amp;q=rubric&amp;zhida_source=entity">rubric</a></li>
+<li><strong>迭代精炼</strong> → 多轮改进 rubric 质量 (Zhang et al., 2025a; Tian et al., 2026)</li>
+<li><strong>Rubric-First 策略</strong> (Huang et al., 2025) → 先构建高质量 rubric 库，再筛选/合成匹配的查询（反向流程）</li>
+<li><strong>混合方法</strong> (Orcust) → 人类专家定义领域需求 + LLM 合成补充策略</li>
+</ul>
+<h3 id="3-3-2-合成适应性">3.3.2 合成适应性</h3>
+<table>
+<thead>
+<tr>
+<th>适应性类型</th>
+<th>机制</th>
+<th>代表工作</th>
+<th>优势</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态合成</td>
+<td>RL 过程前固定 rubric，与策略分布无关</td>
+<td>RubricHub, AdvancedIF</td>
+<td>简单高效、易于扩展</td>
+<td>策略演化后 rubric 可能不完整或可被利用 (<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Goodhart+%E5%BC%8F%E5%A5%96%E5%8A%B1%E9%BB%91%E5%AE%A2&amp;zhida_source=entity">Goodhart 式奖励黑客</a>)</td>
+</tr>
+<tr>
+<td>动态合成</td>
+<td>Rubric 随策略分布演化而更新</td>
+<td>DR Tulu, RLCER</td>
+<td>适应策略变化，缓解奖励黑客</td>
+<td>可能引入训练不稳定性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键洞察</strong>: 静态 rubric 在策略模型 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>ϕ</mi></msub></mrow><annotation encoding="application/x-tex">\pi_\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">ϕ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> 演化后容易变得不完整或可被利用，导致 Goodhart 式奖励黑客——模型优化 rubric 中覆盖的维度而忽视未覆盖的维度。</p>
+<h3 id="3-4-Rubric-输入方式">3.4 Rubric 输入方式</h3>
+<p>生成器 (Generator) 接收的输入方式决定了 rubric 的视角和判别力：</p>
+<table>
+<thead>
+<tr>
+<th>输入方式</th>
+<th>机制</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Pointwise&amp;zhida_source=entity">Pointwise</a></td>
+<td>仅基于单个响应提取标准</td>
+<td>适合通用评估</td>
+<td>缺乏对比信息，可能产生冗余标准</td>
+</tr>
+<tr>
+<td>Pairwise</td>
+<td>对比两个响应提取判别标准</td>
+<td>天然产生判别性标准，与偏好学习框架对齐</td>
+<td>基于局部比较，无法捕捉更大候选集的全局排序</td>
+</tr>
+<tr>
+<td>Listwise</td>
+<td>同时分析多个响应提炼排序标准</td>
+<td>捕捉更丰富的排序信息</td>
+<td>实现更复杂、成本更高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="四、Rubric-建模-§4">四、Rubric 建模 (§4)</h3>
+<h3 id="4-1-学什么？-What-to-Learn">4.1 学什么？(What to Learn?)</h3>
+<p>Rubric RM 涉及两个核心组件的优化：<strong>Generator</strong>（构建 rubric）和 <strong>Judge</strong>（基于 rubric 判断）。不同工作聚焦于不同组件：</p>
+<table>
+<thead>
+<tr>
+<th>优化目标</th>
+<th>策略</th>
+<th>代表工作</th>
+<th>核心思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅优化 Generator</td>
+<td>训练生成器产出高质量 rubric</td>
+<td>Lv et al., 2026</td>
+<td>用人类偏好数据训练生成器对齐人类价值观</td>
+</tr>
+<tr>
+<td>仅优化 Judge</td>
+<td>提升判断器解释 rubric 并导出奖励的能力</td>
+<td>LLM-RUBRIC, RM-R1</td>
+<td>校准判断器评估与人类价值观的对齐</td>
+</tr>
+<tr>
+<td>联合优化两者</td>
+<td>端到端优化 Generator + Judge</td>
+<td>Rubric-ARM, RM-R1</td>
+<td>将 rubric 构建和判断视为统一过程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-2-怎么学？-How-to-Learn">4.2 怎么学？(How to Learn?)</h3>
+<table>
+<thead>
+<tr>
+<th>学习方法</th>
+<th>机制</th>
+<th>代表工作</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training-free</td>
+<td>直接利用强 LLM 的预训练能力</td>
+<td>RubricHub</td>
+<td>灵活、零训练成本</td>
+<td>复杂场景下缺乏层次化意图结构和任务特定推理</td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>高质量训练数据教会模型遵循 rubric 格式</td>
+<td>OpenRubrics, AdvancedIF</td>
+<td>格式遵循可靠、任务规划更稳定</td>
+<td>依赖大量标注数据，泛化能力受限于训练分布</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>直接偏好优化，从偏好信号学习</td>
+<td>RLAC</td>
+<td>无需显式中间监督</td>
+<td>偏好数据构建成本高</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>组相对策略优化</td>
+<td>Lv et al., 2026; RubricRAG</td>
+<td>缓解对显式推理监督的依赖</td>
+<td>训练稳定性需调参</td>
+</tr>
+</tbody>
+</table>
+<p><strong>趋势</strong>: 从 training-free → SFT → RL-based 方法，逐步提升 rubric 质量和判断可靠性，但代价是训练复杂度增加。</p>
+<h3 id="五、Rubric-推理与聚合-§5">五、Rubric 推理与聚合 (§5)</h3>
+<p>这是论文最具技术深度的部分——如何从多维 rubric 评分得到最终奖励信号。</p>
+<h3 id="5-1-显式聚合-Explicit-Aggregation">5.1 显式聚合 (Explicit Aggregation)</h3>
+<p>显式聚合分两步：先逐项打分，再通过聚合函数合并。</p>
+<h3 id="5-1-1-线性聚合">5.1.1 线性聚合</h3>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r = \sum_{i=1}^{K} w_i \cdot s_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2809em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9812em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq></p>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重确定</td>
+<td>需人工指定或额外监督校准；多数工作采用均匀权重 w_i = 1（隐式假设所有维度同等重要）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>可解释、灵活，适合动态更新 rubric 缓解奖励黑客</td>
+</tr>
+<tr>
+<td>局限</td>
+<td>无法捕捉非线性依赖；计算成本随标准数量线性增长</td>
+</tr>
+</tbody>
+</table>
+<p>部分工作 (Peng et al., Lu et al.) 在硬约束（如格式）和软约束（如逻辑）共存的场景中实现 Rule RM 与 Rubric RM 的协同。</p>
+<h3 id="5-1-2-结构感知聚合">5.1.2 结构感知聚合</h3>
+<p>处理标准间的非线性权衡或层次依赖（如安全维度具有”否决权”）：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>机制</th>
+<th>代表工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手工非线性规则</td>
+<td>人工设计标准间的复杂关系</td>
+<td>Huang et al., 2025</td>
+</tr>
+<tr>
+<td>全满足约束</td>
+<td>当且仅当所有标准严格满足时赋奖励</td>
+<td>He et al. (AdvancedIF)</td>
+</tr>
+<tr>
+<td>动态策略</td>
+<td>仅在事实结果验证成功后激活后续过程标准评估</td>
+<td>Bi et al. (RGR-GRPO)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>局限</strong>: 依赖手工硬编码逻辑，仍难以完全涵盖标准间的复杂交互。</p>
+<h3 id="5-2-隐式聚合-Implicit-Aggregation">5.2 隐式聚合 (Implicit Aggregation)</h3>
+<p>利用 LLM 的上下文学习 (ICL) 能力，将整个 rubric 作为上下文提示输入模型，模型内部推理权衡各标准后直接输出标量信号。Judge <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span></span></span></span></eq> 隐式地合并了逐项打分和显式聚合函数 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></eq> 的角色。</p>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代表工作</td>
+<td>RaR (首次提出), Yuan et al., Kimi K2, OpenRubrics</td>
+</tr>
+<tr>
+<td>优势</td>
+<td>可捕捉标准间复杂交互，实验上优于等条件下的显式聚合</td>
+</tr>
+<tr>
+<td>核心风险</td>
+<td>缺乏透明度——无法审计中间打分过程；存在”正确结论+错误推理”的假阳性风险</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-3-显式-vs-隐式聚合对比">5.3 显式 vs. 隐式聚合对比</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>显式聚合</th>
+<th>隐式聚合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可解释性</td>
+<td>高——每个维度独立可审计</td>
+<td>低——推理过程不透明</td>
+</tr>
+<tr>
+<td>非线性建模</td>
+<td>需手工设计规则</td>
+<td>自动捕捉复杂交互</td>
+</tr>
+<tr>
+<td>假阳性风险</td>
+<td>低——可验证中间步骤</td>
+<td>高——可能正确结论+错误推理</td>
+</tr>
+<tr>
+<td>实用性</td>
+<td>需要权重设计</td>
+<td>开箱即用</td>
+</tr>
+<tr>
+<td>实验表现</td>
+<td>基础场景可靠</td>
+<td>等条件下通常优于显式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心张力</strong>: 可解释性 vs. 表达力——隐式聚合经验表现更好，但牺牲了 Rubric RM 本应提供的可审计性。</p>
+<h3 id="六、优化循环中的-Rubric-RM-§6">六、优化循环中的 Rubric RM (§6)</h3>
+<p>Rubric RM 不仅用于评估，更在优化循环的多个阶段扮演核心角色：</p>
+<h3 id="6-1-四大角色">6.1 四大角色</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>阶段</th>
+<th>机制</th>
+<th>代表工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据合成</td>
+<td>训练前</td>
+<td>Rubric 指导高质量训练数据生成</td>
+<td>RubricHub, OptimSyn, Kardia-R1, ARISE</td>
+</tr>
+<tr>
+<td>策略学习</td>
+<td>训练中</td>
+<td>Rubric 提供结构化监督信号，改善信用分配</td>
+<td>DR Tulu, CaRR, DeepSeek-V4, RTT, EvoLM</td>
+</tr>
+<tr>
+<td>推理时验证</td>
+<td>推理时</td>
+<td>作为验证器排名/验证/修正候选输出</td>
+<td>DeepVerifier, Agentic Rubrics</td>
+</tr>
+<tr>
+<td>领域适应</td>
+<td>全周期</td>
+<td>跨领域应用 rubric 评估</td>
+<td>医学/法律/科学/数学/编码/多模态/深度研究</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-2-策略学习中的-Rubric">6.2 策略学习中的 Rubric</h3>
+<p>Rubric 在策略学习中提供 <strong>更密集、更结构化</strong> 的学习信号，使模型能更精确地识别哪些行为应该被强化：</p>
+<table>
+<thead>
+<tr>
+<th>监督粒度</th>
+<th>机制</th>
+<th>代表工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结果级</td>
+<td>Rubric 分解复杂目标为显式维度</td>
+<td>Lv et al., DR Tulu, Jayalath et al.</td>
+</tr>
+<tr>
+<td>过程级</td>
+<td>Rubric 引导多步推理中每步的优化</td>
+<td>CaRR, Lee et al., RLCER</td>
+</tr>
+<tr>
+<td>Token 级</td>
+<td>将粗粒度响应级 rubric 评估转化为细粒度 token 级信用分配</td>
+<td>RTT (Xu et al., 2026b)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>创新机制</strong>：</p>
+<ul>
+<li><strong>自奖励机制</strong> (Li et al., Ye et al.) → 策略模型同时充当 Generator 和 Judge，缓解奖励过度优化</li>
+<li><strong>推理时扩展</strong> (Liu et al., 2025c) → 并行采样多种标准评估，用 meta RM 评分过滤</li>
+<li><strong>Rubric 作为探索支架</strong> (RuscaRL) → Rubric 不仅作为可验证奖励，还作为显式探索支架，缓解开放推理任务的探索瓶颈</li>
+</ul>
+<h3 id="6-3-领域适应全景">6.3 领域适应全景</h3>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>代表工作</th>
+<th>Rubric 特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开放对话</td>
+<td>Wei et al., RaR</td>
+<td>通用评估标准</td>
+</tr>
+<tr>
+<td>医学</td>
+<td>HealthBench</td>
+<td>专家定义临床标准</td>
+</tr>
+<tr>
+<td>法律</td>
+<td>Lee et al.</td>
+<td>法律议题树 rubric</td>
+</tr>
+<tr>
+<td>科学</td>
+<td>Goel et al.</td>
+<td>科学推理验证</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>Yuan et al.</td>
+<td>过程级数学推理</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>Agentic Rubrics</td>
+<td>上下文接地的执行验证</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>Tian et al., Feng et al., Lu et al.</td>
+<td>视觉+语言维度</td>
+</tr>
+<tr>
+<td>深度研究</td>
+<td>Step-<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=DeepResearch&amp;zhida_source=entity">DeepResearch</a>, DR Tulu, Hu et al.</td>
+<td>长程研究报告评估</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="七、评估体系-§7">七、评估体系 (§7)</h3>
+<h3 id="7-1-基准全景">7.1 基准全景</h3>
+<p>论文将评估基准分为两类，并提供了详细的对比：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>评估范式</th>
+<th>领域</th>
+<th>模态</th>
+<th>规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RUBRICBENCH</td>
+<td>Rubric &amp; Pairwise</td>
+<td>多领域</td>
+<td>语言</td>
+<td>1.1k</td>
+</tr>
+<tr>
+<td>RUBRICEVAL</td>
+<td>Rubric</td>
+<td>多领域</td>
+<td>语言</td>
+<td>3.5k</td>
+</tr>
+<tr>
+<td>HEALTHBENCH</td>
+<td>Rubric</td>
+<td>医学</td>
+<td>语言</td>
+<td>5k</td>
+</tr>
+<tr>
+<td>PAPERBENCH</td>
+<td>Rubric</td>
+<td>科学</td>
+<td>语言</td>
+<td>8.3k</td>
+</tr>
+<tr>
+<td>PROFBENCH</td>
+<td>Rubric</td>
+<td>科学与商业</td>
+<td>语言</td>
+<td>40</td>
+</tr>
+<tr>
+<td>AUTO-J</td>
+<td>Rubric</td>
+<td>多领域</td>
+<td>语言</td>
+<td>1.3k</td>
+</tr>
+<tr>
+<td>REWARDBENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>语言</td>
+<td>3.0k</td>
+</tr>
+<tr>
+<td>MT-BENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>语言</td>
+<td>80</td>
+</tr>
+<tr>
+<td>RM-BENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>语言</td>
+<td>1.3k</td>
+</tr>
+<tr>
+<td>JUDGEBENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>语言</td>
+<td>350</td>
+</tr>
+<tr>
+<td>REWARDBENCH2</td>
+<td>BoN</td>
+<td>多领域</td>
+<td>语言</td>
+<td>1.9k</td>
+</tr>
+<tr>
+<td>RMB</td>
+<td>Pairwise &amp; BoN</td>
+<td>多领域</td>
+<td>语言</td>
+<td>18.0k</td>
+</tr>
+<tr>
+<td>PPE</td>
+<td>Pairwise &amp; BoN</td>
+<td>多领域</td>
+<td>语言</td>
+<td>16.0k</td>
+</tr>
+<tr>
+<td>VL-REWARDBENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>多模态</td>
+<td>1.3k</td>
+</tr>
+<tr>
+<td>MULTIMODALBENCH</td>
+<td>Pairwise</td>
+<td>多领域</td>
+<td>多模态</td>
+<td>5.2k</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键发现</strong>: Rubric 专属基准仍处于早期阶段，规模远小于传统 Reward 基准。医学 (HealthBench, 5k) 和科学 (PAPERBENCH, 8.3k) 领域的 rubric 基准相对成熟。</p>
+<h3 id="7-2-评估指标">7.2 评估指标</h3>
+<table>
+<thead>
+<tr>
+<th>评估层级</th>
+<th>指标</th>
+<th>测量内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过程级 Rubric 质量</td>
+<td>F1, Recall, N-gram 重叠, Hallucination, Missed, Redundancy</td>
+<td>生成 rubric 与人工 rubric 的对齐度</td>
+</tr>
+<tr>
+<td>结果级判断质量</td>
+<td>Accuracy</td>
+<td>Rubric RM 与人类偏好的一致性</td>
+</tr>
+<tr>
+<td>位置偏差</td>
+<td>交换响应顺序后判断一致性</td>
+<td>判断的<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=%E9%B2%81%E6%A3%92%E6%80%A7&amp;zhida_source=entity">鲁棒性</a></td>
+</tr>
+<tr>
+<td>下游任务表现</td>
+<td>Best-of-K 选择准确率 (PPE)</td>
+<td>RM 在 MMLU-Pro/MATH 等基准上的实用性</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="八、挑战与未来方向-§8">八、挑战与未来方向 (§8)</h3>
+<p>论文提出了 <strong>四个关键开放问题</strong>，每个都直指当前研究的核心瓶颈：</p>
+<h3 id="挑战-1-Rubric-质量评估">挑战 1: Rubric 质量评估</h3>
+<p><strong>核心风险</strong>: 假阳性——模型可能基于不完整、冗余或不忠实的 rubric 得出正确的最终判断，掩盖了 rubric 本身的问题。</p>
+<h3 id="挑战-2-从人类反馈中识别共性价值">挑战 2: 从人类反馈中识别共性价值</h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实例级 rubric 过于局部</td>
+<td>特定样本的 rubric 无法支撑稳健的复用或迁移</td>
+</tr>
+<tr>
+<td>缺乏跨实例价值抽取机制</td>
+<td>如何从大量实例级 rubric 中抽象出领域级/任务级的通用评估维度</td>
+</tr>
+<tr>
+<td>质量-可扩展性张力</td>
+<td>高质量 rubric 依赖领域专业知识，与大规模部署需求矛盾</td>
+</tr>
+</tbody>
+</table>
+<h3 id="挑战-3-标准间关系的结构化建模">挑战 3: 标准间关系的结构化建模</h3>
+<table>
+<thead>
+<tr>
+<th>现状问题</th>
+<th>未来方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前方法将标准视为扁平集合</td>
+<td>建模标准间的依赖、重叠、优先级和组合关系</td>
+</tr>
+<tr>
+<td>线性聚合忽略标准交互</td>
+<td>结构化表示改善泛化、可解释性、信用分配和上下文敏感评估</td>
+</tr>
+<tr>
+<td>手工非线性规则无法扩展</td>
+<td>需要可学习的标准关系建模方法</td>
+</tr>
+</tbody>
+</table>
+<h3 id="挑战-4-RM-与策略的联合优化">挑战 4: RM 与策略的联合优化</h3>
+<p>论文从教育学理论出发，提出了一个重要视角转换：</p>
+<table>
+<thead>
+<tr>
+<th>传统视角</th>
+<th>新视角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rubric RM 是响应质量的静态评估器</td>
+<td>Rubric RM 是支持渐进式策略提升的结构化能力支架 (<a href="https://zhida.zhihu.com/search?content_id=277043869&amp;content_type=Article&amp;match_order=1&amp;q=Scaffolding&amp;zhida_source=entity">Scaffolding</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>理论依据：</p>
+<ul>
+<li><strong>最近发展区 (ZPD)</strong> (Vygotsky, 1978) → 有效学习需要中间支持</li>
+<li><strong>支架理论 (Scaffolding)</strong> (Wood et al., 1976) → Rubric 使中间目标显式化</li>
+</ul>
+<p>这意味着 Rubric RM 的焦点应从 <strong>事后评估</strong> 转向 <strong>联合优化</strong>——rubric-based 奖励不仅评估输出，更在学习过程中支持能力获取。</p>
+<hr>
+<h3 id="九、论文全景总结">九、论文全景总结</h3>
+<p>本文的 Rubric RM 思路与 Agent 评估的 Analytic Rubric 方法存在深层共鸣：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Rubric RM (本文)</th>
+<th>Agent 评估 (对比论文)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心理念</td>
+<td>分解整体评估为多维显式标准</td>
+<td>分解端到端成功率为细粒度轨迹评估</td>
+</tr>
+<tr>
+<td>聚合问题</td>
+<td>显式 vs. 隐式聚合</td>
+<td>参考轨迹匹配 vs. LLM-as-Judge</td>
+</tr>
+<tr>
+<td>动态性</td>
+<td>静态 vs. 动态 rubric</td>
+<td>静态 vs. 动态评估环境</td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>策略合规与奖励黑客</td>
+<td>对抗鲁棒性与策略合规</td>
+</tr>
+<tr>
+<td>核心瓶颈</td>
+<td>Rubric 质量无统一标准</td>
+<td>细粒度评估指标缺乏标准化</td>
+</tr>
+</tbody>
+</table>
+<p>两者共同指向一个趋势：<strong>从黑箱评估走向白箱、从粗粒度走向细粒度、从事后评估走向过程引导</strong>。</p>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2026/06/09/zhihu-2047692889384292931/"><small>较早 →</small>RL面试问题详解</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

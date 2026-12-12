@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大连理工大学 | 软件工程 | 创中">
+  <title>20260108论文阅读-重读DeepSeek-R1 · xhsioi / notebook</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/notebook.css">
+  <link rel="stylesheet" href="/libs/katex/katex.min.css">
+  <script src="/js/notebook.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <nav aria-label="主导航">
+      <a class="" href="/">首页</a>
+    
+      <a class="" href="/archives/">归档</a>
+    
+      <a class="" href="/categories/">主题</a>
+    
+      <a class="" href="/about/">关于</a>
+    </nav>
+    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="wrap">
+<article class="reader">
+  <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-01-08">2026.01.08</time></div><h1>20260108论文阅读-重读DeepSeek-R1</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 12 分钟阅读</span></div>
+    
+  </header>
+  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%8B%E5%89%8D%E5%86%85%E5%AE%B9%E7%9A%84%E7%AE%80%E5%8D%95%E6%A2%B3%E7%90%86"><span class="reading-toc-text">之前内容的简单梳理</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%9A%E9%98%B6%E6%AE%B5%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6"><span class="reading-toc-text">多阶段训练框架</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Aha-moment"><span class="reading-toc-text">Aha-moment</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">实验结果</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">奖励模型的训练</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%89%E5%B8%AE%E5%8A%A9%E7%9A%84%E5%A5%96%E5%8A%B1"><span class="reading-toc-text">有帮助的奖励</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AE%89%E5%85%A8%E5%A5%96%E5%8A%B1"><span class="reading-toc-text">安全奖励</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%A4%9A%E9%98%B6%E6%AE%B5%E8%AE%AD%E7%BB%83%E7%BB%86%E8%8A%82"><span class="reading-toc-text">多阶段训练细节</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%80%E9%98%B6%E6%AE%B5RL"><span class="reading-toc-text">一阶段RL</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BA%8C%E9%98%B6%E6%AE%B5RL"><span class="reading-toc-text">二阶段RL</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Reward-Hacking%E7%9A%84%E9%98%B2%E8%8C%83"><span class="reading-toc-text">Reward Hacking的防范</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#RL%E7%9A%84%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AE"><span class="reading-toc-text">RL的基础配置</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Rollout"><span class="reading-toc-text">Rollout</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">推理模块</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9F%BA%E4%BA%8E%E8%A7%84%E5%88%99%E7%9A%84%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">基于规则的奖励模块</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">训练模块</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E6%95%B0%E6%8D%AE%E9%85%8D%E6%AF%94"><span class="reading-toc-text">强化学习数据配比</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%89%E5%85%A8%E8%AF%84%E4%BC%B0"><span class="reading-toc-text">安全评估</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
+    <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
+<p>原文：<a href="https://zhuanlan.zhihu.com/p/1992685585006088720">知乎专栏</a></p>
+</blockquote>
+<p>标签：grpo；deepseek；</p>
+<p>项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/deepseek-ai/DeepSeek-R1">https://github.com/deepseek-ai/DeepSeek-R1</a></p>
+<h2 id="前言">前言</h2>
+<p>deepseek-r1的论文更新，还记得第一次看是去年年初，还专门做了ppt在组会讲过。现在重温这一篇论文也是感慨万千。可以说，是这篇论文奠定了整个2025年的基调，引出了众多的强化学习的变体。论文中在rl过程中遇到的种种问题，我在项目实践中也确实遇到了（以hacking为重灾区）</p>
+<h2 id="背景">背景</h2>
+<ul>
+<li><strong>通用推理能力的长期挑战</strong>：通用推理一直是人工智能领域最具挑战性的核心任务之一，虽然大语言模型在许多基础任务上表现优异，但在处理复杂的数学证明、逻辑推理和编程竞赛等问题时，其性能仍有待提升。</li>
+<li><strong>思维链技术的演进</strong>：此前，研究者通过思维链技术，即引导模型生成中间推理步骤，显著提高了 LLM 的表现，但这主要依赖于人类编写的高质量推理示例。</li>
+<li><strong>人类标注数据的瓶颈</strong>：传统的监督微调（SFT）高度依赖人类标注的推理轨迹，这不仅面临标注成本昂贵、难以大规模扩展的问题，还会使模型的思维模式被局限在人类的认知水平和偏见之内。</li>
+<li><strong>强化学习（RL）的成功启发</strong>：受到 AlphaGo 等模型在特定领域通过自我博弈和强化学习取得突破的启发，研究团队希望探索能否在语言模型中通过纯 RL 激励出自主的推理能力。</li>
+<li><strong>测试时计算量的趋势</strong>：随着模型规模和预训练数据的不断增长，行业开始关注如何在推理阶段通过增加“思考时间”来换取更强的逻辑表现，这也成为了推理模型发展的重要驱动力。</li>
+</ul>
+<h2 id="贡献">贡献</h2>
+<p>核心贡献在于通过提出的 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=GRPO&amp;zhida_source=entity">GRPO</a> 强化学习算法，证明了在无需人工标注推理轨迹的情况下，仅凭纯结果导向的强化学习即可诱导大模型自发演化出反思、验证等高级推理行为，并以此构建了性能比肩 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=OpenAI+o1&amp;zhida_source=entity">OpenAI o1</a> 的 DeepSeek-R1 模型，同时成功将这种强大的推理能力蒸馏至 1.5B 等轻量级开源模型中，极大地降低了高性能 AI 的研发与应用门槛。</p>
+<h2 id="之前内容的简单梳理">之前内容的简单梳理</h2>
+<h3 id="多阶段训练框架">多阶段训练框架</h3>
+<p><img src="/image/studio/4ab0435a531248e370939d8a.jpg" alt=""></p>
+<ul>
+<li><strong>第一阶段（R1-Zero）</strong>：在基座模型上直接进行大规模纯 RL 训练，目的是观察推理能力的原始涌现。</li>
+<li><strong>第二阶段（冷启动 SFT）</strong>：为了解决 R1-Zero 存在的语言混杂和格式混乱问题，使用少量高质量、可读性强的思维链数据进行微调。</li>
+<li><strong>第三阶段（面向推理的 RL）</strong>：在 SFT 基础上再次进行 RL，结合准确率奖励和语言一致性奖励，进一步强化逻辑严密性。</li>
+<li><strong>第四阶段（拒绝采样与全能微调）</strong>：利用模型生成的优秀推理路径结合通用的非推理数据（写作、问答等）进行 80 万样本量级的 SFT。</li>
+<li><strong>第五阶段（对齐 RL）</strong>：最后阶段的 RL 用于提升模型在安全性、有用性和人类偏好上的表现。</li>
+</ul>
+<h3 id="Aha-moment">Aha-moment</h3>
+<p>论文中特别记录了一个令人惊喜的“Aha moment”。在纯 RL 的训练过程中，DeepSeek-R1-Zero 在面对复杂的数学方程（如 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>a</mi><mo>−</mo><msqrt><mrow><mi>a</mi><mo>+</mo><mi>x</mi></mrow></msqrt></mrow></msqrt><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sqrt{a - \sqrt{a+x}} = x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.24em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.835em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span></span></span><span style="top:-2.795em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.205em;"><span></span></span></span></span></span></span></span><span style="top:-2.96em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.24em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></eq>）时，自发学会了使用“Wait, wait…”等拟人化词汇进行自我反思和重新评估。这种行为并非由人类教导，而是模型在优化正确率奖励的过程中，为了更有效地分配计算资源而进化出的“重新审视”策略，标志着自我意识式推理模式的形成。</p>
+<h3 id="实验结果">实验结果</h3>
+<ul>
+<li><strong>数学竞赛</strong>：在 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=AIME&amp;zhida_source=entity">AIME</a> 2024 上达到 79.8% 的 Pass@1，而通过多数投票（Cons@64）可进一步提升至 86.7%，超越了人类选手的平均水平。</li>
+<li><strong>编程能力</strong>：在 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=Codeforces&amp;zhida_source=entity">Codeforces</a> 平台上超过了 96.3% 的人类参与者，且在 LiveCodeBench 上取得了 65.9% 的得分。</li>
+<li><strong>模型蒸馏</strong>：通过将 R1 生成的 80 万样本蒸馏到小模型中，1.5B 规模的 Distill 模型在 AIME 上甚至超越了 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=GPT-4o&amp;zhida_source=entity">GPT-4o</a>（见表 15），证明了高质量推理轨迹对模型能力的巨大提升作用。</li>
+</ul>
+<h2 id="奖励模型的训练">奖励模型的训练</h2>
+<h3 id="有帮助的奖励">有帮助的奖励</h3>
+<ul>
+<li><strong>数据构建</strong>：利用 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=DeepSeek-V3&amp;zhida_source=entity">DeepSeek-V3</a> 在 Arena-Hard 等提示词格式下生成偏好对。为了消除模型对回答长度的偏见，团队确保了选中的回答和被拒绝的回答在长度上具有可比性。</li>
+<li><strong>训练规模</strong>：共筛选了 66,000 个高质量偏好对。</li>
+<li><strong>计算公式</strong>：如公式所示，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>w</mi><mi>a</mi><mi>r</mi><msub><mi>d</mi><mrow><mi>h</mi><mi>e</mi><mi>l</mi><mi>p</mi><mi>f</mi><mi>u</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>R</mi><msub><mi>M</mi><mrow><mi>h</mi><mi>e</mi><mi>l</mi><mi>p</mi><mi>f</mi><mi>u</mi><mi>l</mi></mrow></msub><mo stretchy="false">(</mo><mi>R</mi><mi>e</mi><mi>s</mi><mi>p</mi><mi>o</mi><mi>n</mi><mi>s</mi><msub><mi>e</mi><mi>A</mi></msub><mo separator="true">,</mo><mi>R</mi><mi>e</mi><mi>s</mi><mi>p</mi><mi>o</mi><mi>n</mi><mi>s</mi><msub><mi>e</mi><mi>B</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Reward_{helpful} = RM_{helpful}(Response_A, Response_B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">es</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">es</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></eq>。在 RL 过程中，该奖励仅针对最终生成的摘要进行评估，以避免干扰模型中间推理路径的自然涌现。</li>
+</ul>
+<h3 id="安全奖励">安全奖励</h3>
+<ul>
+<li><strong>训练方法</strong>：不同于有帮助性奖励的成对比较，安全奖励模型采用逐点评估方法。如公式所示，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>w</mi><mi>a</mi><mi>r</mi><msub><mi>d</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi><mi>t</mi><mi>y</mi></mrow></msub><mo>=</mo><mi>R</mi><msub><mi>M</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi><mi>t</mi><mi>y</mi></mrow></msub><mo stretchy="false">(</mo><mi>R</mi><mi>e</mi><mi>s</mi><mi>p</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Reward_{safety} = RM_{safety}(Response)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">es</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">se</span><span class="mclose">)</span></span></span></span></eq>，直接判断模型输出是否符合预设的安全准则。</li>
+<li><strong>覆盖范围</strong>：涵盖了 28 个细分子类，包括歧视、违法、有害行为及道德伦理等，如图所示。</li>
+</ul>
+<p><img src="/image/studio/4e0332235b31ea63b95456b8.jpg" alt=""></p>
+<ul>
+<li><strong>评估深度</strong>：不仅评估最终答案，还评估思维链（CoT）过程。团队在实验中发现（见表 10），引入“风险控制系统”能显著降低不安全响应率，使 R1 在 50 种语言中的多语言安全性评分接近 SOTA 水平。</li>
+</ul>
+<p><img src="/image/studio/6ead5f053f5543c9795e6755.jpg" alt=""></p>
+<h2 id="多阶段训练细节">多阶段训练细节</h2>
+<h3 id="一阶段RL">一阶段RL</h3>
+<p>完全依靠规则奖励（准确率与格式）来激励模型。在没有任何人工约束的情况下，模型通过 GRPO 算法自主探索复杂的推理轨迹。</p>
+<ul>
+<li>优点：模型在此阶段产生了著名的 <strong>“Aha Moment”</strong>，自发学会了自我纠错。</li>
+<li>缺点：这一阶段也产生了一个显著副作用——**语言混合。**由于基座模型在多语言语料上预训练，在没有任何约束的情况下，模型为了“走捷径”或受 Prompt 干扰，经常会在同一个思维链中交替使用中英文。</li>
+</ul>
+<h3 id="二阶段RL">二阶段RL</h3>
+<p>引入了语言一致性奖励和整体信息一致性奖励：</p>
+<ul>
+<li>
+<p><strong>语言一致性奖励</strong>： 为了解决一阶段留下的语言混淆问题，团队在奖励函数中引入了语言一致性分量。其逻辑是计算思维链（CoT）中的语言分布，如果 CoT 使用的语言与用户 Query 的语言不匹配，则给予负反馈。</p>
+</li>
+<li>
+<p>计算公式：<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>w</mi><mi>a</mi><mi>r</mi><msub><mi>d</mi><mrow><mi>l</mi><mi>a</mi><mi>n</mi><mi>g</mi><mi>u</mi><mi>a</mi><mi>g</mi><mi>e</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi><mi>u</mi><mi>m</mi><mo stretchy="false">(</mo><mi>W</mi><mi>o</mi><mi>r</mi><mi>d</mi><msub><mi>s</mi><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>N</mi><mi>u</mi><mi>m</mi><mo stretchy="false">(</mo><mi>W</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">Reward_{language} = \frac{Num(Words_{target})}{Num(Words)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">an</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5523em;vertical-align:-0.52em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0323em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">m</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">s</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.5073em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">m</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span><span class="mord mathnormal mtight">d</span><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></eq></p>
+</li>
+<li>
+<p>奖励上下限：0-1</p>
+</li>
+<li>
+<p><strong>实验证明</strong>：在消融实验中，引入该奖励显著降低了混合语言的比例。虽然这可能会略微限制模型在推理时的“自由度”，但极大地提升了用户体验。</p>
+</li>
+</ul>
+<p><img src="/image/studio/3ca14e2906aacc0f49922bff.jpg" alt=""></p>
+<p>强化学习过程中语言一致性（LC）奖励的实验结果。</p>
+<ul>
+<li><strong>整体信息一致性</strong>：奖励不仅要求语言统一，还要求思维链中的逻辑结论与最终输出的答案保持高度的一致，防止模型在标签中得出了正确结论，却在标签中写错。</li>
+</ul>
+<h3 id="Reward-Hacking的防范">Reward Hacking的防范</h3>
+<p><img src="/image/studio/0ec7746fc0b44f7fe84c7e66.jpg" alt=""></p>
+<p>训练时，随着 CodeForces 上表现下降，奖励呈现出上升趋势。</p>
+<p>因为 LLM 训练器（Policy）发现了偏好奖励模型（RM）的弱点或系统性偏差，学会了生成某种特定的讨巧表述来骗取高分，而非真正提升解决问题的能力。</p>
+<p>解决方法：</p>
+<ol>
+<li><strong>限制训练步数</strong>：在观察到性能拐点前停止训练。</li>
+<li><strong>多模型验证</strong>：利用多个不同权重的奖励模型（如 Helpfulness RM 和 Harmlessness RM）进行交叉制衡。</li>
+<li><strong>规则兜底</strong>：对于能通过编译器或数学公式验证的任务，坚持使用规则奖励（Rule-based Rewards）作为主导，因为规则是不可劫持的。</li>
+</ol>
+<h2 id="RL的基础配置">RL的基础配置</h2>
+<p><img src="/image/studio/7fb790e20d308933d1960517.jpg" alt=""></p>
+<h3 id="Rollout"><a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=Rollout&amp;zhida_source=entity">Rollout</a></h3>
+<ul>
+<li><strong>采样规模</strong>：对于每一个训练问题，系统会同时采样 <strong>16 个输出</strong>。</li>
+<li><strong>配置参数</strong>：采样温度设为 1.0，这有助于模型探索更多样化的推理路径。</li>
+<li><strong>超长序列</strong>：为了支持长链条思维，最大输出长度限制被设定为 <strong>32,768 个 token</strong>。这种大规模并行采样确保了 GRPO 算法能有效地在组内计算相对优势。</li>
+</ul>
+<h3 id="推理模块">推理模块</h3>
+<p>为了稳定训练，每 400 步会将当前的 Policy Model 替换为新的参考模型（Reference Model），用于计算 KL 散度约束。</p>
+<h3 id="基于规则的奖励模块">基于规则的奖励模块</h3>
+<p>该模块计算模型生成响应的基于规则的奖励。设计了一个统一接口以适应不同的实现（例如，代码执行器、答案匹配器、格式检查器等），这一部分采用了<strong>异步调度</strong>方法，使其执行与扩展和推理模块的重叠，有效隐藏了耗时。</p>
+<h3 id="训练模块">训练模块</h3>
+<ul>
+<li>该模块加载<a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=Actor&amp;zhida_source=entity">Actor</a>模型和critic模型，用于计算损失和更新模型参数。</li>
+<li>首先，将全局批次中的所有数据按长度排序，并在数据并行组内的进程中分布；随后，在每个进程中应用最佳适配策略，将数据打包成固定长度的块，并尽量减少填充；最后，调整各进程中的块数量使其相等。</li>
+</ul>
+<h2 id="强化学习数据配比">强化学习数据配比</h2>
+<ul>
+<li>
+<p><strong>数学（Math）：2.6 万条</strong></p>
+</li>
+<li>
+<p><strong>内容</strong>：涵盖代数、微积分、几何、概率等。</p>
+</li>
+<li>
+<p><strong>难度</strong>：从初高中水平到国际数学奥林匹克（IMO）竞赛级别。</p>
+</li>
+<li>
+<p><strong>奖励机制</strong>：完全基于结果（Rule-based），匹配最终数值或表达式。</p>
+</li>
+<li>
+<p><strong>代码（Code）：2.5 万条</strong></p>
+</li>
+<li>
+<p><strong>内容</strong>：包含 1.7 万条算法竞赛题（类似 Codeforces/LeetCode）和 0.8 万条 GitHub 真实的 Bug 修复任务。</p>
+</li>
+<li>
+<p><strong>奖励机制</strong>：通过编译器运行测试用例，根据是否通过所有 Test Cases 给分。</p>
+</li>
+<li>
+<p><strong><a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=STEM&amp;zhida_source=entity">STEM</a> 领域：2.2 万条</strong></p>
+</li>
+<li>
+<p><strong>内容</strong>：涵盖物理、生物、化学等学科。</p>
+</li>
+<li>
+<p><strong>形式</strong>：主要是多项选择题（4-8 个选项）。</p>
+</li>
+<li>
+<p><strong>奖励机制</strong>：判断选择的选项是否正确。</p>
+</li>
+<li>
+<p><strong>逻辑推理（Logic）：1.5 万条</strong></p>
+</li>
+<li>
+<p><strong>内容</strong>：谜题、逻辑悖论分析、常识逻辑等。</p>
+</li>
+<li>
+<p><strong>形式</strong>：选择题或简短数值回答。</p>
+</li>
+<li>
+<p><strong>通用任务（General）：5.8 万条</strong></p>
+</li>
+<li>
+<p><strong>内容</strong>：用于第二阶段 RL 的对齐，包含有用性（Helpfulness）和安全性（Harmlessness）提示词。</p>
+</li>
+<li>
+<p><strong>奖励机制</strong>：基于模型（Model-based）的偏好评分。</p>
+</li>
+</ul>
+<p>不同阶段使用了不同的数据配比：</p>
+<ul>
+<li>
+<p><strong>第一阶段 RL（R1-Zero / 早期 R1）</strong>：</p>
+</li>
+<li>
+<p><strong>纯推理导向</strong>：几乎 100% 使用数学、代码、STEM 和逻辑数据。</p>
+</li>
+<li>
+<p><strong>目标</strong>：在没有任何人类干预的情况下，最大化模型解决硬核逻辑问题的能力。</p>
+</li>
+<li>
+<p><strong>第二阶段 RL（最终对齐阶段）</strong>：</p>
+</li>
+<li>
+<p><strong>混合配比</strong>：在保持推理数据训练的同时，加入了通用任务提示词。</p>
+</li>
+<li>
+<p><strong>逻辑</strong>：在最后 400 个训练步中（总共 1700 步），才集中引入基于偏好奖励模型的通用数据。这种“先练脑子、再学说话”的顺序是为了防止模型在没有建立逻辑根基前就发生奖励劫持。</p>
+</li>
+</ul>
+<h2 id="安全评估">安全评估</h2>
+<p>DeepSeek-R1 的安全表现由两部分组成：模型自身的<strong>内在安全性（Intrinsic Safety）和外部的风险控制系统（Risk Control System）</strong>。</p>
+<ul>
+<li>**内在安全性：**详见安全奖励模型。</li>
+<li><strong>风险控制系统</strong>：这是通过调用 DeepSeek-V3 作为“内容审查官”实现的。它对用户的 Query 进行关键词过滤，并对模型的回答进行合规性审查。</li>
+<li><strong>评估结论</strong>：如表所示，在不开启风控系统的情况下，R1 的安全性处于中等水平（与 GPT-4o 2024-05-13 相当）；但在开启风控系统后，其平均得分显著提升，接近行业顶尖水平。此外，在多语言安全、粤语攻击都体现了很强的韧性。</li>
+</ul>
+<p><img src="/image/studio/93e92718c29534a0d302052b.jpg" alt=""></p>
+<p>DeepSeek-R1 与其他前沿模型在安全基准上的比较。分数越高表示安全性表现越好。带*的基准是我们复现的结果，其他数值结果来自独立的 HELM 评估。括号中的数字表示不考虑风险控制系统（见 D.3.1）的纯模型结果。</p>
+<p>过程奖励模型的摸索路径</p>
+<p>核心思想：为推理过程中的每一个中间步骤提供奖励信号，而不仅仅是根据最终答案的正确性进行反馈。</p>
+<ol>
+<li>
+<p>初期：定义推理中的微观步骤，即将一个复杂的逻辑推演过程拆解为标准化的、颗粒度适中的步骤。</p>
+</li>
+<li>
+<p>模型自动化标注？精度较低、容易引入噪声、<a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=reward+hacking&amp;zhida_source=entity">reward hacking</a>；</p>
+</li>
+<li>
+<p>人工标注？成本高；</p>
+</li>
+<li>
+<p>最后：通过对比实验，DeepSeek 团队认为过程奖励模型所带来的性能收益与其引入的巨大计算开销以及系统复杂性并不匹配。相比之下，基于结果的规则奖励（<a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=ORM&amp;zhida_source=entity">ORM</a>）配合大规模的强化学习（GRPO）展现出了更强的<a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=%E9%B2%81%E6%A3%92%E6%80%A7&amp;zhida_source=entity">鲁棒性</a>和效率。因此，团队决定在 R1 的正式版本中放弃复杂的 <a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=1&amp;q=PRM&amp;zhida_source=entity">PRM</a> 方案，转而专注于通过优化结果导向的奖励信号来激发模型的自主推理能力。</p>
+</li>
+</ol>
+<h2 id="看法">看法</h2>
+<p><strong>能用规则验证的，绝不用模型预测。</strong> 如果必须用模型预测，就通过<strong>限制训练步数</strong>和<strong>KL约束</strong>来缓解<a href="https://zhida.zhihu.com/search?content_id=268754657&amp;content_type=Article&amp;match_order=3&amp;q=hacking&amp;zhida_source=entity">hacking</a>。在hacking发生并破坏模型基础性能之前，就完成训练。之前在进行强化学习的过程中我也是这样做的，除非是已经在规则上得到了较好的验证，否则尽可能减少过程带来的奖励信息。（当然后期优化可以结合具体场景考虑考虑哈哈）</p>
+</div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2026/01/13/zhihu-1994444951451374764/"><small>← 较新</small>20260113论文阅读-Qwen3-VL-Embedding and Qwen3-VL-Reranker</a><a href="/2026/01/06/zhihu-1991904045598793736/"><small>较早 →</small>20260106论文阅读-OpenOneRec Technical Report</a></nav></div>
+  </div>
+</article>
+</main>
+  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：多模态、保研、动态规划" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+</body>
+</html>

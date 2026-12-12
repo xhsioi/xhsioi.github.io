@@ -63,7 +63,6 @@ function openSearch() {
 
 document.getElementById('search-open').addEventListener('click', openSearch);
 modal.addEventListener('close', () => cue('back'));
-const posts = [...document.querySelectorAll('.post-row h3 a')];
 function moveSelection(links, direction) {
   if (!links.length) return;
   const current = links.indexOf(document.activeElement);
@@ -107,7 +106,9 @@ document.addEventListener('keydown', event => {
     openSearch();
     return;
   }
-  if (!posts.length || !(target === document.body || target.closest('.post-row, .paging, .actions'))) return;
+  if (!(target === document.body || target.matches('#main') || target.closest('.post-row, .paging, .actions'))) return;
+  const posts = [...document.querySelectorAll('.post-row h3 a')];
+  if (!posts.length) return;
   if (direction) {
     event.preventDefault();
     moveSelection(posts, direction);
@@ -121,21 +122,23 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const stage = document.querySelector('.stage');
-if (stage) {
-  const portrait = stage.querySelector('.portrait');
-  const motion = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+const motion = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+function bindCover() {
+  const stage = document.querySelector('.stage, .section-banner, .post-header');
+  const layer = stage?.querySelector('.portrait, .panel-art');
+  if (!layer) return;
   stage.addEventListener('pointermove', event => {
     if (!motion.matches || event.pointerType === 'touch') return;
     const rect = stage.getBoundingClientRect();
-    portrait.style.setProperty('--look-x', `${((event.clientX - rect.left) / rect.width - .5) * 18}px`);
-    portrait.style.setProperty('--look-y', `${((event.clientY - rect.top) / rect.height - .5) * 12}px`);
+    layer.style.setProperty('--look-x', `${((event.clientX - rect.left) / rect.width - .5) * 18}px`);
+    layer.style.setProperty('--look-y', `${((event.clientY - rect.top) / rect.height - .5) * 12}px`);
   });
   stage.addEventListener('pointerleave', () => {
-    portrait.style.removeProperty('--look-x');
-    portrait.style.removeProperty('--look-y');
+    layer.style.removeProperty('--look-x');
+    layer.style.removeProperty('--look-y');
   });
 }
+bindCover();
 
 function loadIndex() {
   return index ||= fetch(modal.dataset.src).then(response => {
@@ -180,3 +183,114 @@ field.addEventListener('input', async () => {
     if (version === generation) results.textContent = '搜索索引加载失败，请稍后重试。';
   }
 });
+
+// Only the main content changes. Keep the audio element and global controls mounted.
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const pageKey = url => url.pathname + url.search;
+  let rendered = pageKey(location);
+  let pending;
+  const offsets = new Map();
+  let entry = 0;
+  let current = entry;
+  history.scrollRestoration = 'manual';
+  history.replaceState({ ...history.state, notebook: entry }, '');
+  window.addEventListener('scroll', () => {
+    if (current === history.state?.notebook) offsets.set(current, scrollY);
+  }, { passive: true });
+
+  function position(url, saved) {
+    if (saved == null && url.hash) {
+      let id = url.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch {}
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant' });
+        return;
+      }
+    }
+    window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
+  }
+
+  async function visit(url, back = false) {
+    pending?.abort();
+    const request = new AbortController();
+    pending = request;
+    if (modal.open) modal.close();
+    const main = document.getElementById('main');
+    main.setAttribute('aria-busy', 'true');
+    try {
+      if (pageKey(url) !== rendered || pageKey(location) !== rendered) {
+        const response = await fetch(url, { signal: request.signal });
+        if (!response.ok || new URL(response.url).origin !== location.origin ||
+            !response.headers.get('content-type')?.includes('text/html')) throw new Error('Not a blog page');
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (request.signal.aborted) return;
+        const next = doc.querySelector('main#main');
+        if (!next || !doc.getElementById('music-source')) throw new Error('Missing layout');
+        if (!back) {
+          offsets.set(current, scrollY);
+          history.pushState({ notebook: ++entry }, '', url);
+        }
+        main.replaceWith(next);
+        document.title = doc.title;
+        document.querySelector('meta[name="description"]').content = doc.querySelector('meta[name="description"]').content;
+        const active = doc.querySelector('.site-header nav [aria-current]')?.getAttribute('href');
+        for (const link of document.querySelectorAll('.site-header nav a')) {
+          if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        rendered = pageKey(url);
+        bindCover();
+        document.body.classList.remove('keyboard');
+        next.tabIndex = -1;
+        next.focus({ preventScroll: true });
+      }
+      current = history.state.notebook;
+      position(url, back ? offsets.get(current) : null);
+    } catch {
+      if (!request.signal.aborted) {
+        if (back) location.reload();
+        else location.assign(url);
+      }
+    } finally {
+      if (pending === request) {
+        pending = null;
+        main.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !/(\/|\.html?)$/i.test(url.pathname)) return;
+    if (pageKey(url) === rendered && pageKey(location) === rendered) {
+      pending?.abort();
+      if (modal.open) modal.close();
+      if (!url.hash) {
+        event.preventDefault();
+        if (location.hash) {
+          offsets.set(current, scrollY);
+          history.pushState({ notebook: ++entry }, '', url);
+          current = entry;
+        }
+        position(url);
+      }
+      return; // Let the browser follow article TOC links.
+    }
+    event.preventDefault();
+    visit(url, pageKey(url) === pageKey(location));
+  });
+  window.addEventListener('popstate', event => {
+    if (event.state?.notebook == null) {
+      // Native anchor navigation creates a history entry without our state.
+      history.replaceState({ ...event.state, notebook: ++entry }, '');
+      current = entry;
+      if (pageKey(location) === rendered) return;
+    }
+    visit(new URL(location.href), true);
+  });
+})();

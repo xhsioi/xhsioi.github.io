@@ -310,3 +310,42 @@ kbd{font:700 12px var(--mono);padding:2px 5px;border:1px solid;border-bottom-wid
   .section-banner .banner-copy h1{margin-bottom:9px}
   .post-header .chips{margin-top:10px}
 }
+
+/* Keep the frame and title fixed while the ink accents move across the artwork. */
+#main:focus{outline:none}
+#main[aria-busy]{cursor:progress}
+@keyframes panel-in{
+  from{mask-position:100% 0}
+  to{mask-position:0 0}
+}
+@keyframes ink-rush{
+  0%{transform:translate3d(30%,0,0);opacity:0}
+  4%{opacity:.9}
+  13%,100%{transform:translate3d(-35%,0,0);opacity:0}
+}
+@keyframes glint{
+  0%,100%{scale:.68;rotate:-12deg;opacity:.6}
+  50%{scale:1.1;rotate:7deg;opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  .panel-art{
+    mask:linear-gradient(112deg,black 42%,transparent 42% 45%,black 45% 47%,transparent 47%) 0 0/280% 100%;
+    animation:panel-in .46s .06s cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  .panel-art::before,.panel-art::after,.cover-frame::after{content:"";position:absolute;pointer-events:none;z-index:1}
+  .panel-art::after,.cover-frame::after{
+    inset:0 -15%;background:white;opacity:0;
+    mask-image:linear-gradient(black,transparent 35% 65%,black);
+    clip-path:polygon(0 27%,43% 0,0 22%,0 62%,31% 40%,0 59%,0 100%,61% 73%,0 94%,0 100%,82% 100%,100% 77%,78% 100%,0 100%,0 0);
+    animation:ink-rush 5.8s .22s ease-out infinite;
+  }
+  .panel-art::before{
+    width:clamp(23px,3.2vw,45px);aspect-ratio:1;top:14%;right:6%;background:white;
+    clip-path:polygon(50% 0,59% 40%,100% 50%,59% 58%,50% 100%,41% 59%,0 50%,41% 40%);
+    transform:translate(var(--look-x,0),var(--look-y,0));transition:transform .22s ease-out;
+    animation:glint 2.4s ease-in-out infinite;
+  }
+  :is(.panel-oracle,.panel-violet,.panel-noir,.panel-rush)::before{top:68%;right:75%;animation-duration:3.1s}
+  :is(.panel-queen,.panel-signal,.panel-panther)::after{scale:-1 1;animation-duration:5s}
+  .cover-frame .portrait{scale:1.025}
+}

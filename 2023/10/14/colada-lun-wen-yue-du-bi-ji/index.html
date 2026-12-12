@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
   <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
   <title>CoLaDa论文阅读笔记 · xhsioi / notebook</title>
   <link rel="icon" href="/favicon.png">
@@ -11,19 +12,25 @@
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="wordmark" href="/"><span class="brand-icon" aria-hidden="true">&gt;_</span> <span>xhsioi<small> / notebook</small></span></a>
+    <a class="wordmark" href="/" aria-label="xhsioi 首页"><svg viewBox="0 0 45 42" aria-hidden="true"><path fill="#ff163b" d="M0 19 16 14 24 0 28 12 45 10 32 22 39 36 22 30 7 42 11 26Z"/><path fill="white" d="M28 4 10 23 20 20 14 36 33 15 22 18Z"/></svg><span>xhsioi</span></a>
     <nav aria-label="主导航">
-      <a class="" href="/">首页</a>
-    
-      <a class="" href="/archives/">归档</a>
-    
-      <a class="" href="/categories/">主题</a>
-    
-      <a class="" href="/about/">关于</a>
+      
+      
+      <a  href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v11h5v-7h4v7h5V10"/></svg>首页</a>
+      
+      <a  href="/archives/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v12h14V9m-9 4h4"/></svg>归档</a>
+      
+      <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
+      
+      <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
+      
     </nav>
-    <button class="search-open" type="button" id="search-open" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+    <div class="tools">
+      <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+      <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
+    </div>
   </div></header>
-  <main id="main" class="wrap">
+  <main id="main">
 <article class="reader">
   <header class="post-header"><div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2023-10-14">2023.10.14</time></div><h1>CoLaDa论文阅读笔记</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 1 分钟阅读</span></div>
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91/"># 机器翻译</a><a href="/tags/%E5%AE%9E%E4%BD%93%E5%91%BD%E5%90%8D%E8%AF%86%E5%88%AB/"># 实体命名识别</a></div>
@@ -76,7 +83,11 @@
   </div>
 </article>
 </main>
-  <footer class="site-footer wrap"><div><span class="mono">&gt;_ XHSIOI / NOTEBOOK</span><span class="foot-note">记录问题，也记录答案。</span></div><div><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
-  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title"><form method="dialog"><div class="search-head"><strong id="search-title">在笔记里搜索</strong><button aria-label="关闭搜索">×</button></div></form><label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="例如：强化学习、检索、设计评测规则" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
+    <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
+    <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>

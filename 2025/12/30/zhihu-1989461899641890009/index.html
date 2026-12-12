@@ -183,33 +183,10 @@
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
-    <svg viewBox="0 0 124 120" aria-hidden="true" fill="#101012" stroke-linejoin="round">
-      <ellipse cx="60" cy="111" rx="49" ry="5" opacity=".2"/>
-      <g class="tail" fill="none" stroke-linecap="round">
-        <path stroke="white" stroke-width="16" d="M82 104Q115 112 111 84T105 77"/>
-        <path stroke="#101012" stroke-width="10" d="M82 104Q115 112 111 84T105 77"/>
-        <path stroke="#fa1236" stroke-width="10" d="M111 84Q111 80 109 75"/>
-      </g>
-      <path stroke="white" stroke-width="6" d="M38 67Q15 89 26 109H88Q98 90 76 66Z"/>
-      <path fill="#fa1236" d="M34 78L53 90 41 101 60 97 78 78Z"/>
-      <path stroke="#fff" stroke-width="3" d="M29 108q6-14 15 0m19 0q8-14 15 0"/>
-      <g class="pet-head">
-        <path stroke="white" stroke-width="8" d="M15 49 17 6 41 20Q57 9 77 18L99 4 101 56Q94 81 55 82T15 49Z"/>
-        <path d="M15 49 17 6 41 20Q57 9 77 18L99 4 101 56Q94 81 55 82T15 49Z"/>
-        <path fill="#fa1236" d="M22 16 34 24 24 28ZM93 14 84 22 93 26Z"/>
-        <path stroke="white" stroke-width="4" fill="none" d="M14 49Q14 1 60 10T102 52"/>
-        <path stroke="#101012" stroke-width="5" fill="none" d="M14 48Q14 6 58 14T101 49"/>
-        <path stroke="white" stroke-width="4" fill="#fa1236" d="M19 38Q1 37 6 58T23 68ZM94 37Q115 32 112 57T91 69Z"/>
-        <path stroke="#101012" stroke-width="4" d="M98 48l8 11m0-12-9 13"/>
-        <g class="cat-eyes" fill="white">
-          <ellipse cx="38" cy="48" rx="8" ry="11"/><ellipse cx="73" cy="48" rx="8" ry="11"/>
-          <path fill="#fa1236" d="M36 41h6l-2 14h-5Zm34 0h7l-3 14h-5Z"/>
-          <path d="M34 41h4v4h-4Zm35 0h4v4h-4Z"/>
-        </g>
-        <path fill="none" stroke="white" stroke-width="3" d="M48 62q3 6 7 0 5 6 8 0M21 59l10 2-9 4m66-6-9 2 8 4"/>
-        <path fill="white" d="M46 21 64 16 54 26 64 25 45 36 52 26Z"/>
-      </g>
-    </svg>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/medias/morgana/pet-still.webp">
+      <img draggable="false" src="/medias/morgana/pet.webp" alt="">
+    </picture>
     
   </button>
   <div id="pet-menu" hidden>

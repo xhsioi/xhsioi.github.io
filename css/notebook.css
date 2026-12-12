@@ -250,3 +250,40 @@ kbd{font:700 12px var(--mono);padding:2px 5px;border:1px solid;border-bottom-wid
 }
 @media(max-width:1250px){#companion{width:66px;right:6px}#companion[data-side=left]{left:6px}}
 @media(max-width:760px){#companion{width:52px}#jukebox{top:96px}.tools{gap:6px}}
+/* Manga panel for a landscape cover. Keep the subject clear of the wordmark. */
+.artist.cover-shot{top:0;left:42%;right:auto;width:calc(50% + 8% + (100vw - 100%)/2);height:100%;bottom:auto;isolation:isolate;--cut:polygon(21% 0,100% 0,100% 100%,0 100%,13% 57%,6% 61%,17% 30%,12% 32%)}
+.cover-shot::before,.cover-shot::after,.cover-frame{position:absolute;inset:0;clip-path:var(--cut)}
+.cover-shot::before,.cover-shot::after{content:"";background:var(--ink);transform:translateX(-27px)}
+.cover-shot::after{background:white;transform:translateX(-14px);z-index:-1}
+.cover-shot::before{z-index:-2}
+.cover-frame{background:var(--ink)}
+.cover-frame .portrait{display:block;position:absolute;inset:-2%;height:104%;width:104%;max-width:none;object-fit:cover;object-position:34% 50%}
+#pet picture{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 1px 0 white) drop-shadow(-1px -1px 0 white)}
+@media(prefers-reduced-motion:no-preference){
+  #pet picture{transition:transform .18s ease-out;transform-origin:50% 95%}
+  #pet:hover picture,#pet[aria-expanded=true] picture{transform:rotate(6deg) translateY(-5px)}
+  .dragging #pet picture{transform:rotate(-12deg)}
+  .listening #pet picture{animation:nod .42s ease-in-out alternate infinite}
+}
+@media(min-width:641px) and (max-width:1150px){
+  .artist.cover-shot{left:45%;width:calc(55% + (100vw - 100%)/2)}
+  .cover-shot::before{transform:translateX(-15px)}.cover-shot::after{transform:translateX(-8px)}
+  .cover-frame .portrait{object-position:30% 50%}
+}
+@media(max-width:640px){
+  .artist.cover-shot{left:-6%;width:112%;height:calc(clamp(225px,64vw,315px) + 8px);--cut:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .cover-frame .portrait{object-position:35% 50%}
+  .hero:has(.cover-shot) h1{top:auto;bottom:calc(100% - clamp(225px,64vw,315px) + 9px);width:44%;left:-2%;z-index:1}
+  .hero:has(.cover-shot) .subtitle{display:none}
+}
+@media(min-width:641px) and (max-width:760px){
+  .hero:has(.cover-shot) .intro{max-width:83%}
+  .hero:has(.cover-shot) .intro br{display:block}
+  .hero:has(.cover-shot) .actions{gap:10px}
+  .hero:has(.cover-shot) .actions a{font-size:13px;padding-inline:8px}
+  .hero:has(.cover-shot) .actions svg,.hero:has(.cover-shot) .actions span{display:none}
+  .artist.cover-shot{left:47%;width:57%}
+}
+@media(min-width:761px) and (max-width:810px){
+  .hero:has(.cover-shot) .actions{gap:13px}
+}

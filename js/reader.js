@@ -132,12 +132,42 @@
       };
     }
     $('jump-top').onclick=()=>scrollTo({top:0});
-    if ($('jump-toc')) $('jump-toc').onclick=()=>{
-      const details=$('toc-content').closest('details');
-      details.open=true;
-      details.scrollIntoView();
-    };
+    const nav = $('toc-content');
+    const sheet = $('toc-sheet');
+    const details = nav?.closest('details');
+    const compact = matchMedia('(max-width:760px)');
     let current;
+    function revealSection() {
+      if (!current || !nav.clientHeight) return;
+      const item = current[0].getBoundingClientRect();
+      const box = nav.getBoundingClientRect();
+      // Only scroll the index; scrollIntoView would also move the article.
+      if (item.top < box.top + 4 || item.bottom > box.bottom - 4) {
+        nav.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+      }
+    }
+    if (sheet) {
+      if (compact.matches) details.open = false;
+      details.ontoggle = () => { if (details.open) revealSection(); };
+      $('jump-toc').onclick = () => {
+        // Preserve document height when the inline mobile index was expanded.
+        if (compact.matches && details.open) details.style.height = `${details.offsetHeight}px`;
+        sheet.append(nav);
+        sheet.showModal();
+        revealSection();
+      };
+      sheet.onclick = e => { if (e.target === sheet) sheet.close(); };
+      sheet.onclose = () => {
+        details.append(nav);
+        details.style.height = '';
+        revealSection();
+      };
+      nav.onclick = e => {
+        if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (sheet.open) sheet.close();
+        else if (compact.matches) details.open = false;
+      };
+    }
     update = (track=false)=>{
       const rect=body.getBoundingClientRect();
       const ratio=Math.min(1, Math.max(0, (105-rect.top)/Math.max(1,rect.height-innerHeight+105)));
@@ -151,6 +181,7 @@
         current?.[0].removeAttribute('aria-current');
         current=match;
         current?.[0].setAttribute('aria-current','location');
+        if (!nav.matches(':hover, :focus-within')) revealSection();
       }
       if (!track || rect.top>0 || !records[path]) return;
       const heading=current?.[1];

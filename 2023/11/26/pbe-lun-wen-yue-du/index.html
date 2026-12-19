@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B4%E4%BD%93%E6%A1%86%E6%9E%B6"><span class="reading-toc-text">整体框架</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="reading-toc-text">总结</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">6 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B4%E4%BD%93%E6%A1%86%E6%9E%B6"><span class="reading-toc-text">整体框架</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="reading-toc-text">总结</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="progressive-backdoor-erasing-via-connecting-backdoor-and-adversarial-attacks">Progressive Backdoor Erasing via connecting Backdoor and Adversarial Attacks</h1>
 <h2 id="相关知识">相关知识</h2>
 <h2 id="整体框架">整体框架</h2>
@@ -87,7 +100,7 @@
 <p>发现：通过植入trigger对抗图像发生了显著的变化，两者都激活了相同的DNN神经元子集。</p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311261402359.png" alt=""></p>
 <p>近些年来后门攻击取得了巨大的进步，从可见的触发到隐形触发，从中毒标签到清洁标签攻击。（WaNet），相对的后门防御方法研究存在一定的滞后性，此外还需要一个干净的额外数据集来从受感染的模型中清除后门。</p>
-<p>**本文提出了一种新的基于联系的防御方法：**在开始时，训练数据（包含中毒图像）被随机采样，以建立一个初始的额外数据集。接下来，我们使用它们，通过利用对抗性攻击技术来净化受感染的模型。然后，利用纯化的模型从训练数据中识别干净的图像，用于更新额外的数据集。通过交替程序，感染模型和额外的数据集逐步纯化。</p>
+<p><strong>本文提出了一种新的基于联系的防御方法：</strong> 在开始时，训练数据（包含中毒图像）被随机采样，以建立一个初始的额外数据集。接下来，我们使用它们，通过利用对抗性攻击技术来净化受感染的模型。然后，利用纯化的模型从训练数据中识别干净的图像，用于更新额外的数据集。通过交替程序，感染模型和额外的数据集逐步纯化。</p>
 <p><strong>主要的贡献：</strong></p>
 <p>我们观察到后门攻击和对抗性攻击之间的潜在联系，即，对于一个受感染的模型，它的对抗性例子与它所触发的样本有相似的行为。并通过理论分析来证明我们所观察到的结果。根据我们的观察，我们提出了一种渐进的后门防御方法，即使没有干净的额外数据集，也能达到最先进的防御性能。</p>
 <p>为什么会产生这种现象？（即对感染的模型进行对抗性样本攻击会导致预测结果更好，达到净化模型的目的）</p>

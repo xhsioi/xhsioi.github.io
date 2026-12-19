@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%A5%9E%E7%BB%8F%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">神经机器翻译模型训练</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%BC%80%E6%94%BE%E8%AF%8D%E8%A1%A8%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E6%9E%84%E5%BB%BA"><span class="reading-toc-text">开放词表——数据集的构建</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%AD%A3%E5%88%99%E5%8C%96%E9%92%88%E5%AF%B9%E8%BF%87%E6%8B%9F%E5%90%88%E9%97%AE%E9%A2%98"><span class="reading-toc-text">正则化——针对过拟合问题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E6%8A%97%E6%A0%B7%E6%9C%AC%E8%AE%AD%E7%BB%83%E9%92%88%E5%AF%B9%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9%E7%9A%84%E6%BC%8F%E6%B4%9E"><span class="reading-toc-text">对抗样本训练——针对特征选择的漏洞</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AD%A6%E4%B9%A0%E7%AD%96%E7%95%A5%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="reading-toc-text">学习策略——评价指标的确定</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fgsm%E7%AE%97%E6%B3%95"><span class="reading-toc-text">FGSM算法</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#future-work"><span class="reading-toc-text">Future Work</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">8 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%A5%9E%E7%BB%8F%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">神经机器翻译模型训练</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%BC%80%E6%94%BE%E8%AF%8D%E8%A1%A8%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E6%9E%84%E5%BB%BA"><span class="reading-toc-text">开放词表——数据集的构建</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%AD%A3%E5%88%99%E5%8C%96%E9%92%88%E5%AF%B9%E8%BF%87%E6%8B%9F%E5%90%88%E9%97%AE%E9%A2%98"><span class="reading-toc-text">正则化——针对过拟合问题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E6%8A%97%E6%A0%B7%E6%9C%AC%E8%AE%AD%E7%BB%83%E9%92%88%E5%AF%B9%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9%E7%9A%84%E6%BC%8F%E6%B4%9E"><span class="reading-toc-text">对抗样本训练——针对特征选择的漏洞</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AD%A6%E4%B9%A0%E7%AD%96%E7%95%A5%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="reading-toc-text">学习策略——评价指标的确定</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fgsm%E7%AE%97%E6%B3%95"><span class="reading-toc-text">FGSM算法</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#future-work"><span class="reading-toc-text">Future Work</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="机器翻译基础与模型学习笔记机器翻译前沿">机器翻译：基础与模型学习笔记——机器翻译前沿</h1>
 <h2 id="神经机器翻译模型训练">神经机器翻译模型训练</h2>
 <p>神经机器翻译在当代遇到问题常有以下三部分：</p>
@@ -90,7 +103,7 @@
 <p>相较于之前的token表，多了一个合并关系表，根据合并关系将前后缀合并为子词。</p>
 <p><strong>双字节编码</strong>：方法和子词类似，首先计算词表各词的出现频率，接着统计二元组的出现频次，将频次最高的二元组加入符号合并表，如此往复直到没有二元组可以被合并。<strong>唯一和子词不同的是将常见的连续字符串替换成不存在的字符后构建对应表，相当于对空间进行了压缩。</strong></p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202310291337338.png" alt=""></p>
-<p>**其他方法：**其他方法也是基于上述实现，不过做了些许改进：</p>
+<p><strong>其他方法：</strong> 其他方法也是基于上述实现，不过做了些许改进：</p>
 <ul>
 <li>子词规范法：根据1-gram模型采样出多种子词切分候选；</li>
 <li>BPE-Dropout：一定概率抛弃一些可行操作，产生不同的子词切分结果；</li>
@@ -119,7 +132,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="right center left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>C</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="bold">y</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>C</mi><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mi mathvariant="bold">y</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo separator="true">,</mo><msup><mi mathvariant="bold">x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>&lt;</mo><mi>ε</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{array}{rcl}C(\mathbf{x})=\mathbf{y}\\C(\mathbf{x}^{\prime})\neq\mathbf{y}\\\mathrm{s.t.}\Psi(\mathbf{x},\mathbf{x}^{\prime})&lt;\varepsilon\end{array}
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="mord"><span class="mtable"><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathbf">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathbf" style="margin-right:0.016em;">y</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathbf" style="margin-right:0.016em;">y</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">s.t.</span></span><span class="mord">Ψ</span><span class="mopen">(</span><span class="mord mathbf">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">ε</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span></span></span></span></span></span></span></eqn></section><p>常见的攻击方法有黑盒和白盒：</p>
-<p>**基于黑盒的攻击方法：**拼写错误、语法错误；交换、插入、替换、删除词语（FGSM算法计算贡献度）</p>
+<p><strong>基于黑盒的攻击方法：</strong> 拼写错误、语法错误；交换、插入、替换、删除词语（FGSM算法计算贡献度）</p>
 <p><strong>基于白盒的攻击方法：</strong></p>
 <ul>
 <li>输入端：输入词嵌入呈现正态分布、词嵌入划分发音序列后再组合新的词嵌入；</li>
@@ -129,8 +142,8 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p>背景：传统的最大似然法存在<strong>曝光偏置</strong>的问题（模型依赖于标注数据），于是探求非Teacher-forcing方法，即依赖于上一时刻的模型输出作为下一个时刻的输入。</p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202310301627176.png" alt=""></p>
 <p>针对以上问题，常用以下三种方法解决：</p>
-<p>**调度采样：**模型学习循序渐进，前期使用标注训练，结果逐渐收敛的后期使用模型自身预测的结果进行训练，基本方法包括线性衰减、指数衰减和反向Sigmoid衰减；</p>
-<p>**生成对抗网络：**判别网络判断输入的预测的y和目标语言的y是否正确匹配，然后生成信号促进生成模型进一步生成更准确的y。</p>
+<p><strong>调度采样：</strong> 模型学习循序渐进，前期使用标注训练，结果逐渐收敛的后期使用模型自身预测的结果进行训练，基本方法包括线性衰减、指数衰减和反向Sigmoid衰减；</p>
+<p><strong>生成对抗网络：</strong> 判别网络判断输入的预测的y和目标语言的y是否正确匹配，然后生成信号促进生成模型进一步生成更准确的y。</p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202310301636429.png" alt=""></p>
 <p><strong>强化学习：</strong></p>
 <h2 id="相关知识">相关知识</h2>

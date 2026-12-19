@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AF%BC%E5%85%A5"><span class="reading-toc-text">导入</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E8%AE%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图论的基本概念</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图的概念：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%A8%E7%A4%BA"><span class="reading-toc-text">图的矩阵表示：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%80%E7%9F%AD%E8%B7%AF%E9%97%AE%E9%A2%98"><span class="reading-toc-text">最短路问题</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#dijkstra%E7%AE%97%E6%B3%95"><span class="reading-toc-text">Dijkstra算法</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">网络相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E8%8A%82%E7%82%B9"><span class="reading-toc-text">对于节点：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E6%95%B4%E4%BD%93%E7%9A%84%E6%80%A7%E8%B4%A8"><span class="reading-toc-text">网络整体的性质：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E9%B2%81%E6%A3%92%E6%80%A7%E5%88%86%E6%9E%90"><span class="reading-toc-text">网络鲁棒性分析</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">实战训练</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%99%84%E5%BD%95"><span class="reading-toc-text">附录</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96"><span class="reading-toc-text">可视化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">代码</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99"><span class="reading-toc-text">相关资料</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="reading-toc-text">结语</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">16 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AF%BC%E5%85%A5"><span class="reading-toc-text">导入</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E8%AE%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图论的基本概念</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图的概念：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%A8%E7%A4%BA"><span class="reading-toc-text">图的矩阵表示：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%80%E7%9F%AD%E8%B7%AF%E9%97%AE%E9%A2%98"><span class="reading-toc-text">最短路问题</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#dijkstra%E7%AE%97%E6%B3%95"><span class="reading-toc-text">Dijkstra算法</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">网络相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E8%8A%82%E7%82%B9"><span class="reading-toc-text">对于节点：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E6%95%B4%E4%BD%93%E7%9A%84%E6%80%A7%E8%B4%A8"><span class="reading-toc-text">网络整体的性质：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E9%B2%81%E6%A3%92%E6%80%A7%E5%88%86%E6%9E%90"><span class="reading-toc-text">网络鲁棒性分析</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">实战训练</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%99%84%E5%BD%95"><span class="reading-toc-text">附录</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96"><span class="reading-toc-text">可视化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">代码</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99"><span class="reading-toc-text">相关资料</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="reading-toc-text">结语</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="结合美赛题目的图论学习">结合美赛题目的图论学习</h1>
 <h2 id="导入">导入</h2>
 <p>什么是图论？</p>
@@ -204,7 +217,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <p>对于无向图，我们规定社交网络中各点之间的关系为”是否认识“，显而易见，当你认识的人越多、你对应的度就会越大，你越有可能称为整个网络的中心。</p>
 <p>对于有向图，我们规定社交网络中各点之间的关系为“A是否喜欢B”，此时，当喜欢你的人数越来越多，或者你喜欢的人越来越多，那么你对应的入度/出度就会越大，你就越有可能称为网络中最受欢迎/最受人讨厌的中心。</p>
 <p><strong>节点的性质：</strong></p>
-<p>**度中心性：**度中心性（Degree Centrality）是在网络分析中刻画节点中心性（Centrality）的最直接度量指标。一个节点的节点度越大就意味着这个节点的度中心性越高，该节点在网络中就越重要。</p>
+<p><strong>度中心性：</strong> 度中心性（Degree Centrality）是在网络分析中刻画节点中心性（Centrality）的最直接度量指标。一个节点的节点度越大就意味着这个节点的度中心性越高，该节点在网络中就越重要。</p>
 <p>对于一个拥有g个节点的无向图，节点i的度中心性是i与其它g-1个节点的直接联系总数，矩阵表示如下：</p>
 <p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%208.png?raw=true" alt=""></p>
 <p>关于度中心点的应用研究：</p>
@@ -213,32 +226,31 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <li>在艾滋病等疾病传播网络中，哪些人是最危险的?</li>
 <li>…</li>
 </ul>
-<p>**介数中心性：**经过某个节点的最短路径的数目来刻画节点重要性的指标就称为介数中心性。</p>
-<p>**紧密中心性：**如果节点到图中其他节点的最短距离都很小，那么它的接近中心性就很高。相比介数中心性，接近中心性更接近几何上的中心位置。</p>
+<p><strong>介数中心性：</strong> 经过某个节点的最短路径的数目来刻画节点重要性的指标就称为介数中心性。</p>
+<p><strong>紧密中心性：</strong> 如果节点到图中其他节点的最短距离都很小，那么它的接近中心性就很高。相比介数中心性，接近中心性更接近几何上的中心位置。</p>
 <p>有关节点的性质，度中心性、介数中心性和紧密中心性都是常见的评价无向网络的重要指标，</p>
 <p>在这放一个链接，方便同学们深入学习以上三个指标以及有向图的中心性求解算法：</p>
 <p><a href="https://blog.csdn.net/yyl424525/article/details/103108506">(20条消息) 图或网络中的中心性：点度中心性、中介中心性、接近中心性、特征向量中心性、PageRank_不务正业的土豆的博客-CSDN博客_点度中心度</a></p>
 <h3 id="网络整体的性质"><strong>网络整体的性质：</strong></h3>
 <p><strong>连通性(Connectivity):</strong> 如果网络中任意一个点都能到达网络中所有的其他点，那么网络是连通的。</p>
-<p>**密度：**指网络中实际存在的边数与最大可能边数之比：</p>
+<p><strong>密度：</strong> 指网络中实际存在的边数与最大可能边数之比：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mi>M</mi><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>N</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 \rho=\frac{M}{\frac{1}{2} N(N-1)}
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4404em;vertical-align:-1.0801em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2649em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0801em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%209.png?raw=true" alt=""></p>
 <p>其中，M代表网络中边的数量，N代表所有网络中的节点数；</p>
-<p>**直径：**网络中任意两个节点之间最短距离的最大值。</p>
+<p><strong>直径：</strong> 网络中任意两个节点之间最短距离的最大值。</p>
 <p>对于小型网络而言，直径可计算，用来分析整个网络的稳定性。</p>
 <p>对于较为复杂的网络而言，可以进行直径的估算。</p>
 <p>贴一个申必链接：</p>
 <p><a href="http://bourneli.github.io/graph/sns/2017/05/19/summary-diamter-and-betweenness.html">复杂网络属性计算之直径和介数 (bourneli.github.io)</a></p>
-<p>**平均路径长度：**任意两个节点之间距离的平均值。</p>
-<p>由平均路径长度引出的<strong>小世界现象</strong>，有兴趣的话可以看看这个实例**：**</p>
+<p><strong>平均路径长度：</strong> 任意两个节点之间距离的平均值。</p>
+<p>由平均路径长度引出的<strong>小世界现象</strong>，有兴趣的话可以看看这个实例：</p>
 <p><a href="https://blog.csdn.net/weixin_34343308/article/details/92341705">(20条消息) 小世界现象_weixin_34343308的博客-CSDN博客</a></p>
-<p>**聚集系数：**节点周边实际的边数与应该存在的最多边数之间的比值。</p>
-<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi mathvariant="normal">E</mi></mrow><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">c=\frac{2 \mathrm{E}}{K(K-1)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3923em;vertical-align:-0.52em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathrm mtight">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></eq></p>
-<p>计算方法和密度近似，因此不再赘述。</p>
+<p><strong>聚集系数：</strong> 节点周边实际的边数与应该存在的最多边数之间的比值。</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi mathvariant="normal">E</mi></mrow><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">c=\frac{2 \mathrm{E}}{K(K-1)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathrm">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p>计算方法和密度近似，因此不再赘述。</p>
 <h3 id="网络鲁棒性分析">网络鲁棒性分析</h3>
 <p>了解了这些指标，我们如何对网络进行系统地分析呢？首先引入一个概念：</p>
-<p>**鲁棒性：**鲁棒是Robust的音译，也就是健壮和强壮的意思。它也是在异常和危险情况下系统生存的能力。网络鲁棒性是指网络遭到随机故障或蓄意攻击时仍能维持其功能的能力.在网络中，如果缺失了一些节点或者边，是否对网络的性能有较大的影响？这是我们需要考虑的问题。</p>
+<p><strong>鲁棒性：</strong> 鲁棒是Robust的音译，也就是健壮和强壮的意思。它也是在异常和危险情况下系统生存的能力。网络鲁棒性是指网络遭到随机故障或蓄意攻击时仍能维持其功能的能力.在网络中，如果缺失了一些节点或者边，是否对网络的性能有较大的影响？这是我们需要考虑的问题。</p>
 <p>举例来说，我们日常使用的校园网，如果线路意外中断了，导致用户体验问题雪上加霜，当然是会被投诉的。这就要求在设计时有足够的考虑以及对突发情况的模拟。</p>
 <p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2010.png?raw=true" alt=""></p>
 <p>衡量网络鲁棒性的指标选取:</p>
@@ -341,7 +353,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 </li></ol>
 </section>
 
-    <nav class="post-nav" aria-label="相邻文章"><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/"><small>← 较新</small>python数据分析大作业（二）</a></nav></div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-yi/"><small>← 较新</small>python数据分析大作业（一）</a></nav></div>
   </div>
 </article>
 </main>

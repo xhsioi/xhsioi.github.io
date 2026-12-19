@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#ai-alignments"><span class="reading-toc-text">AI Alignments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87"><span class="reading-toc-text">扩散模型相关论文：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#overview"><span class="reading-toc-text">Overview</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#human-alignments-in-visual-generation"><span class="reading-toc-text">Human Alignments in Visual Generation</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#t2i%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B"><span class="reading-toc-text">T2I发展历程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#spatial-controllable-generation"><span class="reading-toc-text">Spatial Controllable Generation</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-based-editing"><span class="reading-toc-text">Text-based Editing</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-prompts-following"><span class="reading-toc-text">Text Prompts Following</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">9 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#ai-alignments"><span class="reading-toc-text">AI Alignments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87"><span class="reading-toc-text">扩散模型相关论文：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#overview"><span class="reading-toc-text">Overview</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#human-alignments-in-visual-generation"><span class="reading-toc-text">Human Alignments in Visual Generation</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#t2i%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B"><span class="reading-toc-text">T2I发展历程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#spatial-controllable-generation"><span class="reading-toc-text">Spatial Controllable Generation</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-based-editing"><span class="reading-toc-text">Text-based Editing</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-prompts-following"><span class="reading-toc-text">Text Prompts Following</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="多模态论文学习multimodal-foundation-models二">多模态论文学习——Multimodal Foundation Models（二）</h1>
 <p>这一部分我们着重分析第三章内容，即视觉生成相关的技术前沿。视觉生成常用于图像、视频以及神经辐射场、3D点云等等，这里我们主要针对其在AIGC领域的发展。文本条件（如类标签、文本、边界框、布局掩码等等）对图像生成产生了十分深远的影响。</p>
 <ul>
@@ -118,10 +131,10 @@
 <li>将潜在表示更加离散化；</li>
 </ul>
 </li>
-<li>**Discrete image token prediction：**这个之前没有了解过，主要原理是成对的图像标记器和去标记器的组合，工作有VQGAN以及令牌预测等策略。之后可以了解一下。</li>
+<li><strong>Discrete image token prediction：</strong> 这个之前没有了解过，主要原理是成对的图像标记器和去标记器的组合，工作有VQGAN以及令牌预测等策略。之后可以了解一下。</li>
 <li><strong>diffusion model：利用完全随机的图像来启动，在每次迭代预测之后去除一个噪声元素； (Sohl-Dickstein et al., 2015; Song and Ermon, 2020; Ho et al.,2020)</strong></li>
 </ul>
-<p>**下面对最广泛的开源T2I，即基于交叉注意力机制的文本图像融合Stable Diffusion进行介绍。**其主要构成是一个图像VAE、一个去噪的U-NET以及一个条件编码器。</p>
+<p><strong>下面对最广泛的开源T2I，即基于交叉注意力机制的文本图像融合Stable Diffusion进行介绍。</strong> 其主要构成是一个图像VAE、一个去噪的U-NET以及一个条件编码器。</p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061408008.png" alt=""></p>
 <ul>
 <li>VAE：将原始图像转换为潜在表示，在去噪的同时压缩潜空间，从而显著提高运算效率；</li>

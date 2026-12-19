@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%87%8D%E8%A6%81%E7%9A%84%E5%BA%93"><span class="reading-toc-text">重要的库</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E7%88%AC%E5%8F%96"><span class="reading-toc-text">数据爬取</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E5%AF%B9%E5%BA%94%E7%9A%84html"><span class="reading-toc-text">获取对应的html</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E5%98%89%E5%AE%BE%E5%90%8D%E5%8D%95%E4%BB%A5%E5%8F%8A%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">获取所有嘉宾名单以及信息</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E5%98%89%E5%AE%BE%E5%9B%BE%E7%89%87"><span class="reading-toc-text">获取嘉宾图片</span></a></li></ol></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86"><span class="reading-toc-text">数据处理</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E5%88%86%E6%9E%90"><span class="reading-toc-text">数据可视化分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#pyecharts%E5%8F%8A%E7%9B%B8%E5%85%B3%E5%BA%93%E5%AE%89%E8%A3%85"><span class="reading-toc-text">pyecharts及相关库安装</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%90%8D%E5%8D%95%E8%AF%8D%E4%BA%91%E5%8C%96%E5%B1%95%E7%A4%BA"><span class="reading-toc-text">嘉宾名单词云化展示</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E8%81%8C%E4%B8%9A%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾职业统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E6%98%9F%E5%BA%A7%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾星座统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%87%BA%E7%94%9F%E5%9C%B0%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾出生地统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%B9%B4%E9%BE%84%E5%88%86%E5%B8%83"><span class="reading-toc-text">嘉宾年龄分布</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E8%A1%80%E5%9E%8B%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾血型统计</span></a></li></ol></li></ol></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">14 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%87%8D%E8%A6%81%E7%9A%84%E5%BA%93"><span class="reading-toc-text">重要的库</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E7%88%AC%E5%8F%96"><span class="reading-toc-text">数据爬取</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E5%AF%B9%E5%BA%94%E7%9A%84html"><span class="reading-toc-text">获取对应的html</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E5%98%89%E5%AE%BE%E5%90%8D%E5%8D%95%E4%BB%A5%E5%8F%8A%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">获取所有嘉宾名单以及信息</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96%E5%98%89%E5%AE%BE%E5%9B%BE%E7%89%87"><span class="reading-toc-text">获取嘉宾图片</span></a></li></ol></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86"><span class="reading-toc-text">数据处理</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E5%88%86%E6%9E%90"><span class="reading-toc-text">数据可视化分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#pyecharts%E5%8F%8A%E7%9B%B8%E5%85%B3%E5%BA%93%E5%AE%89%E8%A3%85"><span class="reading-toc-text">pyecharts及相关库安装</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%90%8D%E5%8D%95%E8%AF%8D%E4%BA%91%E5%8C%96%E5%B1%95%E7%A4%BA"><span class="reading-toc-text">嘉宾名单词云化展示</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E8%81%8C%E4%B8%9A%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾职业统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E6%98%9F%E5%BA%A7%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾星座统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%87%BA%E7%94%9F%E5%9C%B0%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾出生地统计</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E5%B9%B4%E9%BE%84%E5%88%86%E5%B8%83"><span class="reading-toc-text">嘉宾年龄分布</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%98%89%E5%AE%BE%E8%A1%80%E5%9E%8B%E7%BB%9F%E8%AE%A1"><span class="reading-toc-text">嘉宾血型统计</span></a></li></ol></li></ol></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="作业一实验报告">作业一实验报告</h1>
 <h2 id="重要的库">重要的库</h2>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> random <span class="token keyword">import</span> random
@@ -339,13 +352,13 @@ blood_percent <span class="token operator">=</span> <span class="token punctuati
 <div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9Apython%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%A7%E4%BD%9C%E4%B8%9A%EF%BC%88%E4%B8%80%EF%BC%89&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2022%2F08%2F30%2Fpython-shu-ju-fen-xi-da-zuo-ye-yi%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
 
 <section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
-  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/" ><b>01</b> <span>python数据分析大作业（三）——机器学习的微型WAF</span></a>
+  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/" ><b>01</b> <span>python数据分析大作业（二）</span></a>
 </li><li>
-  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/" ><b>02</b> <span>python数据分析大作业（二）</span></a>
+  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/" ><b>02</b> <span>python数据分析大作业（三）——机器学习的微型WAF</span></a>
 </li></ol>
 </section>
 
-    <nav class="post-nav" aria-label="相邻文章"><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/"><small>← 较新</small>python数据分析大作业（三）——机器学习的微型WAF</a><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/"><small>较早 →</small>python数据分析大作业（二）</a></nav></div>
+    <nav class="post-nav" aria-label="相邻文章"><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/"><small>← 较新</small>python数据分析大作业（三）——机器学习的微型WAF</a><a href="/2021/04/12/jie-he-mei-sai-ti-mu-de-tu-lun-xue-xi/"><small>较早 →</small>结合美赛题目的图论学习</a></nav></div>
   </div>
 </article>
 </main>

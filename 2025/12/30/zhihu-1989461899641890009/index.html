@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%93"><span class="reading-toc-text">学习总结</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%A7%E4%BA%8B%E8%AE%B0"><span class="reading-toc-text">大事记</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A8%AA%E5%90%91"><span class="reading-toc-text">横向</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%87%AA%E8%BA%AB%E8%AF%BE%E9%A2%98"><span class="reading-toc-text">自身课题</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93"><span class="reading-toc-text">工作总结</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%94%9F%E6%B4%BB%E6%80%BB%E7%BB%93"><span class="reading-toc-text">生活总结</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B"><span class="reading-toc-text">未来展望</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E6%9D%9F%E8%AF%AD"><span class="reading-toc-text">结束语</span></a></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">9 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%93"><span class="reading-toc-text">学习总结</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%A7%E4%BA%8B%E8%AE%B0"><span class="reading-toc-text">大事记</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A8%AA%E5%90%91"><span class="reading-toc-text">横向</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%87%AA%E8%BA%AB%E8%AF%BE%E9%A2%98"><span class="reading-toc-text">自身课题</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93"><span class="reading-toc-text">工作总结</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%94%9F%E6%B4%BB%E6%80%BB%E7%BB%93"><span class="reading-toc-text">生活总结</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B"><span class="reading-toc-text">未来展望</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E6%9D%9F%E8%AF%AD"><span class="reading-toc-text">结束语</span></a></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1989461899641890009">知乎专栏</a></p>
 </blockquote>
@@ -167,7 +180,7 @@
 <p>总结：实习之后深深认识到了自己和别人的差距，还是要进一步努力啊，现在是备战暑期秋招春招考博考公考编的关键时期。</p>
 <h2 id="生活总结">生活总结</h2>
 <ul>
-<li>**身心健康管理：**今年自从来了北京之后就没少吃好吃的，感觉越来越胖了（TT）主要上完班就是不想健身，然后还总饿。也就能在周末练练手臂和胸，爬爬坡这种。明年希望能在工作日也挤出来一些时间去锻炼，保持健康的体魄。</li>
+<li><strong>身心健康管理：</strong> 今年自从来了北京之后就没少吃好吃的，感觉越来越胖了（TT）主要上完班就是不想健身，然后还总饿。也就能在周末练练手臂和胸，爬爬坡这种。明年希望能在工作日也挤出来一些时间去锻炼，保持健康的体魄。</li>
 </ul>
 <p><img loading="lazy" src="/image/studio/0ac5f644f7a1a4609070f43d.jpg" alt=""></p>
 <p>傻吃猛涨这一块</p>
@@ -180,7 +193,7 @@
 <p>美食：养成了每周五北京三人集合嗯造的习惯：初色、滨寿司、寿司郎、做做烧肉、火炉火、第六季、水木锦堂、老诚一锅、顺鹅记、安妮、钱塘花园…</p>
 </li>
 <li>
-<p>**人际关系与情感支持：**确实认识了很多实习生朋友，此外就真没啥了。感觉上了研究生之后很少和人深交了，此后的交往都是浅尝辄止。明年或许也应该广泛地去交流，认识更多业务上、课题上、生活上的朋友。</p>
+<p><strong>人际关系与情感支持：</strong> 确实认识了很多实习生朋友，此外就真没啥了。感觉上了研究生之后很少和人深交了，此后的交往都是浅尝辄止。明年或许也应该广泛地去交流，认识更多业务上、课题上、生活上的朋友。</p>
 </li>
 <li>
 <p>兴趣爱好：</p>

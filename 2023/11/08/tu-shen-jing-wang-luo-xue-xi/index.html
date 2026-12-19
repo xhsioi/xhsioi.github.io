@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">图的定义</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="reading-toc-text">图神经网络</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">实验</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9B%B8%E5%85%B3%E7%9A%84%E6%8A%80%E6%9C%AF"><span class="reading-toc-text">图相关的技术</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#gnn%E6%80%BB%E7%BB%93"><span class="reading-toc-text">GNN总结</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">6 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">图的定义</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="reading-toc-text">图神经网络</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">实验</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9B%B8%E5%85%B3%E7%9A%84%E6%8A%80%E6%9C%AF"><span class="reading-toc-text">图相关的技术</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#gnn%E6%80%BB%E7%BB%93"><span class="reading-toc-text">GNN总结</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="图神经网络学习">图神经网络学习</h1>
 <p>参考文献：<a href="https://distill.pub/2021/gnn-intro/">https://distill.pub/2021/gnn-intro/</a></p>
 <h2 id="前言">前言</h2>
@@ -116,11 +129,11 @@
 <p>因此，如何进行聚合等方法其实是次要的，<strong>最重要的是如何构建图，如何为图注入额外的可以利用的结构和信息，增加能够传递的属性，从而提升模型的性能。这也是未来的发展方向之一</strong>。</p>
 <h2 id="图相关的技术">图相关的技术</h2>
 <p>在实际的应用领域，还存在这多重图、多边图、超图等等。<strong>如何训练和设计具有多种图属性的GNN也是当前的研究前沿领域。</strong></p>
-<p>**对比聚合操作：**改进当前的聚合方法（max，mean，sum）；</p>
+<p><strong>对比聚合操作：</strong> 改进当前的聚合方法（max，mean，sum）；</p>
 <p><strong>GCN作为子图近似：<strong>对于超图，每一个K层的GCN，在每一层都会往前看一个邻居，最后一个节点看到的是一个子图，这个子图的大小是k，和节点的距离是k。这种方法可以用于解决</strong>部分节点长距离的问题</strong>；</p>
-<p>**边和图对偶：**点集和边集进行替换，保证关系不变的同时进行计算；</p>
-<p>**随机游走算法的引入：**图卷积等价于邻接矩阵的矩阵乘法；</p>
-<p>**图注意力网络：**邻居节点信息汇聚时进行加权处理（通过注意力机制进行计算）；</p>
+<p><strong>边和图对偶：</strong> 点集和边集进行替换，保证关系不变的同时进行计算；</p>
+<p><strong>随机游走算法的引入：</strong> 图卷积等价于邻接矩阵的矩阵乘法；</p>
+<p><strong>图注意力网络：</strong> 邻居节点信息汇聚时进行加权处理（通过注意力机制进行计算）；</p>
 <p><strong>生成模型：根据模型的拓扑结构进行有效建模，生成新的数据（graphVAE）；或者使用顺序构建图，从图开始并迭代应用离散操作（graphRNN）；</strong></p>
 <h2 id="gnn总结">GNN总结</h2>
 <p>图神经网络的优化很难实现，同时对超参数非常敏感，因此在工业界落地的实践并不是很多。</p>

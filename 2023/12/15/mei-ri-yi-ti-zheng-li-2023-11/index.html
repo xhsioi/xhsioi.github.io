@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A2%98"><span class="reading-toc-text">题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#last-moment-before-all-ants-fall-out-of-a-plank"><span class="reading-toc-text">Last Moment Before All Ants Fall Out of a Plank</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%80%E5%A4%A7%E5%8D%95%E8%AF%8D%E9%95%BF%E5%BA%A6%E4%B9%98%E7%A7%AF"><span class="reading-toc-text">最大单词长度乘积</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2849-determine-if-a-cell-is-reachable-at-a-given-time"><span class="reading-toc-text">2849. Determine if a Cell Is Reachable at a Given Time</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2258-%E9%80%83%E7%A6%BB%E7%81%AB%E7%81%BE"><span class="reading-toc-text">2258. 逃离火灾</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#frequency-of-the-most-frequent-element"><span class="reading-toc-text">Frequency of the Most Frequent Element</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%89%E4%B8%AA%E6%97%A0%E9%87%8D%E5%8F%A0%E5%AD%90%E6%95%B0%E7%BB%84%E7%9A%84%E6%9C%80%E5%A4%A7%E5%92%8C"><span class="reading-toc-text">三个无重叠子数组的最大和</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">8 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A2%98"><span class="reading-toc-text">题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#last-moment-before-all-ants-fall-out-of-a-plank"><span class="reading-toc-text">Last Moment Before All Ants Fall Out of a Plank</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%80%E5%A4%A7%E5%8D%95%E8%AF%8D%E9%95%BF%E5%BA%A6%E4%B9%98%E7%A7%AF"><span class="reading-toc-text">最大单词长度乘积</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2849-determine-if-a-cell-is-reachable-at-a-given-time"><span class="reading-toc-text">2849. Determine if a Cell Is Reachable at a Given Time</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2258-%E9%80%83%E7%A6%BB%E7%81%AB%E7%81%BE"><span class="reading-toc-text">2258. 逃离火灾</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#frequency-of-the-most-frequent-element"><span class="reading-toc-text">Frequency of the Most Frequent Element</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%89%E4%B8%AA%E6%97%A0%E9%87%8D%E5%8F%A0%E5%AD%90%E6%95%B0%E7%BB%84%E7%9A%84%E6%9C%80%E5%A4%A7%E5%92%8C"><span class="reading-toc-text">三个无重叠子数组的最大和</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="每日一题整理202311">每日一题整理——2023.11</h1>
 <h3 id="前言">前言</h3>
 <p>这个月整理的题目比较少，一方面是偷懒了，另一方面就是以后只做中文站的题了，一天两道太浪费时间了。</p>

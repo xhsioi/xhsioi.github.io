@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -67,9 +67,22 @@
     <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
   </div>
   <div class="page-meter" aria-hidden="true"></div>
-  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  <div class="quick-read" hidden><button id="jump-toc" aria-haspopup="dialog" aria-controls="toc-sheet">目录</button><button id="jump-top">回顶部 ↑</button></div>
   
-  <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9%E6%96%B9%E6%B3%95"><span class="reading-toc-text">图像压缩方法</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#vq-gan"><span class="reading-toc-text">VQ-GAN</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fid"><span class="reading-toc-text">FID</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#inception-score"><span class="reading-toc-text">Inception Score</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%86%85%E5%AE%B9%E5%88%86%E6%9E%90"><span class="reading-toc-text">内容分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#related-work"><span class="reading-toc-text">Related Work</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#method"><span class="reading-toc-text">Method</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#experiments"><span class="reading-toc-text">Experiments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AF%84%E4%BB%B7"><span class="reading-toc-text">评价</span></a></li></ol></nav></details></aside>
+  <div class="reading-grid">
+    
+    <aside class="reading-aside">
+      <details open>
+        <summary id="toc-label" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<span class="toc-count">14 节</span></summary>
+        <nav id="toc-content" aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9%E6%96%B9%E6%B3%95"><span class="reading-toc-text">图像压缩方法</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#vq-gan"><span class="reading-toc-text">VQ-GAN</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fid"><span class="reading-toc-text">FID</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#inception-score"><span class="reading-toc-text">Inception Score</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%86%85%E5%AE%B9%E5%88%86%E6%9E%90"><span class="reading-toc-text">内容分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#related-work"><span class="reading-toc-text">Related Work</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#method"><span class="reading-toc-text">Method</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#experiments"><span class="reading-toc-text">Experiments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AF%84%E4%BB%B7"><span class="reading-toc-text">评价</span></a></li></ol></nav>
+      </details>
+      
+      <dialog id="toc-sheet" aria-label="文章目录">
+        <form method="dialog" class="toc-bar"><i aria-hidden="true">INDEX</i>文章目录<button aria-label="关闭目录">×</button></form>
+      </dialog>
+      
+    </aside>
+    
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="stable-diffusion论文基础篇">stable diffusion论文基础篇</h1>
 <h2 id="前言">前言</h2>
 <p><strong>论文：High-resolution image synthesis with latent diffusion models</strong></p>
@@ -106,11 +119,11 @@ FID(x,g)=||\mu_{x}-\mu_{g}||_{2}^{2}+Tr(\Sigma_{x}+\Sigma_{g}-2(\Sigma_{x}\Sigma
 <li>提高灵活性：在架构中引入交叉注意力层；</li>
 </ul>
 <h3 id="introduction">Introduction</h3>
-<p>**背景：**GAN目前的工作大多数局限于有限的数据，当数据量增大GAN很难实现更好的判别，因此对抗学习不适合多模态的分析。此外，DM发展迅猛，即使是无条件的DM也能完成特定工作，大量的参数共享使得他们不会出现GAN的模式崩溃问题。</p>
-<p>**DM发展面临的问题：**参数数量过大：通过大量的参数实现对数据难以察觉的细节进行建模，即使引入欠采样计算成本也很大；</p>
+<p><strong>背景：</strong> GAN目前的工作大多数局限于有限的数据，当数据量增大GAN很难实现更好的判别，因此对抗学习不适合多模态的分析。此外，DM发展迅猛，即使是无条件的DM也能完成特定工作，大量的参数共享使得他们不会出现GAN的模式崩溃问题。</p>
+<p><strong>DM发展面临的问题：</strong> 参数数量过大：通过大量的参数实现对数据难以察觉的细节进行建模，即使引入欠采样计算成本也很大；</p>
 <p>潜在diffusion模型的引入：</p>
 <p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311161325485.png" alt=""></p>
-<p>上图对训练后的模型速度-失真的权衡进行了描述。**潜在扩散模型，顾名思义，就是将整体的数据投影到低维空间，在保证数据特征保留和空间维度之间的平衡性之后，在潜在空间中进行训练。**因此，这个将数据投影的自动编码器的实现就十分重要了。</p>
+<p>上图对训练后的模型速度-失真的权衡进行了描述。<strong>潜在扩散模型，顾名思义，就是将整体的数据投影到低维空间，在保证数据特征保留和空间维度之间的平衡性之后，在潜在空间中进行训练。</strong> 因此，这个将数据投影的自动编码器的实现就十分重要了。</p>
 <p>那么，文本到图像应该如何实现呢？本文设计了一种新的架构，将transformer连接到DM的UNET主干网，使用任意类型的基于标记的调节机制。</p>
 <h3 id="related-work">Related Work</h3>
 <p>这里不对GAN和VAE进行过多的阐述，最近扩散模型在密度估计和样本质量方面取得了先进的成果。但是DM在扩散过程中会产生特征的损失，为了提升图像的质量导致训练的成本较高，最终的推理速度也比较慢。本文解决了这一问题，通过将卷积backbone扩展到更高维度的空间当中。</p>

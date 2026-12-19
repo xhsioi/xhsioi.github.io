@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="结合美赛题目的图论学习 导入 什么是图论？ 图论(Graph Theory)是离散数学的一个分支。它以图为研究对象。图论中的图是由若干给定的点及连接两点的线所构成的图形，这种图形通常用来描述某些事物之间的某种特定关系，用…">
   <title>结合美赛题目的图论学习 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2021/04/12/jie-he-mei-sai-ti-mu-de-tu-lun-xue-xi/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="结合美赛题目的图论学习 · xhsioi / notebook">
+  <meta property="og:description" content="结合美赛题目的图论学习 导入 什么是图论？ 图论(Graph Theory)是离散数学的一个分支。它以图为研究对象。图论中的图是由若干给定的点及连接两点的线所构成的图形，这种图形通常用来描述某些事物之间的某种特定关系，用…">
+  <meta property="og:url" content="https://xhsioi.github.io/2021/04/12/jie-he-mei-sai-ti-mu-de-tu-lun-xue-xi/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -44,20 +58,31 @@
     <div class="chips"><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E4%BE%8B%E4%BC%9A/"># 例会</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AF%BC%E5%85%A5"><span class="reading-toc-text">导入</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E8%AE%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图论的基本概念</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="reading-toc-text">图的概念：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%A8%E7%A4%BA"><span class="reading-toc-text">图的矩阵表示：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%80%E7%9F%AD%E8%B7%AF%E9%97%AE%E9%A2%98"><span class="reading-toc-text">最短路问题</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#dijkstra%E7%AE%97%E6%B3%95"><span class="reading-toc-text">Dijkstra算法</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">网络相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E8%8A%82%E7%82%B9"><span class="reading-toc-text">对于节点：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E6%95%B4%E4%BD%93%E7%9A%84%E6%80%A7%E8%B4%A8"><span class="reading-toc-text">网络整体的性质：</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BD%91%E7%BB%9C%E9%B2%81%E6%A3%92%E6%80%A7%E5%88%86%E6%9E%90"><span class="reading-toc-text">网络鲁棒性分析</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">实战训练</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%99%84%E5%BD%95"><span class="reading-toc-text">附录</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96"><span class="reading-toc-text">可视化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">代码</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99"><span class="reading-toc-text">相关资料</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="reading-toc-text">结语</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="结合美赛题目的图论学习">结合美赛题目的图论学习</h1>
 <h2 id="导入">导入</h2>
 <p>什么是图论？</p>
 <p><strong>图论(Graph Theory)<strong>是</strong>离散数学</strong>的一个分支。它以<a href="https://baike.baidu.com/item/%E5%9B%BE/13018767">图</a>为研究对象。图论中的图是由若干给定的点及连接两点的线所构成的图形，这种图形通常用来描述某些事物之间的某种特定关系，用点代表事物，用连接两点的线表示相应两个事物间具有这种关系。</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled.png?raw=true" alt=""></p>
 <p>关于图论的最早文字记录出现在1736年瑞士数学家欧拉的论著中，也就是著名的戈尼斯堡七桥问题。戈尼斯堡是东普鲁士的首都（位于今天的俄罗斯加里宁格勒市），普赖格尔河流过该城市，这条河上建有七座桥将河中间的两座小岛（A、B）和两岸(C、D) 连接。有人提出来：能否每座桥都只走一遍，最后回到出发点。很多人曾尝试过，但最终都没有成功。1736年有人带着这个问题找到了大数学家欧拉，欧拉把两座小岛和河的两岸分别看作四个点，把七座桥看作这四个点的连线，经过进一步分析，得出结论：不可能每座桥都走一遍，最后回到原点，并给出了所有线路应具备的条件。这项工作使得欧拉成为了图论的创始人。</p>
 <p>生活中具体的例子？</p>
 <p><strong>最短路径问题：</strong></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%201.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%201.png?raw=true" alt=""></p>
 <p>对于十分复杂的网络，就像地铁线路，每个站点就是图的顶点，站点之间有通车就画一条边。每一条边的权重为对应两个端点之间的距离、时间、票价。</p>
 <p>我们在两个地点之间进行<strong>通勤时，通常我们会选择总票价最少的路线，或者时间最少的路线，或者距离最短的路线，而这里就是图论的应用–最少最短即为最短路径。</strong></p>
 <p><strong>着色问题：</strong></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%202.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%202.png?raw=true" alt=""></p>
 <ul>
 <li>对地图进行着色，如何使相同颜色的区域分离？</li>
 <li>多叉路口如何设计信号灯管理系统？</li>
@@ -83,15 +108,15 @@
 <h3 id="图的矩阵表示">图的矩阵表示：</h3>
 <p><strong>邻接矩阵：</strong></p>
 <p>对于<strong>无向图</strong>G，其邻接矩阵<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mrow><mo fence="true">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence="true">)</mo></mrow><mrow><mi>V</mi><mo>×</mo><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A=\left(a_{i j}\right)_{V \times V}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1441em;vertical-align:-0.3941em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1425em;"><span style="top:-2.3642em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3941em;"><span></span></span></span></span></span></span></span></span></span></eq>，其中：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/image.png?raw=true" alt=""></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/graph_(1).png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/image.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/graph_(1).png?raw=true" alt=""></p>
 <p>对于<strong>有向图</strong><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span></eq>，其邻接矩阵<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mrow><mo fence="true">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence="true">)</mo></mrow><mrow><mi>V</mi><mo>×</mo><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A=\left(a_{i j}\right)_{V \times V}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1441em;vertical-align:-0.3941em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1425em;"><span style="top:-2.3642em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3941em;"><span></span></span></span></span></span></span></span></span></span></eq>，其中：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/image.png?raw=true" alt=""></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%203.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/image.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%203.png?raw=true" alt=""></p>
 <p>对于<strong>有向图赋权图</strong><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span></eq>，其邻接矩阵<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mrow><mo fence="true">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence="true">)</mo></mrow><mrow><mi>V</mi><mo>×</mo><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A=\left(a_{i j}\right)_{V \times V}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1441em;vertical-align:-0.3941em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1425em;"><span style="top:-2.3642em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3941em;"><span></span></span></span></span></span></span></span></span></span></eq>，其中：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/QQ%E6%88%AA%E5%9B%BE20230415185350.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/QQ%E6%88%AA%E5%9B%BE20230415185350.png?raw=true" alt=""></p>
 <p>对于无向赋权图的临街矩阵可以类似定义。</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%204.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%204.png?raw=true" alt=""></p>
 <h2 id="最短路问题">最短路问题</h2>
 <h3 id="dijkstra算法">Dijkstra算法</h3>
 <p><strong><strong>什么是Djikstra?</strong></strong></p>
@@ -104,15 +129,15 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <li>然后重复上述操作，一旦S包含了所有V中的顶点，D中各顶点的距离值就记录了从源点s到该顶点的最短路径长度。</li>
 </ul>
 <p>结合具体例题来看一看吧：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%205.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%205.png?raw=true" alt=""></p>
 <p>这里初始的起点为<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>，我们根据步骤一步步来：</p>
 <p>1.构建邻接矩阵：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%206.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%206.png?raw=true" alt=""></p>
 <p>2.构建图表求解v0到各点的最短路径：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%207.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%207.png?raw=true" alt=""></p>
 <p>当然，Dijkstra算法并不是万能的，如下图所示，假如图中存在负边，部分情况Dijkstra可求解，但有时候也会出现问题：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_2.png?raw=true" alt=""></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_4.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_2.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_4.png?raw=true" alt=""></p>
 <p>上图中，如果以v1为起点，第二张图的Dijkstra算法就会出现问题：</p>
 <p>v1到v3的最短距离为7.</p>
 <p>具体计算根据上方运算即可。</p>
@@ -181,7 +206,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <p><strong>节点的性质：</strong></p>
 <p>**度中心性：**度中心性（Degree Centrality）是在网络分析中刻画节点中心性（Centrality）的最直接度量指标。一个节点的节点度越大就意味着这个节点的度中心性越高，该节点在网络中就越重要。</p>
 <p>对于一个拥有g个节点的无向图，节点i的度中心性是i与其它g-1个节点的直接联系总数，矩阵表示如下：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%208.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%208.png?raw=true" alt=""></p>
 <p>关于度中心点的应用研究：</p>
 <ul>
 <li>在各种社会关系网络(如你的朋友圈子、BBS 和微博等在线社区)中，哪些是最活跃、最具影响力的人?</li>
@@ -198,7 +223,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <p>**密度：**指网络中实际存在的边数与最大可能边数之比：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mi>M</mi><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>N</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 \rho=\frac{M}{\frac{1}{2} N(N-1)}
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4404em;vertical-align:-1.0801em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2649em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0801em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%209.png?raw=true" alt=""></p>
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4404em;vertical-align:-1.0801em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2649em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0801em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%209.png?raw=true" alt=""></p>
 <p>其中，M代表网络中边的数量，N代表所有网络中的节点数；</p>
 <p>**直径：**网络中任意两个节点之间最短距离的最大值。</p>
 <p>对于小型网络而言，直径可计算，用来分析整个网络的稳定性。</p>
@@ -215,7 +240,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <p>了解了这些指标，我们如何对网络进行系统地分析呢？首先引入一个概念：</p>
 <p>**鲁棒性：**鲁棒是Robust的音译，也就是健壮和强壮的意思。它也是在异常和危险情况下系统生存的能力。网络鲁棒性是指网络遭到随机故障或蓄意攻击时仍能维持其功能的能力.在网络中，如果缺失了一些节点或者边，是否对网络的性能有较大的影响？这是我们需要考虑的问题。</p>
 <p>举例来说，我们日常使用的校园网，如果线路意外中断了，导致用户体验问题雪上加霜，当然是会被投诉的。这就要求在设计时有足够的考虑以及对突发情况的模拟。</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2010.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2010.png?raw=true" alt=""></p>
 <p>衡量网络鲁棒性的指标选取:</p>
 <ul>
 <li>中心性以及度；</li>
@@ -257,19 +282,19 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <h2 id="附录">附录</h2>
 <h3 id="可视化">可视化</h3>
 <p><strong>在线网站：</strong><a href="https://csacademy.com/app/graph_editor/">https://csacademy.com/app/graph_editor/</a></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2011.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2011.png?raw=true" alt=""></p>
 <p><strong>MATLAB可视化:</strong></p>
 <p>针对2020年D题，可视化方案如链接：<a href="https://blog.csdn.net/weixin_44771757/article/details/104610155">https://blog.csdn.net/weixin_44771757/article/details/104610155</a><br>
 效果如下所示：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2012.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2012.png?raw=true" alt=""></p>
 <p><a href="https://www.cnblogs.com/kailugaji/p/11765103.html">MATLAB实例：构造网络连接图(Network Connection)及计算图的代数连通度(Algebraic Connectivity) - 凯鲁嘎吉 - 博客园 (cnblogs.com)</a></p>
 <p><strong>Gephi可视化：</strong></p>
 <p>下载：<a href="https://gephi.org/">Gephi - The Open Graph Viz Platform</a></p>
 <p>教程：<a href="https://zhuanlan.zhihu.com/p/350447192">Gephi教程汇总 - 知乎 (zhihu.com)</a></p>
 <p>看一下效果：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2013.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2013.png?raw=true" alt=""></p>
 <p>《哈利波特与魔法石》中提取制作的 人物关系图</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2014.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2014.png?raw=true" alt=""></p>
 <p>以五月天Fan-mily(原May Day Fan-mily) Facebook Group 为收集数据的来源制作的 社交网络关系图</p>
 <ul>
 <li>界面交互很好</li>
@@ -278,7 +303,7 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 </ul>
 <p><strong>Python可视化：</strong></p>
 <p><a href="https://blog.csdn.net/qq_19446965/article/details/106745837">(20条消息) python基础 - networkx 绘图总结_Rnan-prince的博客-CSDN博客_networkx画图</a></p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_1.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Figure_1.png?raw=true" alt=""></p>
 <p>多层感知机</p>
 <h3 id="代码">代码</h3>
 <p>Dijkstra：</p>
@@ -302,13 +327,25 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
 <p>这里我更倾向于推荐大家去看小黄书，因为小黄书在对图论、网络这一部分进行讲述时，加入了大量的实例，通过一步步推导对图论有更为深入的了解。当然，如果大家对图论的理论知识十分感兴趣，或者在阅读小黄书遇到不理解的知识点，把《图论导引》作为工具书，常翻常记，也挺好。</p>
 <h2 id="结语">结语</h2>
 <p>我做的大部分工作只是知识的整合，对于知识点的理解可能会因为个人能力问题产生部分差错，欢迎同学们批评指正！</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2015.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0%2031f225b5e61048c2ab3d6dafb6222a97/Untitled%2015.png?raw=true" alt=""></p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E7%BB%93%E5%90%88%E7%BE%8E%E8%B5%9B%E9%A2%98%E7%9B%AE%E7%9A%84%E5%9B%BE%E8%AE%BA%E5%AD%A6%E4%B9%A0&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2021%2F04%2F12%2Fjie-he-mei-sai-ti-mu-de-tu-lun-xue-xi%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/02/28/zhihu-2011073739752769408/" ><b>01</b> <span>202601-02：记录与自省</span></a>
+</li><li>
+  <a href="/2025/12/30/zhihu-1989461899641890009/" ><b>02</b> <span>2025年终总结-xhsioi</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>03</b> <span>ALIGN论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/"><small>← 较新</small>python数据分析大作业（二）</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -330,6 +367,13 @@ Dijkstra:给定一个顶点，可以求得其到其他所有顶点的最短路�
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

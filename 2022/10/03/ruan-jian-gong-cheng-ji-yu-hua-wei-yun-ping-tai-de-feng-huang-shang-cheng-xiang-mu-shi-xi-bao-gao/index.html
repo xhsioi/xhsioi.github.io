@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="注意：这里没有提供截图，在学期末会在文中上传pdf版本报告。 持续规划与设计 敏捷项目规划 首先登录华为云官网，进入控制台内的规定区域，搜索DevCloud并登陆，单击页面上方右侧＂新建项目＂。在弹窗中选择＂DevOps…">
   <title>软件工程——基于华为云平台的凤凰商城项目实习报告 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2022/10/03/ruan-jian-gong-cheng-ji-yu-hua-wei-yun-ping-tai-de-feng-huang-shang-cheng-xiang-mu-shi-xi-bao-gao/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="软件工程——基于华为云平台的凤凰商城项目实习报告 · xhsioi / notebook">
+  <meta property="og:description" content="注意：这里没有提供截图，在学期末会在文中上传pdf版本报告。 持续规划与设计 敏捷项目规划 首先登录华为云官网，进入控制台内的规定区域，搜索DevCloud并登陆，单击页面上方右侧＂新建项目＂。在弹窗中选择＂DevOps…">
+  <meta property="og:url" content="https://xhsioi.github.io/2022/10/03/ruan-jian-gong-cheng-ji-yu-hua-wei-yun-ping-tai-de-feng-huang-shang-cheng-xiang-mu-shi-xi-bao-gao/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-noir" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E6%97%A5%E5%B8%B8%E5%AD%A6%E4%B9%A0/"># 日常学习</a><a href="/tags/%E9%A1%B9%E7%9B%AE/"># 项目</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%8C%81%E7%BB%AD%E8%A7%84%E5%88%92%E4%B8%8E%E8%AE%BE%E8%AE%A1"><span class="reading-toc-text">持续规划与设计</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%8F%E6%8D%B7%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%92"><span class="reading-toc-text">敏捷项目规划</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%92"><span class="reading-toc-text">项目规划</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%BF%AD%E4%BB%A3%E5%BC%80%E5%8F%91"><span class="reading-toc-text">迭代开发</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-2"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-2"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%B7%9F%E8%B8%AA%E9%A1%B9%E7%9B%AE%E7%8A%B6%E6%80%81"><span class="reading-toc-text">跟踪项目状态</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-3"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-3"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E9%85%8D%E7%BD%AE"><span class="reading-toc-text">项目管理配置</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BB%B4%E6%8A%A4%E9%A1%B9%E7%9B%AE%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">维护项目基本信息</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AE%9A%E5%88%B6%E9%A1%B9%E7%9B%AE%E5%B7%A5%E7%A8%8B%E6%B5%81%E7%A8%8B"><span class="reading-toc-text">定制项目工程流程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%8C%81%E7%BB%AD%E5%BC%80%E5%8F%91%E5%92%8C%E9%9B%86%E6%88%90"><span class="reading-toc-text">持续开发和集成</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81%E6%89%98%E7%AE%A1"><span class="reading-toc-text">代码托管</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8cloudide%E4%BF%AE%E6%94%B9%E5%92%8C%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">使用CloudIDE修改和提交代码</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-4"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-4"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8cloudide%E8%BF%90%E8%A1%8C%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">使用CloudIDE运行代码</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-5"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-5"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B7%BB%E5%8A%A0%E7%99%BB%E5%BD%95%E7%B3%BB%E7%BB%9F"><span class="reading-toc-text">添加登录系统</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-6"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-6"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8git%E5%88%86%E6%94%AF%E5%90%88%E5%B9%B6%E8%AF%B7%E6%B1%82%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E5%B9%B6%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%A0%81%E6%A3%80%E8%A7%86"><span class="reading-toc-text">使用Git分支+合并请求方式提交代码并进行代码检视</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86-7"><span class="reading-toc-text">相关知识</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C-7"><span class="reading-toc-text">具体操作</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%90%88%E5%B9%B6%E8%AF%B7%E6%B1%82%E7%99%BB%E5%BD%95%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">合并请求（登录模块）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5%E7%A1%AE%E4%BF%9D%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83"><span class="reading-toc-text">代码检查确保编码规范</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%BA%E7%A4%BA%E4%BE%8B%E9%A1%B9%E7%9B%AE%E9%85%8D%E7%BD%AE%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5%E4%BB%BB%E5%8A%A1%E5%B9%B6%E6%89%A7%E8%A1%8C"><span class="reading-toc-text">为示例项目配置代码检查任务并执行</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%88%86%E6%9E%90%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5%E7%BB%93%E6%9E%9C%E5%B9%B6%E4%BF%AE%E5%A4%8D%E9%97%AE%E9%A2%98"><span class="reading-toc-text">分析代码检查结果并修复问题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%85%8D%E7%BD%AE%E5%92%8C%E7%AE%A1%E7%90%86%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5%E8%A7%84%E5%88%99%E9%9B%86"><span class="reading-toc-text">配置和管理代码检查规则集</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E7%BC%96%E8%AF%91%E6%8F%90%E9%AB%98%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E9%AA%8C%E8%AF%81%E9%80%9F%E5%BA%A6"><span class="reading-toc-text">使用自动化编译提高代码质量验证速度</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%85%8D%E7%BD%AE%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90%E5%B9%B6%E9%80%9A%E8%BF%87%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%A7%A6%E5%8F%91%E8%87%AA%E5%8A%A8%E5%8C%96%E7%BC%96%E8%AF%91"><span class="reading-toc-text">配置持续集成并通过提交代码触发自动化编译</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E5%BC%80%E6%BA%90%E9%95%9C%E5%83%8F%E7%AB%99%E6%9C%8D%E5%8A%A1%E6%94%B9%E8%BF%9B%E8%87%AA%E5%8A%A8%E5%8C%96%E7%BC%96%E8%AF%91"><span class="reading-toc-text">使用开源镜像站服务改进自动化编译</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%8C%81%E7%BB%AD%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%8F%8D%E9%A6%88"><span class="reading-toc-text">持续测试与反馈</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E8%BF%BD%E6%BA%AF%E8%A7%86%E5%9B%BE%E8%BF%9B%E8%A1%8C%E9%A9%B1%E5%8A%A8%E7%9A%84%E6%B5%8B%E8%AF%95"><span class="reading-toc-text">使用追溯视图进行驱动的测试</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95"><span class="reading-toc-text">性能测试</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BC%96%E5%86%99%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92"><span class="reading-toc-text">编写性能测试计划</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%83%A8%E7%BD%B2%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E5%BA%94%E7%94%A8"><span class="reading-toc-text">部署测试环境应用</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7%E6%90%AD%E5%BB%BA"><span class="reading-toc-text">测试工具搭建</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E8%B5%84%E6%BA%90%E5%87%86%E5%A4%87%E5%8F%8A%E6%89%A7%E8%A1%8C"><span class="reading-toc-text">性能测试资源准备及执行</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E6%B5%8B%E8%AF%95%E5%A5%97%E4%BB%B6%E8%BF%9B%E8%A1%8C%E8%BF%AD%E4%BB%A3%E6%B5%8B%E8%AF%95%E8%A7%84%E5%88%92"><span class="reading-toc-text">使用测试套件进行迭代测试规划</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%94%A8%E4%BE%8B%E8%87%AA%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">用例自定义</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E5%92%8C%E6%B5%8B%E8%AF%95%E5%A5%97%E4%BB%B6%E8%A7%86%E5%9B%BE%E8%BF%9B%E8%A1%8C%E7%94%A8%E4%BE%8B%E9%A9%B1%E5%8A%A8%E6%B5%8B%E8%AF%95"><span class="reading-toc-text">使用测试用例和测试套件视图进行用例驱动测试</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E6%B5%8B%E8%AF%95%E6%80%BB%E8%A7%88%E8%B7%9F%E8%B8%AA%E6%B5%8B%E8%AF%95%E8%BF%9B%E5%BA%A6%E5%92%8C%E8%B4%A8%E9%87%8F"><span class="reading-toc-text">使用测试总览跟踪测试进度和质量</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%8C%81%E7%BB%AD%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%8F%91%E5%B8%83"><span class="reading-toc-text">持续部署与发布</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%B4%AD%E4%B9%B0%E5%B9%B6%E9%85%8D%E7%BD%AE%E5%BC%B9%E6%80%A7%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="reading-toc-text">购买并配置弹性云服务器</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8devcloud%E9%83%A8%E7%BD%B2%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE%E4%B8%BB%E6%9C%BA%E7%8E%AF%E5%A2%83"><span class="reading-toc-text">使用DevCloud部署服务配置主机环境</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E5%AE%9E%E7%8E%B0%E4%B8%80%E9%94%AE%E9%83%A8%E7%BD%B2"><span class="reading-toc-text">使用自动化部署实现一键部署</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%81%E7%BB%AD%E4%BA%A4%E4%BB%98%E6%B5%81%E6%B0%B4%E7%BA%BF"><span class="reading-toc-text">持续交付流水线</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%85%8D%E7%BD%AE%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%B2%E6%8E%A5%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%AA%A4"><span class="reading-toc-text">配置流水线串接代码检查，编译构建和自动化部署步骤</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9B%B4%E6%96%B0%E6%B5%81%E6%B0%B4%E7%BA%BF%E9%85%8D%E7%BD%AE%E5%AE%9E%E7%8E%B0%E4%BB%A3%E7%A0%81%E5%8F%98%E6%9B%B4%E8%A7%A6%E5%8F%91%E7%9A%84%E6%8C%81%E7%BB%AD%E4%BA%A4%E4%BB%98%E6%B5%81%E6%B0%B4%E7%BA%BF"><span class="reading-toc-text">更新流水线配置，实现代码变更触发的持续交付流水线</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%E9%85%8D%E7%BD%AE%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD"><span class="reading-toc-text">流水线配置高级功能</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%B5%84%E6%BA%90%E9%87%8A%E6%94%BE"><span class="reading-toc-text">资源释放</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E6%80%BB%E7%BB%93"><span class="reading-toc-text">实验总结</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><p>注意：这里没有提供截图，在学期末会在文中上传pdf版本报告。</p>
 <h2 id="持续规划与设计"><strong>持续规划与设计</strong></h2>
@@ -236,11 +261,23 @@
 <p>在<strong>常规文档</strong>阶段，项目组根据开发得到的软件，输出内部的技术文档以及客户使用的操作文档。</p>
 <p>总而言之，通过本次实验，我掌握了如何使用华为云平台进行软件项目开发的流程，希望在之后的软件开发学习过程中，继续使用华为云平台进行软件的创新，和团队队员一同创造价值。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E2%80%94%E2%80%94%E5%9F%BA%E4%BA%8E%E5%8D%8E%E4%B8%BA%E4%BA%91%E5%B9%B3%E5%8F%B0%E7%9A%84%E5%87%A4%E5%87%B0%E5%95%86%E5%9F%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E4%B9%A0%E6%8A%A5%E5%91%8A&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2022%2F10%2F03%2Fruan-jian-gong-cheng-ji-yu-hua-wei-yun-ping-tai-de-feng-huang-shang-cheng-xiang-mu-shi-xi-bao-gao%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/04/21/xi-tong-fen-xi-yu-she-ji-fu-xi/" ><b>01</b> <span>系统分析与设计复习</span></a>
+</li><li>
+  <a href="/2026/02/28/zhihu-2011073739752769408/" ><b>02</b> <span>202601-02：记录与自省</span></a>
+</li><li>
+  <a href="/2025/12/30/zhihu-1989461899641890009/" ><b>03</b> <span>2025年终总结-xhsioi</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2022/11/10/tu-shen-jing-wang-luo-zong-shu-yan-du-yi/"><small>← 较新</small>图神经网络综述研读（一）</a><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/"><small>较早 →</small>python数据分析大作业（三）——机器学习的微型WAF</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -262,6 +299,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

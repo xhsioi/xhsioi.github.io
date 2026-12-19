@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="项目简介 本次项目的目的是实现水下机器人的基本控制和特殊颜色物体识别。本次实验使用的水下机器人的ROV的一种。ROV，即遥控无人潜水器（Remote Operated Vehicle ），无人水下航行器（Unmanned…">
   <title>基于websocket和opencv的水下机器人控制系统 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/04/15/ji-yu-websocket-he-opencv-de-shui-xia-ji-qi-ren-kong-zhi-xi-tong/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="基于websocket和opencv的水下机器人控制系统 · xhsioi / notebook">
+  <meta property="og:description" content="项目简介 本次项目的目的是实现水下机器人的基本控制和特殊颜色物体识别。本次实验使用的水下机器人的ROV的一种。ROV，即遥控无人潜水器（Remote Operated Vehicle ），无人水下航行器（Unmanned…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/04/15/ji-yu-websocket-he-opencv-de-shui-xia-ji-qi-ren-kong-zhi-xi-tong/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A7%86%E8%A7%89/"># 机器人视觉</a><a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6/"># 机器人控制</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#cv_config_video%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">cv_config_video模块</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E5%87%BD%E6%95%B0"><span class="reading-toc-text">初始化函数</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%A7%86%E9%A2%91%E6%B5%81%E8%8E%B7%E5%8F%96%E5%92%8C%E5%9F%BA%E6%9C%AC%E7%9A%84%E4%BF%A1%E6%A0%87%E8%AF%86%E5%88%AB"><span class="reading-toc-text">视频流获取和基本的信标识别</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A3%80%E6%B5%8B%E8%AF%86%E5%88%AB%E7%89%A9%E4%BD%93%E5%B9%B6%E8%BF%94%E5%9B%9E%E5%9D%90%E6%A0%87"><span class="reading-toc-text">检测识别物体并返回坐标</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%B0%B4%E4%B8%8B%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">水下机器人控制模块</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%BF%91%E8%B7%9D%E7%A6%BB%E8%AF%86%E5%88%AB%E6%A8%A1%E5%9D%97"><span class="reading-toc-text">近距离识别模块</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="项目简介">项目简介</h1>
 <p>本次项目的目的是实现水下机器人的基本控制和特殊颜色物体识别。本次实验使用的水下机器人的ROV的一种。ROV，即遥控无人潜水器（Remote Operated Vehicle ），<a href="https://baike.baidu.com/item/%E6%97%A0%E4%BA%BA%E6%B0%B4%E4%B8%8B%E8%88%AA%E8%A1%8C%E5%99%A8/567526?fromModule=lemma_inlink">无人水下航行器</a>（Unmanned Underwater Vehicle，UUV）的一种，系统组成一般包括：动力推进器、遥控电子通讯装置、 黑白或彩色摄像头、摄像俯仰云台、用户外围传感器接口、实时在线显示单元、导航定位装置、自动舵手导航单元、辅助照明灯和凯夫拉零浮力拖缆等单元部件。功能多种多样，不同类型的ROV用于执行不同的任务，被广泛应用于军队、海岸警卫、海事、海关、核电、水利、水电、海洋石油、渔业、海上救助、管线探测和海洋科学研究等各个领域。</p>
@@ -94,17 +119,17 @@
 </li>
 </ul>
 <p>系统实现的基本流程图：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%201.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%201.png?raw=true" alt=""></p>
 <h1 id="总体设计与技术背景">总体设计与技术背景</h1>
 <p>实现的系统类图如下：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%202.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%202.png?raw=true" alt=""></p>
 <p>使用的技术如下：</p>
 <p>基于websocket协议的机器人通信、基于opencv的图像获取、视频流的传输获取、基于simple_pid的控制算法。</p>
 <p>**基于websocket协议的机器人通信：**相较于socket协议的传输，我们使用了更优的websocket技术建立我们的通信。WebSocket同HTTP一样也是应用层的协议，但是它是一种双向通信协议，是建立在TCP之上的。它在连接过程，即握手过程中，浏览器、服务器建立TCP连接，三次握手。这是通信的基础，传输控制层，若失败后续都不执行。TCP连接成功后，浏览器通过HTTP协议向服务器传送WebSocket支持的版本号等信息。（开始前的HTTP握手）。服务器收到客户端的握手请求后，同样采用HTTP协议回馈数据。当收到了连接成功的消息后，通过TCP通道进行传输通信。Socket其实并不是一个协议，而是为了方便使用TCP或UDP而抽象出来的一层，是位于应用层和传输控制层之间的一组接口。Socket是应用层与TCP/IP协议族通信的中间软件抽象层，它是一组接口。在设计模式中，Socket其实就是一个门面模式，它把复杂的TCP/IP协议族隐藏在Socket接口后面，对用户来说，一组简单的接口就是全部，让Socket去组织数据，以符合指定的协议。当两台主机通信时，必须通过Socket连接，Socket则利用TCP/IP协议建立TCP连接。TCP连接则更依靠于底层的IP协议，IP协议的连接则依赖于链路层等更低层次。WebSocket则是一个典型的应用层协议。Socket是传输控制层协议，WebSocket是应用层协议。</p>
 <p>**基于opencv的图像获取：**opencv常用来进行计算机视觉相关的作业。计算机视觉大体可以分为以下几类：检测、识别、分类、定位、测量。说得具体一点，检测表面划痕、异物检测，检测某个对象是否存在，检测是否完整等；识别人脸、识别车牌、识别字符、识别某个标志等图像上的对象；对图像上的对象进行分类，对混合在一起的产品进行分类；定位检测对象在图像中的位置，从而给机器人或者别的机构传递位置信息；测量图像中某个对象的尺寸。OpenCV（Open Source Computer Vision Library）开放源代码计算机视觉库，主要算法涉及图像处理、计算机视觉和机器学习相关方法。OpenCV 其实就是一堆 C 和 C++语言的源代码文件，这些源代码文件中实现了许多常用的计算机视觉算法。OpenCV 可用于开发实时的图像处理、计算机视觉以及模式识别程序。</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%203.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%203.png?raw=true" alt=""></p>
 <p>OpenCV由一系列C函数和C类构成，它有C，C，Python和java接口，当前SDK（Software Development Kit软件开发工具包） 已经支持C++、Java、Python等语言应用开发， 当前OpenCV本身新开发的算法和模块接口都是基于C++产生。其覆盖了工业产品检测、医学成像、无人机飞行、无人驾驶、安防、 卫星地图与电子地图拼接、信息安全、用户界面、摄像机标定、立体视觉和机器人等计算机视觉应用领域。以下是opencv的核心模块：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%204.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/main/%E6%B0%B4%E4%B8%8B%E6%99%BA%E8%83%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%93%E4%B8%9A%E6%96%B9%E5%90%91%E6%8A%A5%E5%91%8A-20220801/%E5%9B%BE%E7%89%87%204.png?raw=true" alt=""></p>
 <p>图像处理（Image Processing）是用计算机对图像进行分析，以达到所需结果的技术。图像处理技术一般包括图像压缩，增强和复原，匹配、描述和识别3个部分。数字图像处理（Digital Image Processing）是通过计算机对图像进行去除噪声、增强、复原、分割、提取特征等处理的方法和技术。数字图像是指用工业相机、摄像机、扫描仪等设备经过拍摄得到的一个大的二维数组，该数组的元素称为像素，其值称为灰度值。</p>
 <p>计算机视觉（Computer Vision）是指用摄像机和电脑代替人眼对目标进行识别、跟踪和测量等机器视觉，并进一步做图形处理，使之成为更适合人眼观察或仪器检测图像的一门学科。</p>
 <p>OpenCV是最初由英特尔公司发起并开发，以 BSD 许可证授权发行，可以在商业和研究领域中免费使用，现在美国机器人公司Willow Garage 为 OpenCV 提供主要的支持。主要贡献人物李信弘（ Shinn Lee）、Vadim Pisarevsky、Gary Bradski。 （其他付费的机器视觉开发包Matlab、Halcon、VisonPro、Sapera、EVision）。在本次实验中利用opencv实现图像处理，同时根据实时的识别数据确定信标的位置，从而获取pid的基本参数——航向角。</p>
@@ -364,11 +389,16 @@ pid<span class="token punctuation">.</span>error_map <span class="token operator
 <p>​ 综上所述，整体项目开发较为完备，基本实现了之前的客户需求，在实验过程中遇到了许多难点：电线对于机器人的牵引和阻碍作用、水下地理环境对机器人平衡和前进的影响、控制命令的影响、不同推进器同一参数推力不同、长时间使用机器人会导致航向角不发生变化等等。我们通过多次试验最终克服了这些困难：放置电线时控制长度、减少机器人向上的推力用以减少绳子的阻碍作用；控制好上下推进器的推力以避免、水下地理环境对机器人平衡和前进的影响；控制命令需要注意实现的次数，熟练应用异步编程；多次调节参数获取平衡和平稳前进的参数条件；控制实验时间来避免实验因航向角变化而中断。之后这篇报告也会在课程结束后放在我的博客上，希望以后的学弟学妹能够避免这些问题。</p>
 <p>​ 这是我选修的第二门水下选修课（因为机器人视觉太火爆，没抢上），显然在使用opencv上没有很熟练。现在回头看看，我的代码并不健全，还有很多的不足和提升空间，我应该在之后的课程中提升自己的代码能力。作为代码的编写者，我深刻认识到了合作的重要性。没有成员的陪伴测试，我想我编出了程序也会花很久的时间调试。感谢我的队友给我的支持与鼓励。行文至此，我想趁着本科时光走入后半场这个时间段，创造更多的code，建立更多属于team的项目。愿我且歌且行！</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E5%9F%BA%E4%BA%8Ewebsocket%E5%92%8Copencv%E7%9A%84%E6%B0%B4%E4%B8%8B%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F04%2F15%2Fji-yu-websocket-he-opencv-de-shui-xia-ji-qi-ren-kong-zhi-xi-tong%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/04/15/hua-wei-ruan-jian-jing-ying-tiao-zhan-sai-pu-lang-ke-ji-hua/"><small>← 较新</small>华为软件精英挑战赛——普朗克计划</a><a href="/2022/11/11/ge-lei-ke-chuang-bi-sai-hui-zong/"><small>较早 →</small>各类科创比赛汇总</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -390,6 +420,13 @@ pid<span class="token punctuation">.</span>error_map <span class="token operator
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

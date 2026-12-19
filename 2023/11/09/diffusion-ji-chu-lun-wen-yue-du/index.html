@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="diffusion基础论文阅读 主要研究diffusion的三篇入门作，即： Deep unsupervised learning using nonequilibrium thermodynamics. Improve…">
   <title>diffusion基础论文阅读（更新至NVAE） · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/09/diffusion-ji-chu-lun-wen-yue-du/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="diffusion基础论文阅读（更新至NVAE） · xhsioi / notebook">
+  <meta property="og:description" content="diffusion基础论文阅读 主要研究diffusion的三篇入门作，即： Deep unsupervised learning using nonequilibrium thermodynamics. Improve…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/09/diffusion-ji-chu-lun-wen-yue-du/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-queen" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/diffusion/"># diffusion</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">前置知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8E%BB%E5%99%AA%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8denoising-autoencoder"><span class="reading-toc-text">去噪自编码器（Denoising Autoencoder）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#langevin-dynamics"><span class="reading-toc-text">Langevin Dynamics</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#deep-unsupervised-learning-using-nonequilibrium-thermodynamics"><span class="reading-toc-text">Deep unsupervised learning using nonequilibrium thermodynamics</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#algorithm"><span class="reading-toc-text">Algorithm</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#improved-techniques-for-training-score-based-generative-models"><span class="reading-toc-text">Improved techniques for training score-based generative models.</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract-2"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion-2"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#denoising-diffusion-probabilistic-models"><span class="reading-toc-text">Denoising Diffusion Probabilistic Models</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract-3"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction-2"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#background"><span class="reading-toc-text">Background</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion-3"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%98%B6%E6%AE%B5%E6%80%BB%E7%BB%93"><span class="reading-toc-text">阶段总结</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#vae%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">VAE模型</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#nvae-a-deep-hierarchical-variational-autoencoder"><span class="reading-toc-text">NVAE: A Deep Hierarchical Variational Autoencoder</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract-4"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction-3"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#background-2"><span class="reading-toc-text">Background</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#method"><span class="reading-toc-text">Method</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusions"><span class="reading-toc-text">Conclusions</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#future-work"><span class="reading-toc-text">Future Work</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#learning-transferable-visual-models-from-natural-language-supervision"><span class="reading-toc-text">Learning transferable visual models from natural language supervision.</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract-5"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction-4"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#approach"><span class="reading-toc-text">Approach</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#analysis"><span class="reading-toc-text">Analysis</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion-4"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="reading-toc-text">总结</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="diffusion基础论文阅读">diffusion基础论文阅读</h1>
 <p>主要研究diffusion的三篇入门作，即：</p>
@@ -84,7 +109,7 @@
 <li>保证得到的数据分布与之前不同；</li>
 </ul>
 <h3 id="algorithm">Algorithm</h3>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311091445237.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311091445237.png" alt=""></p>
 <p>上图是对扩散过程的一个介绍，即如何将源分布向恒等协方差高斯分布转换、恒等协方差高斯分布转换回左端的数据分布、以及扩散过程中的漂移项的变化。</p>
 <p>首先是前向传导部分，通过重复应用马尔科夫过程计算某一时刻的分布。进行t步扩散之后的分布表达：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>⋯</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow><mo>=</mo><mi>q</mi><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>q</mi><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></msup><mi mathvariant="normal">∣</mi><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
@@ -112,7 +137,7 @@ p\left(\mathbf{x}^{(0)}\right)=\int d\mathbf{x}^{(1\cdots T)}p\left(\mathbf{x}^{
 <p>根据链接扩散概率模型以及涉及去噪分数匹配的朗之万动力学，训练加权的变分界设计，渐进地处理数据。</p>
 <h3 id="introduction-2">Introduction</h3>
 <p>score matching的发展对VAE的图像生成产生了深渊影响，从而达到GAN的水平。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311101419251.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311101419251.png" alt=""></p>
 <p>这里作者认为突出工作是将训练过程中在多个噪声水平上的去噪分数匹配和朗之万动力学应用的等价性，正是因为这种等价性，方便了参数估计的计算，从而得到分布概率。最后作者强调了一下扩散模型的渐进解码过程，概括自回归模型通常可能得情况。</p>
 <h3 id="background">Background</h3>
 <p>对于分布p而言，他被定义为一个马尔科夫链，逆向去噪计算：</p>
@@ -141,7 +166,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p><a href="https://zhuanlan.zhihu.com/p/619210083">去噪扩散概率模型（Denoising Diffusion Probabilistic Model，DDPM阅读笔记）—理论分析1 - 知乎 (zhihu.com)</a></p>
 <h2 id="vae模型">VAE模型</h2>
 <p>核心思想：通过构造编码器和解码器，使得图片能够编码成易于表示的形态，并且这一形态能够尽可能无损地解码回原真实的图像。举个例子，对于一张满月照片和一张半月照片，对其进行编码解码过程，得到了两种图片的隐式表示。此时，我想要对半月图片进行生成，那么就是在两个隐式表示的向量之间选择一个点进行生成。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311111249982.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311111249982.png" alt=""></p>
 <p>在生成过程中，往往会出现某些点不在训练时的特征空间中，这时就需要对训练数据增加噪声从而使得隐式表示的范围更大，未包含的点可以通过计算和隐式表示之间的距离相似度进行生成。但是基础的VAE得到的图像效果并不是很好。</p>
 <h2 id="nvae-a-deep-hierarchical-variational-autoencoder">NVAE: A Deep Hierarchical Variational Autoencoder</h2>
 <p>code：<a href="https://github.com/NVlabs/NVAE">https://github.com/NVlabs/NVAE</a>.</p>
@@ -149,7 +174,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>背景：深度学习生成常见的四种模型：归一化流、自回归模型、变分自编码器以及基于深度能量的模型。目前VAE框架关注于如何应对统计上的挑战，作者关注于分层VAE的神经网络架构的正交方向，提出了NVAE的方法使用深度可分离卷积和批量归一化来生成图像。NVAE配备了正态分布的残差参数化，并且训练通过谱正则化来稳定。</p>
 <h3 id="introduction-3">Introduction</h3>
 <p>先前的研究围绕统计学的问题，即近似后验和真实后验分布之间的差距、制定更加严格的边界、减少梯度噪声等等，对架构的改动很少。本文提出的是一种深度分层的VAE模型，缩小了和自回归模型之间的差距。</p>
-<p><img src="https://image.jiqizhixin.com/uploads/editor/812b576d-fcef-44d0-9397-20e5b043fecc/640.png" alt=""></p>
+<p><img loading="lazy" src="https://image.jiqizhixin.com/uploads/editor/812b576d-fcef-44d0-9397-20e5b043fecc/640.png" alt=""></p>
 <p>在原始的模型中添加BN层是使得深度VAE成功的重要因素，但是众多的BN层不能解决训练不稳定的结果。因此，本文提出了两个创新点：</p>
 <ul>
 <li>提出了一种近似后验参数的残差参数化的方法，用以改善KL项的消失问题。</li>
@@ -161,15 +186,15 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow></msub><mo stretchy="false">(</mo><mi mathvariant="bold-italic">x</mi><mo stretchy="false">)</mo><mo>:</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>q</mi><mo stretchy="false">(</mo><mi mathvariant="bold-italic">z</mi><mi mathvariant="normal">∣</mi><mi mathvariant="bold-italic">x</mi><mo stretchy="false">)</mo></mrow></msub><mrow><mo fence="true">[</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi mathvariant="bold-italic">x</mi><mi mathvariant="normal">∣</mi><mi mathvariant="bold-italic">z</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold-italic">z</mi><mn>1</mn></msub><mi mathvariant="normal">∣</mi><mi mathvariant="bold-italic">x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∣</mi><mi>p</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold-italic">z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>2</mn></mrow><mi>L</mi></munderover><msub><mi mathvariant="double-struck">E</mi><mrow><mi>q</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold-italic">z</mi><mrow><mo>&lt;</mo><mi>l</mi></mrow></msub><mi mathvariant="normal">∣</mi><mi mathvariant="bold-italic">x</mi><mo stretchy="false">)</mo></mrow></msub><mrow><mo fence="true">[</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold-italic">z</mi><mi>l</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="bold-italic">x</mi><mo separator="true">,</mo><msub><mi mathvariant="bold-italic">z</mi><mrow><mo>&lt;</mo><mi>l</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∣</mi><mi>p</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold-italic">z</mi><mi>l</mi></msub><mi mathvariant="normal">∣</mi><msub><mi mathvariant="bold-italic">z</mi><mrow><mo>&lt;</mo><mi>l</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 \mathcal{L}_{\mathrm{VAE}}(\boldsymbol{x}):=\mathbb{E}_{q(\boldsymbol{z}|\boldsymbol{x})}\left[\log p(\boldsymbol{x}|\boldsymbol{z})\right]-\mathrm{KL}(q(\boldsymbol{z}_1|\boldsymbol{x})||p(\boldsymbol{z}_1))-\sum_{l=2}^{L}\mathbb{E}_{q(\boldsymbol{z}_{&lt;l}|\boldsymbol{x})}\left[\mathrm{KL}(q(\boldsymbol{z}_l|\boldsymbol{x},\boldsymbol{z}_{&lt;l})||p(\boldsymbol{z}_l|\boldsymbol{z}_{&lt;l}))\right]
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">VAE</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1052em;vertical-align:-0.3552em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mtight"><span class="mord boldsymbol mtight" style="margin-right:0.0421em;">z</span></span></span><span class="mord mtight">∣</span><span class="mord mtight"><span class="mord mtight"><span class="mord boldsymbol mtight">x</span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">[</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mord">∣</span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">]</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">KL</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mclose">)</span><span class="mord">∣∣</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:3.1304em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mrel mtight">=</span><span class="mord mtight">2</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord boldsymbol mtight" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1792em;"><span></span></span></span></span></span></span><span class="mord mtight">∣</span><span class="mord mtight"><span class="mord mtight"><span class="mord boldsymbol mtight">x</span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">[</span><span class="mord"><span class="mord mathrm">KL</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1774em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">∣∣</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.0421em;">z</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1774em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mclose delimcenter" style="top:0em;">]</span></span></span></span></span></span></eqn></section><p>可以看到，最后一部分将p(z)和q(z|x)进行了拆解，防止后续的散度发生消失问题。为了求解上述的p(z)和q(z|x)，需要构建自上而下的双向模型分别计算x和z的表示。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131426822.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131426822.png" alt=""></p>
 <h3 id="method">Method</h3>
 <p>NVAE引入的残差单元更新了网络架构，同时加入了后验参数化和稳定训练解决方案。</p>
 <p><strong>残差单元的引入：</strong></p>
 <p>背景：为了解决长距离相关性问题，可以深度多层次多尺度构建VAE，每组潜在变量逐层采样，捕捉层级结构之间相似性以及同一层次的局部相似性；也可以增大感受野，增加卷积核的大小。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131455388.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131455388.png" alt=""></p>
 <p>首先分析加入残差单元的NVAE生成模型结构。首先是BN层对数据进行归一化处理，然后使用1×1的卷积核扩充通道数，利用switch激活函数激活，接着对特征进行提取，采用的是5×5的卷积核。处理完成后利用switch函数激活结构，利用1×1卷积转换通道数，完成归一化，最后引入SE模块（<a href="https://blog.csdn.net/qq_42617455/article/details/108165206%EF%BC%8C%E5%AF%B9%E7%BB%93%E6%9E%9C%E8%BF%9B%E8%A1%8C%E6%BF%80%E5%8A%B1%EF%BC%8C%E6%8F%90%E9%AB%98%E5%8F%82%E6%95%B0%E7%9A%84%E6%95%B0%E9%87%8F%EF%BC%89%E3%80%82">https://blog.csdn.net/qq_42617455/article/details/108165206，对结果进行激励，提高参数的数量）。</a></p>
 <p>对于编码器部分，减小内存提高效率，没有对通道数进行更改，只使用了常规的卷积。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131555695.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311131555695.png" alt=""></p>
 <p>上述结构中，<strong>我认为最为创新的就是BN和switch层混合减小运行内存</strong>，只为后向传递存储一个特征图。</p>
 <p><strong>KL散度消失问题的解决方案：</strong></p>
 <p>先验分布如果发生移动，近似后验值也会发生相应移动，因此得到如下：</p>
@@ -218,25 +243,37 @@ p(z_l^i|\boldsymbol{z}_{&lt;l}):=\mathcal{N}\left(\mu_i(\boldsymbol{z}_{&lt;l}),
 </ul>
 </li>
 </ul>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311141642856.png" alt="CLIP伪代码实现"></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311141642856.png" alt="CLIP伪代码实现"></p>
 <p>在检验模型性能的方向上，本文考虑到下游的大多数计算机视觉研究都侧重于<strong>表层研究</strong>，因此使用最常见的linear probe control判断模型的预测结果。</p>
 <p>**linear probe control：**在预测阶段，将模型的最后一层替换成线性层，只训练这个线性层就是linear probe。通过最后分类器给出的准确率判断模型的质量。</p>
 <h3 id="analysis">Analysis</h3>
 <p>这里就是着重强调了一下CLIP模型在下游任务中的zeroshot获得了和券监督baseline的同等性能。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311151328082.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311151328082.png" alt=""></p>
 <p>此外，本文不仅在数据集上实现了zeroshot，还对fewshot进行了研究，和其他模型进行对比：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311151342277.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311151342277.png" alt=""></p>
 <p>可见，CLIP的zeroshot的性能与相同特征空间上的四次逻辑回归不相上下。</p>
 <h3 id="conclusion-4">Conclusion</h3>
 <p>本文研究了如何将自然语言处理中的特定任务移植到计算机视觉领域。在了优化训练目标，CLIP在预训练期间学习各种任务，这种任务学习通过自然语言promt加以利用，实现了许多数据集的zero-shot。虽然能够和特定任务监督模型相媲美，但依旧存在很大的改进空间。</p>
 <h2 id="总结">总结</h2>
 <p>这一部分对diffusion模型的网络架构进行了了解，之后会单开一篇阅读一下ViT的论文，这一部分就看李沐老师的视频学习一下了。此外，SD的学习以及之后的四个研究方向会新开一篇进行研究，同时对于SD和CLIP的分析看一下能不能加上对源码的理解。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9Adiffusion%E5%9F%BA%E7%A1%80%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%88%E6%9B%B4%E6%96%B0%E8%87%B3NVAE%EF%BC%89&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F09%2Fdiffusion-ji-chu-lun-wen-yue-du%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/11/16/stable-diffusion-lun-wen-ji-chu-pian/" ><b>01</b> <span>stable diffusion论文基础篇</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>02</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>03</b> <span>InstructBLIP论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/15/vit-lun-wen-jing-du/"><small>← 较新</small>MAE论文精读</a><a href="/2023/11/08/tu-shen-jing-wang-luo-xue-xi/"><small>较早 →</small>图神经网络学习</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -258,6 +295,13 @@ p(z_l^i|\boldsymbol{z}_{&lt;l}):=\mathcal{N}\left(\mu_i(\boldsymbol{z}_{&lt;l}),
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

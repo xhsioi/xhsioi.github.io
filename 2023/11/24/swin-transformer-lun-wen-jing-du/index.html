@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="Swin Transformer 论文：Swin Transformer: Hierarchical Vision Transformer using Shifted Windows 相关知识 FPN(特征金字塔) 基本…">
   <title>Swin Transformer论文精读 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/24/swin-transformer-lun-wen-jing-du/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="Swin Transformer论文精读 · xhsioi / notebook">
+  <meta property="og:description" content="Swin Transformer 论文：Swin Transformer: Hierarchical Vision Transformer using Shifted Windows 相关知识 FPN(特征金字塔) 基本…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/24/swin-transformer-lun-wen-jing-du/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-panther" aria-hidden="true">
@@ -44,13 +58,24 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/ViT/"># ViT</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fpn%E7%89%B9%E5%BE%81%E9%87%91%E5%AD%97%E5%A1%94"><span class="reading-toc-text">FPN(特征金字塔)</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#method"><span class="reading-toc-text">Method</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="swin-transformer">Swin Transformer</h1>
 <p>论文：Swin Transformer: Hierarchical Vision Transformer using Shifted Windows</p>
 <h2 id="相关知识">相关知识</h2>
 <h3 id="fpn特征金字塔">FPN(特征金字塔)</h3>
 <p>基本原理：生成不同尺寸的图片，每张图片生成不同的特征，分别进行预测，最后统计所有尺寸的预测结果。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311300916291.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311300916291.png" alt=""></p>
 <p>作用：把高层的特征传下来，同时保证底层特征也能被记录，最终提取多尺度的特征图。通过这种操作可以获得高分辨率、强语义的特征，有利于小目标的检测。</p>
 <h2 id="abstract">Abstract</h2>
 <p>相当于ViT的延伸，背景：</p>
@@ -61,21 +86,33 @@
 <p>实现方法：提出了一种分层变换器，移位窗口实现，移动的窗口保证了相邻的自注意力计算存在重叠部分，从而提高了效率。最终的模型在图像分类和密集预测任务中表现较好。</p>
 <h2 id="introduction">Introduction</h2>
 <p>和ViT那篇差不多，讲了一下当前cv的两种方式，即传统的CNN和引入NLP的transformer。在本文中作者希望将ViT改进成适合所有图像任务的通用骨干网络。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311300931717.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311300931717.png" alt=""></p>
 <p>相较于之前的架构，构建分层特征图，并且具有与图像大小线性的计算复杂度。如图 1(a) 所示，Swin Transformer 通过从小尺寸补丁（灰色轮廓）开始并逐渐合并更深 Transformer 层中的相邻补丁来构建分层表示。借助这些分层特征图，Swin Transformer 模型可以方便地利用先进技术进行密集预测，例如特征金字塔网络 (FPN)或 U-Net。</p>
 <p>滑动窗口的设计不仅能够使相邻patch之间的注意力计算成为可能，同时利用空间局限性提高了内存使用效率。</p>
 <h2 id="method">Method</h2>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311301026245.png" alt="整体架构，即层次transformer"></p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311301027948.png" alt="局部自注意力的滑动窗口实现"></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311301026245.png" alt="整体架构，即层次transformer"></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311301027948.png" alt="局部自注意力的滑动窗口实现"></p>
 <p>在滑动窗口的实现过程中，需要注意非相邻的自注意力计算问题，这时候就需要对包含不同部分的位移后patch进行masked操作。</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>该方法能获得更多层次的特征和更小的计算复杂度，取得了很好的成果。但是对于多模态领域而言，想要实现视觉和语言的统一，还需要探索Swin Transformer在NLP领域的可行性（即滑动窗口的方法）</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9ASwin%20Transformer%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F24%2Fswin-transformer-lun-wen-jing-du%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>01</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>02</b> <span>InstructBLIP论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/05/shuang-liu-wang-luo-lun-wen-jing-du/" ><b>03</b> <span>双流网络论文精读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/24/moco-lun-wen-jing-du/"><small>← 较新</small>MoCo论文精读</a><a href="/2023/11/16/stable-diffusion-lun-wen-ji-chu-pian/"><small>较早 →</small>stable diffusion论文基础篇</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -97,6 +134,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

@@ -75,6 +75,12 @@
   // Keep progress per tab: a new page can continue the track without a global playhead.
   const positionKey = `notebook.position:${audio.getAttribute('src')}`;
   let enabled = read('bgmPaused') !== 'true';
+  let focused = read('focus-mode') === 'true';
+  document.addEventListener('notebook:focus', () => {
+    focused = document.documentElement.classList.contains('focus-mode');
+    if (focused) { audio.pause(); closeMusic(); showMenu(false); }
+    else start();
+  });
   let needsGesture = false;
   volume.value = read('bgmVolume') ?? volume.defaultValue;
   function setVolume() {
@@ -95,7 +101,7 @@
   audio.onpause = () => update(false);
   audio.onvolumechange = () => music.classList.toggle('playing', !audio.paused && !audio.muted);
   function start() {
-    if (!enabled) return;
+    if (!enabled || focused) return;
     needsGesture = false;
     if (audio.error) audio.load();
     audio.play().catch(error => {

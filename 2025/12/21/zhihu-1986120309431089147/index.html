@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="多种记忆形式和记忆分类 智能体记忆的定义 背景 当基于 LLM 的智能体与环境交互时，其瞬时观察 o 通常不足以进行有效的决策。因此，智能体依赖于从先前交互中获取的额外信息。这种记忆的形式多样，包括文本缓冲区、键值存储、…">
   <title>20251218论文阅读-Memory in the Age of AI Agents: A Survey · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2025/12/21/zhihu-1986120309431089147/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20251218论文阅读-Memory in the Age of AI Agents: A Survey · xhsioi / notebook">
+  <meta property="og:description" content="多种记忆形式和记忆分类 智能体记忆的定义 背景 当基于 LLM 的智能体与环境交互时，其瞬时观察 o 通常不足以进行有效的决策。因此，智能体依赖于从先前交互中获取的额外信息。这种记忆的形式多样，包括文本缓冲区、键值存储、…">
+  <meta property="og:url" content="https://xhsioi.github.io/2025/12/21/zhihu-1986120309431089147/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-oracle" aria-hidden="true">
@@ -41,19 +55,30 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-21">2025.12.21</time></div><h1>20251218论文阅读-Memory in the Age of AI Agents: A Survey</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 9 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/Agent/"># Agent</a><a href="/tags/%E8%AE%B0%E5%BF%86/"># 记忆</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">智能体记忆的定义</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#LLM%E8%AE%B0%E5%BF%86"><span class="reading-toc-text">LLM记忆</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%88RAG%EF%BC%89"><span class="reading-toc-text">检索增强生成（RAG）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B"><span class="reading-toc-text">上下文工程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E8%A1%A8%E7%8E%B0%E5%BD%A2%E5%BC%8F"><span class="reading-toc-text">智能体记忆的表现形式</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E4%BD%9C%E7%94%A8%E5%92%8C%E7%9B%AE%E7%9A%84"><span class="reading-toc-text">智能体记忆的作用和目的</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E4%BA%8B%E5%AE%9E%E8%AE%B0%E5%BF%86-Factual-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E4%B8%80%E8%87%B4%E6%80%A7%E2%80%9D%E4%B8%8E%E2%80%9C%E7%9F%A5%E8%AF%86%E2%80%9D"><span class="reading-toc-text">1. 事实记忆 (Factual Memory) —— 解决“一致性”与“知识”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E7%BB%8F%E9%AA%8C%E8%AE%B0%E5%BF%86-Experiential-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E8%87%AA%E8%BF%9B%E5%8C%96%E2%80%9D%E4%B8%8E%E2%80%9C%E8%83%BD%E5%8A%9B%E2%80%9D"><span class="reading-toc-text">2. 经验记忆 (Experiential Memory) —— 解决“自进化”与“能力”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E5%B7%A5%E4%BD%9C%E8%AE%B0%E5%BF%86-Working-Memory-%E2%80%94%E2%80%94-%E8%A7%A3%E5%86%B3%E2%80%9C%E6%B3%A8%E6%84%8F%E5%8A%9B%E2%80%9D%E4%B8%8E%E2%80%9C%E6%8E%A8%E7%90%86%E6%95%88%E7%8E%87%E2%80%9D"><span class="reading-toc-text">3. 工作记忆 (Working Memory) —— 解决“注意力”与“推理效率”</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E5%8A%A8%E6%80%81%E5%8F%98%E5%8C%96%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">智能体记忆的动态变化实现</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E8%AE%B0%E5%BF%86%E7%9A%84%E5%BD%A2%E6%88%90-Formation-%E2%80%94%E2%80%94-%E4%BB%8E%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E5%88%B0%E8%AE%B0%E5%BF%86%E5%8D%95%E5%85%83"><span class="reading-toc-text">1. 记忆的形成 (Formation) —— 从原始数据到记忆单元</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E8%AE%B0%E5%BF%86%E7%9A%84%E6%BC%94%E5%8C%96-Evolution-%E2%80%94%E2%80%94-%E7%BB%B4%E6%8A%A4%E8%AE%B0%E5%BF%86%E5%BA%93%E7%9A%84%E8%B4%A8%E9%87%8F"><span class="reading-toc-text">2. 记忆的演化 (Evolution) —— 维护记忆库的质量</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E8%AE%B0%E5%BF%86%E7%9A%84%E6%A3%80%E7%B4%A2-Retrieval-%E2%80%94%E2%80%94-%E5%9C%A8%E6%AD%A3%E7%A1%AE%E7%9A%84%E6%97%B6%E9%97%B4%E8%8E%B7%E5%8F%96%E6%AD%A3%E7%A1%AE%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">3. 记忆的检索 (Retrieval) —— 在正确的时间获取正确的信息</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%9A%84%E6%9C%AA%E6%9D%A5%E5%8F%91%E5%B1%95%E6%96%B9%E5%90%91"><span class="reading-toc-text">智能体记忆的未来发展方向</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E8%BF%88%E5%90%91%E5%85%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E7%9A%84%E8%AE%B0%E5%BF%86%E8%AE%BE%E8%AE%A1-Automation-Oriented-Memory-Design"><span class="reading-toc-text">1. 迈向全自动化的记忆设计 (Automation-Oriented Memory Design)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E9%A9%B1%E5%8A%A8%E7%9A%84%E8%AE%B0%E5%BF%86-RL-driven-Memory"><span class="reading-toc-text">2. 强化学习驱动的记忆 (RL-driven Memory)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E5%A4%9A%E6%A8%A1%E6%80%81%E8%AE%B0%E5%BF%86-Multimodal-Memory"><span class="reading-toc-text">3. 多模态记忆 (Multimodal Memory)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#4-%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%85%B1%E4%BA%AB%E8%AE%B0%E5%BF%86-Shared-Memory-for-Multi-Agent"><span class="reading-toc-text">4. 多智能体共享记忆 (Shared Memory for Multi-Agent)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#5-%E8%AE%B0%E5%BF%86%E7%9A%84%E5%8F%AF%E4%BF%A1%E4%B8%8E%E5%AE%89%E5%85%A8-Trustworthiness"><span class="reading-toc-text">5. 记忆的可信与安全 (Trustworthiness)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#6-%E7%94%9F%E6%88%90%E5%BC%8F%E8%AE%B0%E5%BF%86%E4%B8%8E%E7%B1%BB%E4%BA%BA%E8%AE%A4%E7%9F%A5-Generative-Human-like"><span class="reading-toc-text">6. 生成式记忆与类人认知 (Generative &amp; Human-like)</span></a></li></ol></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1986120309431089147">知乎专栏</a></p>
 </blockquote>
-<p><img src="/image/studio/b65d8f887dafcf3273a01bb7.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/b65d8f887dafcf3273a01bb7.jpg" alt=""></p>
 <p>多种记忆形式和记忆分类</p>
 <h2 id="智能体记忆的定义">智能体记忆的定义</h2>
 <h3 id="背景">背景</h3>
 <p>当基于 LLM 的智能体与环境交互时，其瞬时观察 o 通常不足以进行有效的决策。因此，智能体依赖于从先前交互中获取的额外信息。这种记忆的形式多样，包括文本缓冲区、键值存储、向量数据库、图结构或任何混合表示形式。</p>
-<p><img src="/image/studio/53b10a4012db615e95bd8628.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/53b10a4012db615e95bd8628.jpg" alt=""></p>
 <p>智能体记忆、RAG、上下文工程、大模型记忆的关系</p>
 <h3 id="LLM记忆">LLM记忆</h3>
 <p>关注于LLM 内部记忆：</p>
@@ -127,7 +152,7 @@
 <p>3D记忆：跨越多层并具有层间链接的结构，形成体积化或分层内存。</p>
 </li>
 </ul>
-<p><img src="/image/studio/1115bb2b1735e08b1bd536b8.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/1115bb2b1735e08b1bd536b8.jpg" alt=""></p>
 <p>三种token级记忆的实现形式</p>
 <ul>
 <li>
@@ -161,7 +186,7 @@
 <p>预训练阶段加入了记忆机制，解决长尾世界知识难以压缩到有限模型参数的问题（LMLM、HierMemLM）</p>
 </li>
 </ul>
-<p><img src="/image/studio/b530d52c69c09ebbacf77d07.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/b530d52c69c09ebbacf77d07.jpg" alt=""></p>
 <p>参数化记忆的多种实现形式</p>
 <ul>
 <li>
@@ -177,7 +202,7 @@
 <p>转换：现有的潜在状态被转换为新的表示形式（例如，蒸馏、池化或压缩），以便代理在减少延迟和上下文占用空间的同时保留核心信息。</p>
 </li>
 </ul>
-<p><img src="/image/studio/bf58f475e493342571872dcf.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/bf58f475e493342571872dcf.jpg" alt=""></p>
 <p>潜在记忆的实现过程，包括生成、重用和转换（感觉比较硬核）</p>
 <h2 id="智能体记忆的作用和目的">智能体记忆的作用和目的</h2>
 <p>记忆是将“无状态”的大语言模型（LLM）转变为“有状态、可持续、可适应”的智能体的关键。论文将记忆的功能划分为三大支柱，解决了智能体“我是谁”、“怎么做”和“当下关注什么”的问题：</p>
@@ -229,7 +254,7 @@
 <p><strong>多轮：</strong> 通过<strong>状态折叠 (State Folding)</strong> 和<strong>认知规划</strong>，将漫长的历史交互压缩为紧凑的“当前状态”，防止随着对话变长导致模型“窒息”或遗忘目标。</p>
 </li>
 </ul>
-<p><img src="/image/studio/3ab8f5726fbec8688fb38fd8.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/3ab8f5726fbec8688fb38fd8.jpg" alt=""></p>
 <p>长期记忆和短期记忆的构成，感觉在业务场景中做的更多的是工作记忆</p>
 <h2 id="智能体记忆的动态变化实现">智能体记忆的动态变化实现</h2>
 <p>记忆不是静态的数据库，而是一个具有完整生命周期的动态过程。论文将其拆解为三个核心操作阶段：</p>
@@ -285,11 +310,28 @@
 <li><strong>睡眠整合机制：</strong> 引入类似于人类“睡眠”的离线阶段，让智能体在空闲时整理、压缩和优化记忆，将短期经历转化为长期智慧。</li>
 </ul>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20251218%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-Memory%20in%20the%20Age%20of%20AI%20Agents%3A%20A%20Survey&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2025%2F12%2F21%2Fzhihu-1986120309431089147%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+<section class="route"><h3>系列 / 智能体记忆</h3><ol class="route-links"><li>
+  <a href="/2025/12/21/zhihu-1986120309431089147/" aria-current="page"><b>01</b> <span>Memory in the Age of AI Agents: A Survey</span></a>
+</li><li>
+  <a href="/2025/12/26/zhihu-1987921859023509264/" ><b>02</b> <span>MemEvolve: Meta-Evolution of Agent Memory Systems</span></a>
+</li></ol>
+</section>
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/04/05/zhihu-2024129069713822067/" ><b>01</b> <span>SKILL0: In-Context Agentic Reinforcement Learning for Skill Internalization</span></a>
+</li><li>
+  <a href="/2025/12/30/zhihu-1989373584032945972/" ><b>02</b> <span>TableMind：让智能体读表</span></a>
+</li><li>
+  <a href="/2025/12/29/zhihu-1989065495199106746/" ><b>03</b> <span>Step-DeepResearch Technical Report</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/22/zhihu-1986532539326825883/"><small>← 较新</small>20251222论文阅读-Mid-Training of Large Language Models: A Survey</a><a href="/2025/12/21/zhihu-1986118885326471410/"><small>较早 →</small>20251220论文阅读-Gated Attention for Large Language Models</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -311,6 +353,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

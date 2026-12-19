@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="stable diffusion论文基础篇 前言 论文：High-resolution image synthesis with latent diffusion models code：https://github.c…">
   <title>stable diffusion论文基础篇 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/16/stable-diffusion-lun-wen-ji-chu-pian/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="stable diffusion论文基础篇 · xhsioi / notebook">
+  <meta property="og:description" content="stable diffusion论文基础篇 前言 论文：High-resolution image synthesis with latent diffusion models code：https://github.c…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/16/stable-diffusion-lun-wen-ji-chu-pian/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-panther" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/diffusion/"># diffusion</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9%E6%96%B9%E6%B3%95"><span class="reading-toc-text">图像压缩方法</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#vq-gan"><span class="reading-toc-text">VQ-GAN</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#fid"><span class="reading-toc-text">FID</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#inception-score"><span class="reading-toc-text">Inception Score</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%86%85%E5%AE%B9%E5%88%86%E6%9E%90"><span class="reading-toc-text">内容分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#related-work"><span class="reading-toc-text">Related Work</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#method"><span class="reading-toc-text">Method</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#experiments"><span class="reading-toc-text">Experiments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#conclusion"><span class="reading-toc-text">Conclusion</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AF%84%E4%BB%B7"><span class="reading-toc-text">评价</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="stable-diffusion论文基础篇">stable diffusion论文基础篇</h1>
 <h2 id="前言">前言</h2>
@@ -84,12 +109,12 @@ FID(x,g)=||\mu_{x}-\mu_{g}||_{2}^{2}+Tr(\Sigma_{x}+\Sigma_{g}-2(\Sigma_{x}\Sigma
 <p>**背景：**GAN目前的工作大多数局限于有限的数据，当数据量增大GAN很难实现更好的判别，因此对抗学习不适合多模态的分析。此外，DM发展迅猛，即使是无条件的DM也能完成特定工作，大量的参数共享使得他们不会出现GAN的模式崩溃问题。</p>
 <p>**DM发展面临的问题：**参数数量过大：通过大量的参数实现对数据难以察觉的细节进行建模，即使引入欠采样计算成本也很大；</p>
 <p>潜在diffusion模型的引入：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311161325485.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311161325485.png" alt=""></p>
 <p>上图对训练后的模型速度-失真的权衡进行了描述。**潜在扩散模型，顾名思义，就是将整体的数据投影到低维空间，在保证数据特征保留和空间维度之间的平衡性之后，在潜在空间中进行训练。**因此，这个将数据投影的自动编码器的实现就十分重要了。</p>
 <p>那么，文本到图像应该如何实现呢？本文设计了一种新的架构，将transformer连接到DM的UNET主干网，使用任意类型的基于标记的调节机制。</p>
 <h3 id="related-work">Related Work</h3>
 <p>这里不对GAN和VAE进行过多的阐述，最近扩散模型在密度估计和样本质量方面取得了先进的成果。但是DM在扩散过程中会产生特征的损失，为了提升图像的质量导致训练的成本较高，最终的推理速度也比较慢。本文解决了这一问题，通过将卷积backbone扩展到更高维度的空间当中。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311171332317.png" alt="image-20231117133202331"></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311171332317.png" alt="image-20231117133202331"></p>
 <h3 id="method">Method</h3>
 <p>作者首先指出了以往工作的局限性，即<strong>使用的下采样方法无法解决参数过多的问题</strong>。作者将学习阶段和生成阶段的压缩分开来进行分析，使用自动编码模型分析：</p>
 <ul>
@@ -129,13 +154,13 @@ c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1078em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span></eqn></section><section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><msubsup><mi>W</mi><mi>Q</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>⋅</mo><msub><mi>φ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>K</mi><mo>=</mo><msubsup><mi>W</mi><mi>K</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>⋅</mo><msub><mi>τ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>V</mi><mo>=</mo><msubsup><mi>W</mi><mi>V</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>⋅</mo><msub><mi>τ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
 Q=W_Q^{(i)}\cdot\varphi_i(z_t),K=W_K^{(i)}\cdot\tau_\theta(y),V=W_V^{(i)}\cdot\tau_\theta(y).
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4744em;vertical-align:-0.4296em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">Q</span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4296em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3383em;vertical-align:-0.2935em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2935em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3383em;vertical-align:-0.2935em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2935em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></eqn></section><p>其中Q应用的数据为UNET的潜在空间表示，K和V应用的是生成图片的多模态信息。下图可以更为深入地理解这一过程：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181434529.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181434529.png" alt=""></p>
 <h3 id="experiments">Experiments</h3>
 <p>对数据集使用不同的下采样因子随着训练的变化研究：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181511401.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181511401.png" alt=""></p>
 <p>其中，LDM-1代表基于像素的扩散模型，后面的数字代表下采样因子，指每个采样步骤中图像分辨率的缩小比率。<strong>可以看到，LDM-（4-16）在效率和感知方向上得到了平衡。</strong></p>
 <p>之后是对样本吞吐量的研究，吞吐量指的是每次DDIM进行采样时的速度。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181521832.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181521832.png" alt=""></p>
 <p>可以看到，LDM-4和LDM-8在吞吐量的表现上也十分出色。</p>
 <p>此外，作者还对其他创新点的提升进行了介绍：</p>
 <ul>
@@ -143,17 +168,29 @@ Q=W_Q^{(i)}\cdot\varphi_i(z_t),K=W_K^{(i)}\cdot\tau_\theta(y),V=W_V^{(i)}\cdot\t
 <li>图像压缩方法的创新：以往的简单图像回归模型能够实现较高的SSIM分数，但是不能符合人类的感知。现在基于感知损失和patch-based方法处理后，预测得到的图片能够获得很高的人类感知分数。</li>
 <li>结合latent diffusion的内部填充：基于像素的latent diffusion和基于上述两种正则方法的LDM-4能够很好地将图片中的缺失部分进行补齐。</li>
 </ul>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181542183.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311181542183.png" alt=""></p>
 <h3 id="conclusion">Conclusion</h3>
 <p>模型泛化性很强，在多个图像生成任务重取得了很好的成果。</p>
 <h2 id="评价">评价</h2>
 <p>确实是很不错，得亏之前补了一下diffusion的知识，整篇论文读下来非常的顺畅，只是在图像评价标准部分查询了不少的知识。之后会对相关的代码进行分析，最好手撸一遍。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9Astable%20diffusion%E8%AE%BA%E6%96%87%E5%9F%BA%E7%A1%80%E7%AF%87&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F16%2Fstable-diffusion-lun-wen-ji-chu-pian%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/11/09/diffusion-ji-chu-lun-wen-yue-du/" ><b>01</b> <span>diffusion基础论文阅读（更新至NVAE）</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>02</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>03</b> <span>InstructBLIP论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/24/swin-transformer-lun-wen-jing-du/"><small>← 较新</small>Swin Transformer论文精读</a><a href="/2023/11/15/vit-lun-wen-jing-du/"><small>较早 →</small>MAE论文精读</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -175,6 +212,13 @@ Q=W_Q^{(i)}\cdot\varphi_i(z_t),K=W_K^{(i)}\cdot\tau_\theta(y),V=W_V^{(i)}\cdot\t
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

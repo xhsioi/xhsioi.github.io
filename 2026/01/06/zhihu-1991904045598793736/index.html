@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="地址：https://github.com/Kuaishou-OneRec/OpenOneRec (1) 预训练：通过 Itemic-文本对齐和跨领域协同预训练，整合协同信号与通用语义。(2) 后训练：通过 SFT 解锁…">
   <title>20260106论文阅读-OpenOneRec Technical Report · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2026/01/06/zhihu-1991904045598793736/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20260106论文阅读-OpenOneRec Technical Report · xhsioi / notebook">
+  <meta property="og:description" content="地址：https://github.com/Kuaishou-OneRec/OpenOneRec (1) 预训练：通过 Itemic-文本对齐和跨领域协同预训练，整合协同信号与通用语义。(2) 后训练：通过 SFT 解锁…">
+  <meta property="og:url" content="https://xhsioi.github.io/2026/01/06/zhihu-1991904045598793736/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -41,15 +55,26 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-01-06">2026.01.06</time></div><h1>20260106论文阅读-OpenOneRec Technical Report</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 10 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/"># 推荐系统</a><a href="/tags/OpenOneRec/"># OpenOneRec</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Itemic-Tokens"><span class="reading-toc-text">Itemic Tokens</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#RQ-Kmeans"><span class="reading-toc-text">RQ-Kmeans</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Rec-RL"><span class="reading-toc-text">Rec-RL</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%87%E4%BB%A4%E6%BC%82%E7%A7%BB"><span class="reading-toc-text">指令漂移</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA"><span class="reading-toc-text">数据集构建</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A2%84%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE"><span class="reading-toc-text">预训练数据</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%90%8E%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE"><span class="reading-toc-text">后训练数据</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="reading-toc-text">预训练过程</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#item-text%E5%AF%B9%E9%BD%90"><span class="reading-toc-text">item-text对齐</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%85%A8%E5%8F%82%E6%95%B0%E5%8D%8F%E5%90%8C%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">全参数协同预训练</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%90%8E%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="reading-toc-text">后训练过程</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%9A%E4%BB%BB%E5%8A%A1SFT"><span class="reading-toc-text">多任务SFT</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F"><span class="reading-toc-text">教师模型蒸馏</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8E%A8%E8%8D%90%E9%83%A8%E5%88%86%E7%9A%84%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0"><span class="reading-toc-text">推荐部分的强化学习</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE"><span class="reading-toc-text">实验设置</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">实验结论</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1991904045598793736">知乎专栏</a></p>
 </blockquote>
 <p>地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/Kuaishou-OneRec/OpenOneRec">https://github.com/Kuaishou-OneRec/OpenOneRec</a></p>
-<p><img src="/image/studio/cbc5492defa29c4b6583fd00.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/cbc5492defa29c4b6583fd00.jpg" alt=""></p>
 <p>(1) 预训练：通过 Itemic-文本对齐和跨领域协同预训练，整合协同信号与通用语义。(2) 后训练：通过 SFT 解锁多样化的下游能力，并通过交替进行通用蒸馏与推荐强化学习，平衡通用推理与推荐性能。(3) 评估：在 RecIF-Bench 上全面评估整体能力，并在 Amazon 数据集上验证跨领域迁移能力。</p>
 <h2 id="前言">前言</h2>
 <p>最近因为某些不可抗力的原因，学习一下生成式推荐恶补一下（</p>
@@ -168,7 +193,7 @@
 <p><strong>在推荐领域，相对于参数规模，扩大数据量带来的收益更为稳健。</strong></p>
 <h2 id="后训练过程">后训练过程</h2>
 <h3 id="多任务SFT">多任务SFT</h3>
-<p><img src="/image/studio/effca8e3251fe810484d76ac.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/effca8e3251fe810484d76ac.jpg" alt=""></p>
 <p>采用交织语料，包含约 35% 的推荐特定指令和 65% 的通用推理数据。推荐指令涵盖了 8 类任务：基础预测（短视频/广告/商品推荐）、理解（标签预测、项描述生成）、指令遵循（交互式推荐、标签条件推荐）以及推理（推荐理由解释）。</p>
 <p>实现过程：</p>
 <ul>
@@ -177,13 +202,13 @@
 <li><strong>训练策略</strong>：采用全参数微调，但学习率设定为较低的 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5 \times 10^{-6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></eq>，以防破坏预训练建立的协同过滤信号。</li>
 </ul>
 <h3 id="教师模型蒸馏">教师模型蒸馏</h3>
-<p><img src="/image/studio/da5dc435b155bd6e1281fe84.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/da5dc435b155bd6e1281fe84.jpg" alt=""></p>
 <p>基于策略梯度的策略蒸馏流程。学生模型（策略模型）为给定提示𝑞采样轨迹𝑜，而教师模型通过反向 KL 散度作为奖励𝑟提供反馈。策略模型使用基于奖励的策略梯度方法进行迭代优化。</p>
 <p>模型（学生）根据 Prompt 生成轨迹，由原始 Qwen3 模型（教师）提供反馈。其损失计算遵循：</p>
 <p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false">(</mo><mi>o</mi><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>clip</mtext><mo stretchy="false">(</mo><mo>−</mo><msub><mi mathvariant="double-struck">D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false">(</mo><mi>π</mi><mi>θ</mi><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∣</mi><msub><mi>π</mi><mrow><mi>t</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mi>e</mi><mi>r</mi></mrow></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>α</mi><mo separator="true">,</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{KL}(o, x) = \text{clip}(-\mathbb{D}_{KL}(\pi{\theta} || \pi_{teacher}), \alpha, \beta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">o</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">clip</span></span><span class="mopen">(</span><span class="mord">−</span><span class="mord"><span class="mord mathbb">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span><span class="mord">∣∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose">)</span></span></span></span></eq></p>
 <h3 id="推荐部分的强化学习">推荐部分的强化学习</h3>
 <h2 id="实验设置">实验设置</h2>
-<p><img src="/image/studio/00994cd0b17dedf02ca324b7.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/00994cd0b17dedf02ca324b7.jpg" alt=""></p>
 <p>RecIF-Bench 的任务分类。</p>
 <ul>
 <li>
@@ -218,7 +243,7 @@
 </li>
 </ul>
 <h2 id="实验结论">实验结论</h2>
-<p><img src="/image/studio/2c57663c64c7d82a2d4c030a.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/2c57663c64c7d82a2d4c030a.jpg" alt=""></p>
 <ul>
 <li><strong>标签预测 (Label Prediction)</strong>：在二分类任务（Yes/No）中，OneRec 的 AUC 达到了 0.69 以上，证明其不仅能做生成，在点估计上也具备极强竞争力。</li>
 <li><strong>通用性</strong>：在 10 个亚马逊子数据集上，OneRec 平均 Recall@10 提升了 <strong>26.8%</strong>。</li>
@@ -227,11 +252,19 @@
 <h2 id="看法">看法</h2>
 <p>看完感觉确实很强，包括实验设置和各种测试，学到了很多方法。唯一美中不足的是想看看这种系统的响应时延相较于传统的级联式有多大的gap。不过一个模型能覆盖多个场景，感觉很有发展前景。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20260106%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-OpenOneRec%20Technical%20Report&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2026%2F01%2F06%2Fzhihu-1991904045598793736%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/01/13/zhihu-1994444951451374764/" ><b>01</b> <span>多模态检索与重排</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2026/01/08/zhihu-1992685585006088720/"><small>← 较新</small>20260108论文阅读-重读DeepSeek-R1</a><a href="/2026/01/05/zhihu-1991533513304982013/"><small>较早 →</small>20260105论文阅读-RECURSIVE LANGUAGE MODELS</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -253,6 +286,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

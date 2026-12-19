@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="预备知识 SDPA（缩放点积注意力） Attention(Q,K,V)=softmax(QKTdk)V\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}…">
   <title>20251220论文阅读-Gated Attention for Large Language Models · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2025/12/21/zhihu-1986118885326471410/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20251220论文阅读-Gated Attention for Large Language Models · xhsioi / notebook">
+  <meta property="og:description" content="预备知识 SDPA（缩放点积注意力） Attention(Q,K,V)=softmax(QKTdk)V\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}…">
+  <meta property="og:url" content="https://xhsioi.github.io/2025/12/21/zhihu-1986118885326471410/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-noir" aria-hidden="true">
@@ -41,9 +55,20 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-21">2025.12.21</time></div><h1>20251220论文阅读-Gated Attention for Large Language Models</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 8 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/"># 注意力机制</a><a href="/tags/%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/"># 模型架构</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#SDPA%EF%BC%88%E7%BC%A9%E6%94%BE%E7%82%B9%E7%A7%AF%E6%B3%A8%E6%84%8F%E5%8A%9B%EF%BC%89"><span class="reading-toc-text">SDPA（缩放点积注意力）</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%A2%9E%E5%BC%BA%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%B1%82%E4%B8%8E%E9%97%A8%E6%8E%A7%E6%9C%BA%E5%88%B6"><span class="reading-toc-text">增强注意力层与门控机制</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%90%86"><span class="reading-toc-text">实验原理</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">代码实现</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B"><span class="reading-toc-text">实验过程</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">实验结论</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#1-%E9%9D%9E%E7%BA%BF%E6%80%A7-Non-linearity-%E8%A7%A3%E5%86%B3%E4%BA%86%E2%80%9C%E4%BD%8E%E7%A7%A9%E7%93%B6%E9%A2%88%E2%80%9D"><span class="reading-toc-text">1. 非线性 (Non-linearity) 解决了“低秩瓶颈”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#2-%E7%A8%80%E7%96%8F%E6%80%A7-Sparsity-%E5%B8%A6%E6%9D%A5%E7%9A%84%E2%80%9C%E5%8E%BB%E5%99%AA%E2%80%9D"><span class="reading-toc-text">2. 稀疏性 (Sparsity) 带来的“去噪”</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#3-%E6%B6%88%E9%99%A4%E4%BA%86Attention-Sink"><span class="reading-toc-text">3.消除了Attention Sink</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%90%AF%E5%8F%91%E4%B8%8E%E6%80%9D%E8%80%83%E2%80%94%E2%80%94%E8%87%AA%E8%BA%AB%E8%AF%BE%E9%A2%98%E7%9B%B8%E5%85%B3"><span class="reading-toc-text">启发与思考——自身课题相关</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1986118885326471410">知乎专栏</a></p>
@@ -71,7 +96,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>适用的学习率范围扩大；</li>
 <li>改进了其拓展特性；</li>
 </ul>
-<p><img src="/image/studio/bb8f7413e424e49099f76816.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/bb8f7413e424e49099f76816.jpg" alt=""></p>
 <p>门控attn具体实现</p>
 <h2 id="贡献">贡献</h2>
 <p>在三个地方添加了门控：</p>
@@ -169,7 +194,7 @@ class GatedAttention(nn.Module):
         gated_output = gated_output.transpose(1, 2).contiguous().view(batch, seq_len, self.d_model)
         return self.w_o(gated_output)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h2 id="实验过程">实验过程</h2>
-<p><img src="/image/studio/497b346b3249e3c194ba3bcb.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/497b346b3249e3c194ba3bcb.jpg" alt=""></p>
 <p>实验结果</p>
 <p>实验设置：</p>
 <ul>
@@ -259,11 +284,23 @@ class GatedAttention(nn.Module):
 <li><strong>训练稳定性与架构设计的关系</strong>：很多时候我们认为 Loss <a href="https://zhida.zhihu.com/search?content_id=267956372&amp;content_type=Article&amp;match_order=1&amp;q=Spike&amp;zhida_source=entity">Spike</a> 是数据脏了或者优化器没调好。但本论文表明，架构本身的缺陷（如缺乏对异常值的抑制机制）是导致训练不稳定的主因。<strong>在架构中内置类似 Gate 这样的“缓冲阀”，可以显著降低炼丹（调参）的难度。</strong></li>
 </ul>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20251220%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-Gated%20Attention%20for%20Large%20Language%20Models&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2025%2F12%2F21%2Fzhihu-1986118885326471410%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/01/14/zhihu-1994823798160106789/" ><b>01</b> <span>Conditional Memory via Scalable Lookup</span></a>
+</li><li>
+  <a href="/2026/01/02/zhihu-1990398739504989110/" ><b>02</b> <span>mHC: Manifold-Constrained Hyper-Connections</span></a>
+</li><li>
+  <a href="/2026/01/05/zhihu-1991533513304982013/" ><b>03</b> <span>RECURSIVE LANGUAGE MODELS</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/21/zhihu-1986120309431089147/"><small>← 较新</small>20251218论文阅读-Memory in the Age of AI Agents: A Survey</a><a href="/2025/12/21/zhihu-1986116861553820489/"><small>较早 →</small>20251218论文阅读-QwenLong-L1.5: Post-Training Recipe for Long-Context Reasoning and Memory Management</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -285,6 +322,13 @@ class GatedAttention(nn.Module):
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

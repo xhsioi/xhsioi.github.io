@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="华为软件精英挑战赛——普朗克计划 2023华为软件精英挑战赛——普朗克计划 2023/3/26 https://competition.huaweicloud.com/codecraft2023 云智能机器人协同调度优化…">
   <title>华为软件精英挑战赛——普朗克计划 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/04/15/hua-wei-ruan-jian-jing-ying-tiao-zhan-sai-pu-lang-ke-ji-hua/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="华为软件精英挑战赛——普朗克计划 · xhsioi / notebook">
+  <meta property="og:description" content="华为软件精英挑战赛——普朗克计划 2023华为软件精英挑战赛——普朗克计划 2023/3/26 https://competition.huaweicloud.com/codecraft2023 云智能机器人协同调度优化…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/04/15/hua-wei-ruan-jian-jing-ying-tiao-zhan-sai-pu-lang-ke-ji-hua/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-signal" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/"># 软件开发</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF%E4%BF%A1%E6%81%AF"><span class="reading-toc-text">背景信息</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%A6%82%E6%8B%AC"><span class="reading-toc-text">概括</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">具体实现</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#pid%E6%8E%A7%E5%88%B6%E8%BD%AC%E5%90%91"><span class="reading-toc-text">PID控制转向</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%9B%AE%E6%A0%87%E9%80%89%E5%8F%96"><span class="reading-toc-text">目标选取</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#a%E8%B7%AF%E5%BE%84%E8%A7%84%E5%88%92"><span class="reading-toc-text">A*路径规划</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#douglas-peucker%E8%B7%AF%E5%BE%84%E7%AE%80%E5%8C%96"><span class="reading-toc-text">Douglas−PeuckerDouglas-PeuckerDouglas−Peucker路径简化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#dwa%E9%98%B2%E7%A2%B0%E6%92%9E"><span class="reading-toc-text">DWADWADWA防碰撞</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%88%9D%E8%B5%9B%E4%BB%A3%E7%A0%81%E9%93%BE%E6%8E%A5"><span class="reading-toc-text">初赛代码链接</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B5%9B%E4%BA%8B%E6%97%B6%E9%97%B4%E5%AE%89%E6%8E%92"><span class="reading-toc-text">赛事时间安排</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%A2%E9%98%9F%E5%90%88%E4%BD%9C%E6%83%85%E5%86%B5"><span class="reading-toc-text">团队合作情况</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%AF%8F%E6%97%A5%E4%BC%9A%E8%AE%AE"><span class="reading-toc-text">每日会议</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%88%86%E5%B7%A5%E5%90%88%E4%BD%9C"><span class="reading-toc-text">分工合作</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%AF%94%E8%B5%9B%E6%88%90%E6%9E%9C"><span class="reading-toc-text">比赛成果</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%AF%94%E8%B5%9B%E4%BD%93%E9%AA%8C%E4%B8%8E%E6%84%9F%E5%8F%97"><span class="reading-toc-text">比赛体验与感受</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E8%B5%9B%E9%A2%98"><span class="reading-toc-text">对于赛题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E5%9B%A2%E9%98%9F%E5%90%88%E4%BD%9C"><span class="reading-toc-text">对于团队合作</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%A4%8D%E8%B5%9B%E4%BB%A3%E7%A0%81%E9%93%BE%E6%8E%A5"><span class="reading-toc-text">复赛代码链接</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%A2%E9%98%9F%E5%90%88%E4%BD%9C%E6%83%85%E5%86%B5-2"><span class="reading-toc-text">团队合作情况</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%AF%8F%E6%97%A5%E7%AB%99%E7%AB%8B%E4%BC%9A%E8%AE%AE"><span class="reading-toc-text">每日站立会议</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%88%86%E5%B7%A5%E5%90%88%E4%BD%9C-2"><span class="reading-toc-text">分工合作</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%AF%94%E8%B5%9B%E6%88%90%E6%9E%9C-2"><span class="reading-toc-text">比赛成果</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%AF%94%E8%B5%9B%E4%BD%93%E9%AA%8C%E4%B8%8E%E6%84%9F%E5%8F%97-2"><span class="reading-toc-text">比赛体验与感受</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AF%B9%E4%BA%8E%E8%B5%9B%E9%A2%98-2"><span class="reading-toc-text">对于赛题</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8C%97%E4%BA%AC%E7%A0%94%E7%A9%B6%E6%89%80%E4%B8%80%E6%97%A5%E6%B8%B8"><span class="reading-toc-text">北京研究所一日游</span></a></li></ol></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="华为软件精英挑战赛普朗克计划">华为软件精英挑战赛——普朗克计划</h1>
 <p>2023华为软件精英挑战赛——普朗克计划</p>
@@ -110,7 +135,7 @@ h=|x_2-x_1|+|y_2-y_1|
 <li>
 <p>如果<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mi>p</mi><mi>e</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">open</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span></eq>列表为空，表示没有找到路径，算法结束。</p>
 <p>A*查找路效果如下：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/1.png?raw=true" alt="1.png"></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/1.png?raw=true" alt="1.png"></p>
 </li>
 </ol>
 <h3 id="douglas-peucker路径简化"><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>g</mi><mi>l</mi><mi>a</mi><mi>s</mi><mo>−</mo><mi>P</mi><mi>e</mi><mi>u</mi><mi>c</mi><mi>k</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Douglas-Peucker</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">e</span><span class="mord mathnormal">u</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span></eq>路径简化</h3>
@@ -139,9 +164,9 @@ dmax = max(|(P-A) × (B-A)| / |B-A|, |(P-B) × (A-B)| / |A-B|)
 <p>对于未优化的路径如下图:</p>
 </li>
 </ol>
-<p><img src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/2.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/2.png?raw=true" alt=""></p>
 <p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>g</mi><mi>l</mi><mi>a</mi><mi>s</mi><mo>−</mo><mi>P</mi><mi>e</mi><mi>u</mi><mi>c</mi><mi>k</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Douglas-Peucker</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">e</span><span class="mord mathnormal">u</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span></eq>算法优化后的路径如下：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/3.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/3.png?raw=true" alt=""></p>
 <h3 id="dwa防碰撞"><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>W</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">DWA</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal">A</span></span></span></span></eq>防碰撞</h3>
 <p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>W</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">DWA</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal">A</span></span></span></span></eq>算法（Dynamic Window Approach）是一种基于动态窗口的机器人路径规划算法，可以用于避免机器人与障碍物的碰撞。以下是<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>W</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">DWA</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal">A</span></span></span></span></eq>算法的一些基本步骤和公式：</p>
 <p>1.获取机器人当前状态</p>
@@ -373,7 +398,7 @@ y&#x27; = y + v \cdot \sin(\theta) \cdot \Delta t
 <li>对价值系数进行动态调整，根据地图变化给出不同的参数；</li>
 <li>对整体代码进行重构，优化代码结构；</li>
 </ul>
-<p><img src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/4.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/4.png?raw=true" alt=""></p>
 <h2 id="比赛成果">比赛成果</h2>
 <p>初赛练习赛 - rk15</p>
 <p>初赛正式赛 - rk7</p>
@@ -577,14 +602,22 @@ y&#x27; = y + v \cdot \sin(\theta) \cdot \Delta t
 <p>在复赛过程中，业务场景再次发生了变化，可以清楚地看到业务更加贴近实际：墙壁的阻碍，移动的其他机器人的阻碍，躲避算法的开发无疑是本次复赛的重点。说来惭愧，我从复赛就开始进行关于pid算法的研究，最终发现判题器设置的转速足够支撑转动方向的稳定。我们通过反复尝试，从pid三项参数、移动的分段处理等多个方面进行行走的优化，发现都不如在机器人完成某种操作后立刻停止，保持0线速度转动寻找方向的解决方案。最后，利用分段和新增墙壁来对残缺的避让算法进行补救，算是完成了这部分算法的最后优化。</p>
 <h3 id="北京研究所一日游">北京研究所一日游</h3>
 <p>爽啊，很爽啊~先贴个日程表：</p>
-<p><img src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/5.png?raw=true" alt=""></p>
+<p><img loading="lazy" src="https://github.com/xhsioi/blog-img/blob/xhsioi_blog/%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B/5.png?raw=true" alt=""></p>
 <p>整体而言，华为的食堂比大工好吃多了（废话），感觉下午茶茶点也不错。娱乐游戏很不错，就是很抽象。（感谢天神的积极答题，给我抢了个纪念品）晚宴确实顶，二十个菜恩造，神中神。明年再来！</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E5%8D%8E%E4%B8%BA%E8%BD%AF%E4%BB%B6%E7%B2%BE%E8%8B%B1%E6%8C%91%E6%88%98%E8%B5%9B%E2%80%94%E2%80%94%E6%99%AE%E6%9C%97%E5%85%8B%E8%AE%A1%E5%88%92&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F04%2F15%2Fhua-wei-ruan-jian-jing-ying-tiao-zhan-sai-pu-lang-ke-ji-hua%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2022/11/11/ge-lei-ke-chuang-bi-sai-hui-zong/" ><b>01</b> <span>各类科创比赛汇总</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/04/17/mei-ri-yi-ti-zheng-li-2023-3/"><small>← 较新</small>每日一题整理——2023.3</a><a href="/2023/04/15/ji-yu-websocket-he-opencv-de-shui-xia-ji-qi-ren-kong-zhi-xi-tong/"><small>较早 →</small>基于websocket和opencv的水下机器人控制系统</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -606,6 +639,13 @@ y&#x27; = y + v \cdot \sin(\theta) \cdot \Delta t
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

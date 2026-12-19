@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="前沿模型训练过程的各个阶段 前言 之所以想要阅读这篇论文，是因为之前对mid-train不是很了解，没有形成一个较为完整的体系，所以简单学习一下这个过渡阶段的训练是如何实现的。 预备知识 GNS理论 梯度噪声尺度是由 O…">
   <title>20251222论文阅读-Mid-Training of Large Language Models: A Survey · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2025/12/22/zhihu-1986532539326825883/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20251222论文阅读-Mid-Training of Large Language Models: A Survey · xhsioi / notebook">
+  <meta property="og:description" content="前沿模型训练过程的各个阶段 前言 之所以想要阅读这篇论文，是因为之前对mid-train不是很了解，没有形成一个较为完整的体系，所以简单学习一下这个过渡阶段的训练是如何实现的。 预备知识 GNS理论 梯度噪声尺度是由 O…">
+  <meta property="og:url" content="https://xhsioi.github.io/2025/12/22/zhihu-1986532539326825883/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-panther" aria-hidden="true">
@@ -41,14 +55,25 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-22">2025.12.22</time></div><h1>20251222论文阅读-Mid-Training of Large Language Models: A Survey</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 7 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E7%BB%BC%E8%BF%B0/"># 综述</a><a href="/tags/%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83/"># 中期训练</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#GNS%E7%90%86%E8%AE%BA"><span class="reading-toc-text">GNS理论</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E7%9A%84%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80"><span class="reading-toc-text">中期训练的理论基础</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="reading-toc-text">中期训练常用数据集</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E6%9E%84%E5%BB%BA%E7%89%B9%E7%82%B9"><span class="reading-toc-text">中期训练数据集的构建特点</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83%E9%80%82%E7%94%A8%E7%9A%84%E5%9C%BA%E6%99%AF"><span class="reading-toc-text">中期训练适用的场景</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#A-%E5%AD%A6%E4%B9%A0%E7%8E%87%E9%80%80%E7%81%AB%E4%B8%8E%E6%94%B6%E6%95%9B%E4%BC%98%E5%8C%96-Learning-Rate-Annealing"><span class="reading-toc-text">A. 学习率退火与收敛优化 (Learning Rate Annealing)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#B-%E8%83%BD%E5%8A%9B%E7%89%B9%E5%8C%96%E4%B8%8E%E8%A1%A5%E7%9F%AD%E6%9D%BF-Capability-Specialization"><span class="reading-toc-text">B. 能力特化与补短板 (Capability Specialization)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#C-%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E6%89%A9%E5%B1%95-Long-context-Extension"><span class="reading-toc-text">C. 长上下文扩展 (Long-context Extension)</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%AA%E6%9D%A5%E7%A0%94%E7%A9%B6%E6%96%B9%E5%90%91"><span class="reading-toc-text">未来研究方向</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">结论</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1986532539326825883">知乎专栏</a></p>
 </blockquote>
-<p><img src="/image/studio/630e30e760f8f1772b29a2e7.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/630e30e760f8f1772b29a2e7.jpg" alt=""></p>
 <p>前沿模型训练过程的各个阶段</p>
 <h2 id="前言">前言</h2>
 <p>之所以想要阅读这篇论文，是因为之前对<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=mid-train&amp;zhida_source=entity">mid-train</a>不是很了解，没有形成一个较为完整的体系，所以简单学习一下这个过渡阶段的训练是如何实现的。</p>
@@ -78,7 +103,7 @@
 <li><strong>合成语料</strong>：如 <a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=Cosmopedia&amp;zhida_source=entity">Cosmopedia</a>（合成教科书），用于补充稀缺领域的知识密度。</li>
 <li><strong>长文本语料</strong>：通过书籍、代码库提取天然的长依赖数据。</li>
 </ul>
-<p><img src="/image/studio/affff7f7112666e9a4b06f6b.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/affff7f7112666e9a4b06f6b.jpg" alt=""></p>
 <p>中期训练常见的数据集（网页数据、代码、数学推理、指令数据等）</p>
 <h3 id="中期训练数据集的构建特点">中期训练数据集的构建特点</h3>
 <ul>
@@ -158,14 +183,26 @@
 </ul>
 <h2 id="结论">结论</h2>
 <p>论文指出，中训不再是 LLM 开发中的一个“可选附件”，而是一个<strong>独立的、一致的训练范式</strong>。通过协同优化数据分布、学习率调度和上下文长度，中训能够在不显著增加总计算成本的前提下，极大地提升模型的专业能力和<a href="https://zhida.zhihu.com/search?content_id=268030952&amp;content_type=Article&amp;match_order=1&amp;q=%E9%B2%81%E6%A3%92%E6%80%A7&amp;zhida_source=entity">鲁棒性</a>。它是将基础模型（Foundation Model）转化为高性能应用模型的关键“炼金术”。</p>
-<p><img src="/image/studio/82d276f491a84929894a93ca.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/82d276f491a84929894a93ca.jpg" alt=""></p>
 <p>中期训练在各种模型中起到的作用</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20251222%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-Mid-Training%20of%20Large%20Language%20Models%3A%20A%20Survey&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2025%2F12%2F22%2Fzhihu-1986532539326825883%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2025/12/25/zhihu-1987560093085098086/" ><b>01</b> <span>A Large-Scale Automated Literature Analysis of Frontier LLMs</span></a>
+</li><li>
+  <a href="/2026/01/14/zhihu-1994823798160106789/" ><b>02</b> <span>Conditional Memory via Scalable Lookup</span></a>
+</li><li>
+  <a href="/2026/01/05/zhihu-1991533513304982013/" ><b>03</b> <span>RECURSIVE LANGUAGE MODELS</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/23/zhihu-1986849590062888885/"><small>← 较新</small>20251223论文阅读-Qwen-Image-Layered: Towards Inherent Editability via Layer Decomposition</a><a href="/2025/12/21/zhihu-1986120309431089147/"><small>较早 →</small>20251218论文阅读-Memory in the Age of AI Agents: A Survey</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -187,6 +224,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

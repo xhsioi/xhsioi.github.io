@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="标签：Agentic RL；Mid-training 项目地址：https://github.com/stepfun-ai/StepDeepResearch 整体架构 前言 这篇论文主要关注agent中的web搜索和长篇…">
   <title>20251229论文阅读-Step-DeepResearch Technical Report · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2025/12/29/zhihu-1989065495199106746/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20251229论文阅读-Step-DeepResearch Technical Report · xhsioi / notebook">
+  <meta property="og:description" content="标签：Agentic RL；Mid-training 项目地址：https://github.com/stepfun-ai/StepDeepResearch 整体架构 前言 这篇论文主要关注agent中的web搜索和长篇…">
+  <meta property="og:url" content="https://xhsioi.github.io/2025/12/29/zhihu-1989065495199106746/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-queen" aria-hidden="true">
@@ -41,16 +55,27 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-29">2025.12.29</time></div><h1>20251229论文阅读-Step-DeepResearch Technical Report</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 9 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/Agent/"># Agent</a><a href="/tags/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6/"># 深度研究</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E5%B7%A5%E4%BD%9C"><span class="reading-toc-text">相关工作</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%90%84%E7%B1%BBdeepresearch%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D"><span class="reading-toc-text">各类deepresearch框架介绍</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA%E6%96%B9%E6%B3%95"><span class="reading-toc-text">数据集构建方法</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%A7%84%E5%88%99%E4%B8%8E%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3"><span class="reading-toc-text">规则与任务分解</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B7%B1%E5%BA%A6%E6%90%9C%E7%B4%A2%E4%B8%8E%E4%BF%A1%E6%81%AF%E8%8E%B7%E5%8F%96"><span class="reading-toc-text">深度搜索与信息获取</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%8D%E6%80%9D%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81"><span class="reading-toc-text">反思、验证与交叉验证</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8A%A5%E5%91%8A%E7%94%9F%E6%88%90"><span class="reading-toc-text">报告生成</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="reading-toc-text">训练过程</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#Mid-Training"><span class="reading-toc-text">Mid-Training</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#SFT"><span class="reading-toc-text">SFT</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#RL"><span class="reading-toc-text">RL</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9E%B6%E6%9E%84%E5%AE%9E%E7%8E%B0%E4%B8%AD%E7%9A%84%E7%BB%86%E8%8A%82"><span class="reading-toc-text">架构实现中的细节</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA"><span class="reading-toc-text">数据集构建</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">评估结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86"><span class="reading-toc-text">评估标准</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86%E7%9A%84%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86"><span class="reading-toc-text">评估标准的评估标准</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C-2"><span class="reading-toc-text">评估结果</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1989065495199106746">知乎专栏</a></p>
 </blockquote>
 <p>标签：Agentic RL；<a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Mid-training&amp;zhida_source=entity">Mid-training</a></p>
 <p>项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/stepfun-ai/StepDeepResearch">https://github.com/stepfun-ai/StepDeepResearch</a></p>
-<p><img src="/image/studio/f240fe1e005e27a2ed6e76be.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/f240fe1e005e27a2ed6e76be.jpg" alt=""></p>
 <p>整体架构</p>
 <h2 id="前言">前言</h2>
 <p>这篇论文主要关注agent中的web搜索和长篇报告的撰写，其核心的“原子能力拆解”和“强化学习训练范式”感觉可以迁移到我的文档理解agent中。研究这一篇论文也是想看一下agentic rl的发展现状。这里的原子能力提升，我觉得很像之前AgentEvolver那一篇提到的各个阶段使用小模型进行专业领域任务。</p>
@@ -161,7 +186,7 @@
 <li><strong>32K 阶段</strong>：涵盖 150B Token，重点是内化原子能力。如图显示，随着 Token 量增加，模型在 FRAMES 等复杂任务上的表现呈线性增长。</li>
 <li><strong>128K 阶段</strong>：引入显式工具调用，在长上下文中强化规划与检索能力。</li>
 </ul>
-<p><img src="/image/studio/cfcbc2dba09bc7a614bb4b91.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/cfcbc2dba09bc7a614bb4b91.jpg" alt=""></p>
 <h3 id="SFT">SFT</h3>
 <p>使用前述合成的原子能力数据进行全量微调，使模型熟练掌握 ReAct 格式。</p>
 <h3 id="RL">RL</h3>
@@ -195,7 +220,7 @@
 </ul>
 <h2 id="数据集构建">数据集构建</h2>
 <p>领域：法律、计算机与信息技术、教育、金融与商业、科学与工程、社会生活、文学与艺术、医疗保健和政治。</p>
-<p><img src="/image/studio/6eee2ea3b3fba2dbfc63dcc3.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/6eee2ea3b3fba2dbfc63dcc3.jpg" alt=""></p>
 <h2 id="评估结果">评估结果</h2>
 <h3 id="评估标准">评估标准</h3>
 <p>采用多维度指标：信息完整性（Completeness）、内容深度（Depth）、需求契合度（Fitness）及可读性（<a href="https://zhida.zhihu.com/search?content_id=268343131&amp;content_type=Article&amp;match_order=1&amp;q=Readability&amp;zhida_source=entity">Readability</a>）。</p>
@@ -242,7 +267,7 @@
 <li><strong>ResearchRubrics</strong>：Step-DeepResearch 得分为 <strong>61.42</strong>，在性价比曲线上处于绝对领先地位。</li>
 <li><strong>细粒度对比</strong>：在与 OpenAI DeepResearch 和 Gemini DeepResearch 的对比中，Step-DeepResearch 在可读性和需求契合度上表现优异，虽然在极高难度的专业推理深度上受限于参数量略逊于顶级闭源模型，但整体 Elo 分数极高。</li>
 </ul>
-<p><img src="/image/studio/434fdbe6ce8ce4f53ea800d9.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/434fdbe6ce8ce4f53ea800d9.jpg" alt=""></p>
 <h2 id="看法">看法</h2>
 <ul>
 <li>有时间找一篇deepresearch的综述进行详细理解，对整个deepresearch的框架有一定的了解。</li>
@@ -250,11 +275,23 @@
 <li>写论文的时候发现通过了内测审核，这周测试一下，整理出来分析结果。</li>
 </ul>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20251229%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-Step-DeepResearch%20Technical%20Report&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2025%2F12%2F29%2Fzhihu-1989065495199106746%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/04/05/zhihu-2024129069713822067/" ><b>01</b> <span>SKILL0: In-Context Agentic Reinforcement Learning for Skill Internalization</span></a>
+</li><li>
+  <a href="/2025/12/30/zhihu-1989373584032945972/" ><b>02</b> <span>TableMind：让智能体读表</span></a>
+</li><li>
+  <a href="/2025/12/26/zhihu-1987921859023509264/" ><b>03</b> <span>MemEvolve: Meta-Evolution of Agent Memory Systems</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/30/zhihu-1989373584032945972/"><small>← 较新</small>20251230论文阅读-TableMind: An Autonomous Programmatic Agent for Tool-Augmented Table Reasoning</a><a href="/2025/12/26/zhihu-1987921859023509264/"><small>较早 →</small>20251226论文阅读-MemEvolve: Meta-Evolution of Agent Memory Systems</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -276,6 +313,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

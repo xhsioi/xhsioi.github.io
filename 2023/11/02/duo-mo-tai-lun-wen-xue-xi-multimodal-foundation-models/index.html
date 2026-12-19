@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="多模态论文学习——Multimodal Foundation Models（一） 第一遍阅读 Abstract 本文关注于多模态基础模型的发展，根据领域发展是否成熟分成两类分别进行探讨： 成熟：通过学习vision ba…">
   <title>多模态论文学习——Multimodal Foundation Models（一） · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/02/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="多模态论文学习——Multimodal Foundation Models（一） · xhsioi / notebook">
+  <meta property="og:description" content="多模态论文学习——Multimodal Foundation Models（一） 第一遍阅读 Abstract 本文关注于多模态基础模型的发展，根据领域发展是否成熟分成两类分别进行探讨： 成熟：通过学习vision ba…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/02/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-signal" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/"># 多模态</a><a href="/tags/%E7%BB%BC%E8%BF%B0/"># 综述</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#abstract"><span class="reading-toc-text">Abstract</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%80%9D%E6%83%B3%E9%93%BEchain-of-thoughts"><span class="reading-toc-text">思想链（chain-of-thoughts)</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#vlp%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">VLP模型</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#introduction"><span class="reading-toc-text">Introduction</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%9A%E6%A8%A1%E6%80%81%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D"><span class="reading-toc-text">多模态基础模型介绍</span></a></li></ol></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="多模态论文学习multimodal-foundation-models一">多模态论文学习——Multimodal Foundation Models（一）</h1>
 <p>第一遍阅读</p>
@@ -55,7 +80,7 @@
 </ul>
 <h1 id="conclusions-and-research-trends">Conclusions and Research Trends</h1>
 <p>这里对上述的五个方向进行了总结，首先是经过较多预训练，利用零样本或者小样本从而实现转移到许多相同问题的真实模型。这里的较多预训练对应了之前提到的学习vixion backbones以及实现text-to-img。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041255680.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041255680.png" alt=""></p>
 <p>这里的研究趋势我们不谈，在每个方面的研究方向介绍结束之后进行详细的调查。</p>
 <p>第二遍阅读</p>
 <h2 id="相关知识">相关知识</h2>
@@ -64,16 +89,16 @@
 <p>论文地址：<a href="https://arxiv.org/abs/2005.14165">https://arxiv.org/abs/2005.14165</a></p>
 <p>提出的背景：三种不同的prompt方法（Zero-shot、One-shot、Few-shot），对于部分需要推理的问题大模型不能够work，于是提出了chain-of-toughts。</p>
 <p>CoT 提示过程是一种最近开发的提示方法，它鼓励大语言模型解释其推理过程。思维链的主要思想是通过向大语言模型展示一些少量的 exapmles，在样例中解释推理过程，大语言模型在回答提示时也会显示推理过程。这种推理的解释往往会引导出更准确的结果。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041319016.webp" alt=""></p>
-<p><img src="https://pic1.zhimg.com/80/v2-fb5a82b4689c8cfa03379636a07f7798_1440w.webp" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041319016.webp" alt=""></p>
+<p><img loading="lazy" src="https://pic1.zhimg.com/80/v2-fb5a82b4689c8cfa03379636a07f7798_1440w.webp" alt=""></p>
 <p>当然，上述方法依旧需要标注数据作为例子，针对零成本作者给出了Zero-shot-CoT，在问题的结尾添加think step by step的prompt可以让大模型逐步分析，实现自我增强的效果。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041334763.webp" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041334763.webp" alt=""></p>
 <p>后续提出了改进的方法，即多路径step by step最后进行vote、对问题分解形成多个step by step状态。目前，思维链的应用在一些有限的领域，如学问题，五个常识推理基准（CommonsenseQA，StrategyQA，Date Understanding 和 Sports Understanding 以及 SayCan），对于其他类型的任务，如机器翻译，性能提升还有待评估。</p>
 <p>后期也提出了Tree of Thoughts以及GoT等技术。</p>
 <h3 id="vlp模型">VLP模型</h3>
 <h2 id="introduction">Introduction</h2>
 <p>首先介绍了过去十年人工智能在模型开发领域富有成效的历程：第一类类模型针对特定的任务，第二类模型通过大量的预训练，提高了语言理解和相关生成任务的性能；第三类模型通过将各种语言理解和生成任务统一到同一个模型中，从而生成新兴的能力，如上下文学习以及思想链。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041349088.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041349088.png" alt=""></p>
 <p>在本文我们将多模态基础模型的范围限制在视觉和视觉语言领域，包括以下三方面内容：</p>
 <ul>
 <li>图像理解模型：自监督学习、segment anything；</li>
@@ -106,14 +131,26 @@
 </li>
 </ul>
 <p>整个文章的脉络图如下所示：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041455171.png" alt="image-20231104145530714"></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311041455171.png" alt="image-20231104145530714"></p>
 <p>本文之后将从第三章开始进行分析，着重分析上述加粗部分。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E5%A4%9A%E6%A8%A1%E6%80%81%E8%AE%BA%E6%96%87%E5%AD%A6%E4%B9%A0%E2%80%94%E2%80%94Multimodal%20Foundation%20Models%EF%BC%88%E4%B8%80%EF%BC%89&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F02%2Fduo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/11/06/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er/" ><b>01</b> <span>多模态论文学习——Multimodal Foundation Models（二）</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>02</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>03</b> <span>InstructBLIP论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/06/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er/"><small>← 较新</small>多模态论文学习——Multimodal Foundation Models（二）</a><a href="/2023/11/01/mei-ri-yi-ti-zheng-li-2023-10/"><small>较早 →</small>每日一题整理——2023.10</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -135,6 +172,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

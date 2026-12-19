@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="标签：模型内部记忆； 项目地址：https://github.com/deepseek-ai/Engram 预备知识 𝑁-gram方法 N-gram 是一种基于马尔可夫假设的概率语言模型。其核心思想是：预测下一个词的概…">
   <title>20260114论文阅读-Conditional Memory via Scalable Lookup · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2026/01/14/zhihu-1994823798160106789/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20260114论文阅读-Conditional Memory via Scalable Lookup · xhsioi / notebook">
+  <meta property="og:description" content="标签：模型内部记忆； 项目地址：https://github.com/deepseek-ai/Engram 预备知识 𝑁-gram方法 N-gram 是一种基于马尔可夫假设的概率语言模型。其核心思想是：预测下一个词的概…">
+  <meta property="og:url" content="https://xhsioi.github.io/2026/01/14/zhihu-1994823798160106789/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -41,9 +55,20 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-01-14">2026.01.14</time></div><h1>20260114论文阅读-Conditional Memory via Scalable Lookup</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 17 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/"># 模型架构</a><a href="/tags/%E8%AE%B0%E5%BF%86/"># 记忆</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">预备知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%F0%9D%91%81-gram%E6%96%B9%E6%B3%95"><span class="reading-toc-text">𝑁-gram方法</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%97%A8%E6%8E%A7%E5%8F%AF%E8%A7%86%E5%8C%96"><span class="reading-toc-text">门控可视化</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#CKA%EF%BC%88%E4%B8%AD%E5%BF%83%E6%A0%B8%E5%88%86%E6%9E%90%EF%BC%89"><span class="reading-toc-text">CKA（中心核分析）</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#Engram%E6%9E%B6%E6%9E%84"><span class="reading-toc-text">Engram架构</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%88%86%E8%AF%8D%E5%99%A8%E5%8E%8B%E7%BC%A9"><span class="reading-toc-text">分词器压缩</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A4%9A%E5%A4%B4%E5%93%88%E5%B8%8C"><span class="reading-toc-text">多头哈希</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%9F%BA%E4%BA%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E7%9A%84%E9%97%A8%E6%8E%A7%E6%9C%BA%E5%88%B6%E5%AE%9E%E7%8E%B0"><span class="reading-toc-text">基于上下文的门控机制实现</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%8E%E5%A4%9A%E5%88%86%E6%94%AF%E6%9E%B6%E6%9E%84%E7%9A%84%E9%9B%86%E6%88%90"><span class="reading-toc-text">与多分支架构的集成</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%86%85%E5%AD%98%E8%A7%A3%E8%80%A6"><span class="reading-toc-text">计算与内存解耦</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C%E5%88%86%E6%9E%90"><span class="reading-toc-text">实验结果分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#scaling%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">scaling实验</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">长上下文实验</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#Engram%E7%9A%84%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7%E5%88%86%E6%9E%90"><span class="reading-toc-text">Engram的可解释性分析</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%A2%9E%E5%8A%A0%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%B7%B1%E5%BA%A6"><span class="reading-toc-text">增加模型的深度</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%BB%93%E6%9E%84%E6%80%A7%E6%B6%88%E8%9E%8D%E5%92%8C%E5%B1%82%E6%95%8F%E6%84%9F%E6%80%A7"><span class="reading-toc-text">结构性消融和层敏感性</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%8F%E6%84%9F%E6%80%A7%E5%88%86%E6%9E%90"><span class="reading-toc-text">敏感性分析</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">结论</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95"><span class="reading-toc-text">看法</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1994823798160106789">知乎专栏</a></p>
@@ -91,7 +116,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></eq>：<a href="https://zhida.zhihu.com/search?content_id=269016710&amp;content_type=Article&amp;match_order=1&amp;q=Sigmoid+%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0&amp;zhida_source=entity">Sigmoid 激活函数</a>，将输出压缩到 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></eq>。</li>
 </ul>
 <p>对于每一个输入 token，模型实际上会计算出 <strong>8 个不同的门控标量</strong>（因为有多个层和多个分支）。在可视化过程中，作者并非展示所有值，而是<strong>筛选出与语义模式匹配最相关的分支</strong>进行展示，以确保热力图的可解释性。</p>
-<p><img src="/image/studio/3b26dda46e55d5f64947fe46.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/3b26dda46e55d5f64947fe46.jpg" alt=""></p>
 <p>作者将选定的 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 值映射到输入文本的 Token 上,红色越深表示 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> 越接近 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>，意味着 Engram 模块识别出了一个强烈的静态模式，并大量使用了记忆中的信息。当输入到 “Alexander the Great” 的最后一个 token “Great” 时，热力图显示深红色。这说明模型识别出了这个 3-gram 后缀，并成功从 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq>-gram 表中检索到了该实体的表示。</p>
 <h3 id="CKA（中心核分析）"><strong>CKA（中心核分析）</strong></h3>
 <ol>
@@ -124,7 +149,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>提出了“条件记忆”：</strong> 研究者在混合专家模型（MoE）代表的“条件计算”之外，开创性地引入了条件记忆作为大语言模型扩展的新轴线。这一维度通过原生支持 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></eq> 复杂度的知识查找，弥补了 Transformer 架构在处理静态知识时必须依赖深度网络模拟检索的低效性。</li>
 <li><strong>设计并实现了 Engram 模块：</strong> 该模块通过现代化经典的 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq>-gram 方法，结合分词器压缩、多头哈希检索和上下文感知门控机制，构建了一个高效的外部存储组件。它能够以极低的计算开销存储大规模参数，并在训练和推理过程中实现计算与存储的解耦。</li>
 </ul>
-<p><img src="/image/studio/ea80636980149082aab746e5.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/ea80636980149082aab746e5.jpg" alt=""></p>
 <p>该模块通过检索静态𝑁gram 记忆并将其通过上下文感知门控与动态隐藏状态融合来增强骨干网络。该模块仅应用于特定层，以实现记忆与计算的解耦，同时保留标准的输入嵌入和解嵌入模块。</p>
 <ul>
 <li><strong>揭示了稀疏性分配（Sparsity Allocation）的 U 型规律：</strong> 论文系统地研究了在固定总参数和计算量预算下，如何平衡神经计算（MoE）与静态存储（Engram）。实验发现两者之间存在 U 型性能曲线，证明了混合分配比纯粹增加专家数量更为优越，并为此提供了可预测的扩展法则。</li>
@@ -132,7 +157,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>开发了基础设施感知的效率优化方案：</strong> 研究者针对硬件特性进行了协同设计，利用 Engram 的确定性检索特性，在推理阶段实现了从主机内存（Host Memory）到 GPU 的异步预取和重叠通信。这使得模型可以利用价格低廉的 DRAM 甚至 SSD 来扩展参数规模，而不会导致显着的推理延迟。</li>
 </ul>
 <h2 id="Engram架构">Engram架构</h2>
-<p><img src="/image/studio/e796eccbb50903d3a827bb25.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/e796eccbb50903d3a827bb25.jpg" alt=""></p>
 <p>Engram 的系统实现。 (a) 训练阶段：大规模嵌入表跨多个 GPU 分片。采用全对全通信原语来检索设备间的活跃嵌入行。 (b) 推理阶段：Engram 表转移到主机内存。通过利用确定性检索逻辑，主机异步预取和传输嵌入，重叠通信与设备上先前 Transformer 块的计算。</p>
 <h3 id="分词器压缩">分词器压缩</h3>
 <p>为了提高静态存储的语义密度，研究者指出直接使用原始词表会导致严重的稀疏性和数据碎片化。</p>
@@ -191,7 +216,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>：纯 MoE 模型（所有稀疏预算都给专家）。</li>
 <li><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho \lt  1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>：减少专家的数量，将腾出的参数空间分配给 Engram 嵌入。</li>
 </ul>
-<p><img src="/image/studio/ddd23f0c9e47abba1e735bde.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/ddd23f0c9e47abba1e735bde.jpg" alt=""></p>
 <p>左：验证损失随分配率𝜌的变化。显示了两种计算预算。两种机制都呈现 U 形，混合分配超过纯 MoE。右：无限内存机制中的缩放行为。验证损失与嵌入数量呈对数线性趋势。</p>
 <p>可以看到，当 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≈</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\rho \approx 0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.8</span></span></span></span></eq> 时（即约 20% 的稀疏预算给 Engram，80% 给 MoE），模型性能达到最优。 这证明了“条件计算”和“条件记忆”是互补的。纯粹堆叠专家会边际效应递减，而引入 Engram 可以打破这种瓶颈。</p>
 <p>右图的实验是 保持模型主干大小和计算量不变，仅指数级增加 Engram 嵌入表的槽位数量（从 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">10^6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></eq> 增加到 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">10^8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span></span></span></span></span></span></span></span></eq>）。随着存储容量的增加，验证集损失呈现 对数线性的下降趋势。在当前的实验范围内，损失函数尚未表现出饱和，说明通过增加低成本的存储（如 DRAM）来提升 LLM 性能是一条极具潜力的路径。</p>
@@ -204,7 +229,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>训练细节：</strong> 采用 YaRN 算法将上下文窗口扩展至 <strong>32,768</strong> 个 token，并使用 30B 高质量长文本数据进行微调。</li>
 </ul>
 <p>实验结果如下所示：</p>
-<p><img src="/image/studio/81e2a8ddaf3d6c594679ba2b.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/81e2a8ddaf3d6c594679ba2b.jpg" alt=""></p>
 <p>(1) 仅使用 82%的预训练 FLOPs（41k vs. 50k），Engram-27B 匹配了基线的 LongPPL性能，同时在 RULER上实现了显著更高的准确率；(2) 在等预训练损失（46k）和等预训练 FLOPs（50k）设置下，Engram-27B 在所有指标上都大幅优于基线。粗体表示最佳，下划线表示第二。</p>
 <h2 id="Engram的可解释性分析">Engram的可解释性分析</h2>
 <p>这一部分探讨了 Engram 模块在机械论解释、架构敏感性及实际工程效率方面的表现。</p>
@@ -214,21 +239,21 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>表示加速：</strong> 实验发现，Engram 模块所在层（如第 2 层）的隐藏状态与基准 MoE 模型更深层（如第 10 层）的隐藏状态表现出极高的相似度。</li>
 <li><strong>结论：</strong> 这表明 Engram 通过显式查找预先处理了局部模式，使得底层网络能够直接生成高阶的语义特征。从效果上看，Engram 相当于为模型提供了<strong>额外的等效深度</strong>，使其每一层计算都比普通 Transformer 更具效率。</li>
 </ul>
-<p><img src="/image/studio/bf879e674c2c2457cf5584a3.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/bf879e674c2c2457cf5584a3.jpg" alt=""></p>
 <h3 id="结构性消融和层敏感性">结构性消融和层敏感性</h3>
 <p>通过对 Engram 放置位置和组件的消融研究，论文得出以下结论：</p>
 <ul>
 <li><strong>早介入优于晚介入：</strong> 实验对比了将 Engram 置于浅层、中层和深层的效果。结果显示，将 Engram 放在早期层次表现最佳。这是因为早期层负责基础模式的重建，Engram 的介入能最有效地将主干网络从这些繁琐任务中解放出来。</li>
 <li><strong>组件必要性：</strong> 消融实验证实，如果没有<strong>上下文感知门控</strong>，模型性能会大幅下降，因为无法过滤哈希冲突带来的噪声；而移除卷积层则会削弱模型处理局部位置变动的灵活性。</li>
 </ul>
-<p><img src="/image/studio/86bde3c85373a44e4583be0a.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/86bde3c85373a44e4583be0a.jpg" alt=""></p>
 <h3 id="敏感性分析">敏感性分析</h3>
 <ul>
 <li><strong>N-gram 阶数：</strong> 实验发现，包含较高阶的 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq>-gram（如 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N \geq 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></eq>）对捕捉长难词和固定短语至关重要。</li>
 <li><strong>哈希头数量 ：</strong> 增加哈希头的数量能显著降低冲突率。虽然单头哈希已有提升，但多头设计展现了更好的<a href="https://zhida.zhihu.com/search?content_id=269016710&amp;content_type=Article&amp;match_order=1&amp;q=%E9%B2%81%E6%A3%92%E6%80%A7&amp;zhida_source=entity">鲁棒性</a>。</li>
 <li><strong>表容量：</strong> 实验证实，即使在固定 FLOPs 的情况下，不断扩大哈希表的槽位数量，模型性能依然遵循对数线性增长，没有表现出明显的饱和。</li>
 </ul>
-<p><img src="/image/studio/f105e809c196dc8df2828bb1.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/f105e809c196dc8df2828bb1.jpg" alt=""></p>
 <p>(1) 层级敏感性（深蓝色曲线）：调整单个 Engram 模块的插入深度确认早期注入（第 2 层）最优化，而深层注入的效能会下降。(2) 组件消融（右侧标记）：从参考配置中移除子模块展示了多分支集成、分词器压缩和上下文感知门控的重要性。</p>
 <h2 id="结论">结论</h2>
 <p>提出了一种名为 <strong>Engram</strong> 的新型神经网络模块。该研究认为，现有的稀疏模型（如 MoE）主要侧重于“条件计算”，而忽略了“条件记忆”。Engram 引入了条件记忆作为模型扩展的新轴线，通过将经典的 <strong><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq>-gram 查找</strong>与现代 Transformer 架构结合，实现了计算与存储的解耦。</p>
@@ -236,11 +261,23 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="看法">看法</h2>
 <p>DeepSeek 这篇关于 Engram 的论文确实触及了当前大模型架构的一个核心痛点：参数效率的极度低下。此外就是目前 LLM 的最大限制不是算力，而是 HBM（显存）带宽和容量。英伟达 GPU 的 HBM 极其昂贵且容量有限，这导致我们无法无限增加模型参数，论文中通过利用PCIe 异步预取进行数据处理，或许未来可以让大模型外挂着 1TB 的“知识记忆层”（存在内存或固态硬盘）进行推理。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20260114%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-Conditional%20Memory%20via%20Scalable%20Lookup&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2026%2F01%2F14%2Fzhihu-1994823798160106789%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/01/02/zhihu-1990398739504989110/" ><b>01</b> <span>mHC: Manifold-Constrained Hyper-Connections</span></a>
+</li><li>
+  <a href="/2025/12/21/zhihu-1986118885326471410/" ><b>02</b> <span>Gated Attention for Large Language Models</span></a>
+</li><li>
+  <a href="/2026/01/05/zhihu-1991533513304982013/" ><b>03</b> <span>RECURSIVE LANGUAGE MODELS</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2026/02/28/zhihu-2011073739752769408/"><small>← 较新</small>202601-02：记录与自省</a><a href="/2026/01/13/zhihu-1994444951451374764/"><small>较早 →</small>20260113论文阅读-Qwen3-VL-Embedding and Qwen3-VL-Reranker</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -262,6 +299,13 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

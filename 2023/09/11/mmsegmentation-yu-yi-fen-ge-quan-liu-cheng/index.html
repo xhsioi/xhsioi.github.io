@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="MMSegmentation语义分割全流程 环境安装 在这一部分，我首先安装配置了MMSegmentation，利用colab平台进行搭建，基本的信息如下： 这里使用的GPU为colab给出的基础款，即Tesla T4。…">
   <title>MMSegmentation语义分割全流程 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/09/11/mmsegmentation-yu-yi-fen-ge-quan-liu-cheng/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="MMSegmentation语义分割全流程 · xhsioi / notebook">
+  <meta property="og:description" content="MMSegmentation语义分割全流程 环境安装 在这一部分，我首先安装配置了MMSegmentation，利用colab平台进行搭建，基本的信息如下： 这里使用的GPU为colab给出的基础款，即Tesla T4。…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/09/11/mmsegmentation-yu-yi-fen-ge-quan-liu-cheng/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-queen" aria-hidden="true">
@@ -44,14 +58,25 @@
     <div class="chips"><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2/"># 语义分割</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85"><span class="reading-toc-text">环境安装</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#openmmlab%E7%AE%80%E8%BF%B0"><span class="reading-toc-text">OpenMMLab简述</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8D%95%E5%BC%A0%E5%9B%BE%E5%83%8F%E9%A2%84%E8%AE%AD%E7%BB%83%E5%A4%84%E7%90%86segformer%E7%AE%97%E6%B3%95"><span class="reading-toc-text">单张图像预训练处理（Segformer算法）</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E6%A8%A1%E5%9E%8B%E9%A2%84%E6%B5%8B"><span class="reading-toc-text">预训练语义分割模型预测</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9E%84%E5%BB%BA%E5%88%86%E5%89%B2%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="reading-toc-text">构建分割数据集</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">可视化数据结果</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E7%AE%97%E6%B3%95%E4%BB%8B%E7%BB%8D"><span class="reading-toc-text">语义分割算法介绍</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#unet"><span class="reading-toc-text">UNet</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#deeplabv3"><span class="reading-toc-text">DeepLabV3+</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#pspnet"><span class="reading-toc-text">PSPNet</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">训练语义分割模型</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96%E8%AE%AD%E7%BB%83%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">可视化训练结果</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B5%8B%E8%AF%95%E9%9B%86%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0"><span class="reading-toc-text">测试集性能评估</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AE%AD%E7%BB%83%E5%BE%97%E5%88%B0%E7%9A%84%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E9%A2%84%E6%B5%8B"><span class="reading-toc-text">训练得到的模型进行预测</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E7%94%A8%E8%AE%AD%E7%BB%83%E7%9A%84%E6%A8%A1%E5%9E%8B%E9%A2%84%E6%B5%8B%E8%A7%86%E9%A2%91"><span class="reading-toc-text">用训练的模型预测视频</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E9%83%A8%E7%BD%B2"><span class="reading-toc-text">语义分割部署</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%AC%E5%9C%B0onnxruntime%E9%83%A8%E7%BD%B2"><span class="reading-toc-text">本地ONNXRuntime部署</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%AC%E5%9C%B0mmdeploy_runtime%E9%83%A8%E7%BD%B2"><span class="reading-toc-text">本地MMDeploy_Runtime部署</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="mmsegmentation语义分割全流程">MMSegmentation语义分割全流程</h1>
 <h3 id="环境安装">环境安装</h3>
 <p>在这一部分，我首先安装配置了MMSegmentation，利用colab平台进行搭建，基本的信息如下：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102210670.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102210670.png" alt=""></p>
 <p>这里使用的GPU为colab给出的基础款，即Tesla T4。</p>
 <p>在之后的过程中，我在设置Matplotlib中文字体时出现了问题，即无法正常显示中文的情况：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102213884.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102213884.png" alt=""></p>
 <p>搜索得知，colab的虚拟机ubuntu的操作系统没有支持中文的字体，matplotlib配置文件没有支持中文的字体。在matplotlib文件夹中添加tff文件后重新导入依旧存在这个问题，因此直接在代码中引用：</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> matplotlib<span class="token punctuation">.</span>pyplot <span class="token keyword">as</span> plt
 <span class="token keyword">import</span> matplotlib <span class="token keyword">as</span> mpl
@@ -63,16 +88,16 @@ plt<span class="token punctuation">.</span>title<span class="token punctuation">
 plt<span class="token punctuation">.</span>xlabel<span class="token punctuation">(</span><span class="token string">'X轴'</span><span class="token punctuation">,</span> fontsize<span class="token operator">=</span><span class="token number">15</span><span class="token punctuation">,</span>  fontproperties<span class="token operator">=</span>zhfont<span class="token punctuation">)</span>
 plt<span class="token punctuation">.</span>ylabel<span class="token punctuation">(</span><span class="token string">'Y轴'</span><span class="token punctuation">,</span> fontsize<span class="token operator">=</span><span class="token number">15</span><span class="token punctuation">,</span> fontproperties<span class="token operator">=</span>zhfont<span class="token punctuation">)</span>
 plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102217264.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309102217264.png" alt=""></p>
 <h3 id="openmmlab简述">OpenMMLab简述</h3>
 <p>OpenMMLab作为一个有广泛影响力的人工智能计算机视觉开原算法体系，涉及到图像识别分类、目标检测等多个领域，可以用于开发各种项目，是各类论文的集大成之作。常见算法库有目标检测算法库（MMDetection、MMYOLO）、文字检测识别算法库（MMOCR）、3D目标检测算法库、旋转目标检测算法库（MMRote）、图像分割算法库（MMSegmentation）、图像分类+预训练+多模态算法库（MMPretrain）、高精度姿态估计算法RTMPose等等。之前对视觉问答相关论文进行复现时，出现了baseline准确度较低的情况，我想可以基于MMPretrain对源代码进行修改，提升反事实样本数据的生成效果。</p>
 <p>MMYOLO：轻松获得不同版本YOLO在同一个数据集上的跑分；</p>
 <p>MMOCR：文本检测、文本识别和关键信息提取；</p>
 <h3 id="单张图像预训练处理segformer算法">单张图像预训练处理（Segformer算法）</h3>
 <p>首先发现之前的环境没有搭载在google drive上，因此今天重新配了一遍。首先是利用Segformer算法实现在Cityscpaes数据集上的预训练，效果如下图：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309121928862.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309121928862.png" alt=""></p>
 <p>这里由于是第一次接触Segformer算法，因此进行了较为深入的了解。SegFormer由两部分组成，即一个拥有多头注意力的Transformer encoder，以及一个由多层感知机构成的decoder。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309121943297.webp" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309121943297.webp" alt=""></p>
 <p>从图中可以看到，encoder是由连续的多个transformer构成，每个transformer模块中都部署了多头注意力模块、归一层和混合前馈神经网络层。</p>
 <ul>
 <li>分层特征表示：生成一系列不同分辨率大小的特征，即将N x N x 3的patch，转化为1 x 1 x c的向量，使用Patch merging的方法。</li>
@@ -82,22 +107,22 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 <p>然后是轻量的decoder，之所以能够构建如此简单的解码器，就是在之前的分层transformer结构接收域更加广泛。论文链接：<a href="https://arxiv.org/abs/2105.15203">https://arxiv.org/abs/2105.15203</a> 后续再对文章进行精读和复现，感觉其中的缩放因子的加入过于唐突，应该进一步了解一下。</p>
 <h3 id="预训练语义分割模型预测">预训练语义分割模型预测</h3>
 <p>由于这一部分使用的算法和上述单张图像相同，因此不再赘述。需要注意的是API效果更好，训练更快。下面是我对我拍摄的一组视频进行训练。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309141948137.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309141948137.png" alt=""></p>
 <p>显示的结果不是很好，如下图所示。这里推测是因为出现物体较多，以及光源的问题。在我拍摄的视频中光线的分布并不均匀，相较于教程给出的视频噪音过多，恰好从侧面指出了预训练模型的问题，待与之后的模型进行对比后再进行深入研究。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151914649.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151914649.png" alt=""></p>
 <h3 id="构建分割数据集">构建分割数据集</h3>
 <p>这里不再赘述，整体数据分为训练集和验证集，分文件存储图片和标注。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151927310.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151927310.png" alt=""></p>
 <h3 id="可视化数据结果">可视化数据结果</h3>
 <p>这里主要讲如何绘图和着色，以及批量可视化结果，不再赘述。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151935290.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309151935290.png" alt=""></p>
 <h3 id="语义分割算法介绍">语义分割算法介绍</h3>
 <p>这一部分对七种网络的配置文件进行了介绍，主要讲的是相关配置文件的安装，这里深入地学习一下各种算法实现的机理。</p>
 <h4 id="unet">UNet</h4>
 <p>论文链接：<a href="https://paperswithcode.com/method/u-net">https://paperswithcode.com/method/u-net</a></p>
 <p>提出背景：对于医学图像的处理中，需要对每一个像素进行标注，但是无法获得数钱个训练图像，因此基于FCN进行了数据增强操作，提出了一种U型的网络结构可以同时获取上下文的信息。</p>
 <p>组成：下采样（特征提取）、上采样和跳跃连接。其中红色箭头代表最大池化操作，蓝色箭头代表卷积操作。在上采样中保存了大量的通道，保证更高的分辨率。此外还使用了 Overlap-tile策略补全输入图像上下信息。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152041636.webp" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152041636.webp" alt=""></p>
 <h4 id="deeplabv3">DeepLabV3+</h4>
 <p>论文链接：<a href="https://arxiv.org/pdf/1802.02611.pdf">https://arxiv.org/pdf/1802.02611.pdf</a></p>
 <p>结构：十分明显的Decoder和Encoder结构</p>
@@ -111,7 +136,7 @@ ASPP模块接受backbone的第一部分输出作为输入，使用了四种不�
 然后，对来自ASPP的feature maps进行插值上采样，得到与低级featuremaps尺寸相同的feature maps；<br>
 接着，将通道降维的低级feature maps和线性插值上采样得到的feature maps使用concat拼接起来，并送入一组3*3卷积块进行处理；<br>
 最后，再次进行线性插值上采样，得到与原图分辨率大小一样的预测图。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152050358.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152050358.png" alt=""></p>
 <h4 id="pspnet">PSPNet</h4>
 <p>论文链接：<a href="https://arxiv.org/abs/1612.01105">https://arxiv.org/abs/1612.01105</a></p>
 <ol>
@@ -126,42 +151,42 @@ ASPP模块接受backbone的第一部分输出作为输入，使用了四种不�
 </li>
 <li>
 <p>Tricks：修改Resnet-101 为 ResNet-103、辅助 loss</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152113470.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152113470.png" alt=""></p>
 </li>
 </ol>
 <h3 id="训练语义分割模型">训练语义分割模型</h3>
 <p>由于这里使用的显卡太拉，即T4，性能上比较差，因此减少训练的次数为5000，训练过程如下图所示：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152116500.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309152116500.png" alt=""></p>
 <h3 id="可视化训练结果">可视化训练结果</h3>
 <p>首先是对训练损失函数的各项数值统计。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161932469.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161932469.png" alt=""></p>
 <p>可以看到，在第1000次训练结束之后就已经产生了收敛的趋势，在4000-5000次训练部分趋于稳定状态。对比教程中的图像发现基本符合。然后是对测试集评估指标的统计，明显看出其中的趋势，说明模型的训练结果较好。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161939763.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161939763.png" alt=""></p>
 <p>接着对训练过程各类别评估指标进行研究，这里主要涉及六方面元素，即[‘background’, ‘red’, ‘green’, ‘white’, ‘seed-black’, ‘seed-white’]，这里单独给出green的图像绘制。可以看到F得分维持在稳定的水平，其他各项指标的变化趋势大致相同。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161941668.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309161941668.png" alt=""></p>
 <p>综上所述，模型的训练结果较好，接下来进行给定模型的测试集评估。（P.S.谷歌云盘上传的速度太慢了，这里直接ondrive转google）</p>
 <h3 id="测试集性能评估">测试集性能评估</h3>
 <p>在本次训练过程中以PSPNet为基础，因为训练的迭代次数较少，因此在性能评估的结果上和标准模型差距较大。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171957303.png" alt=""></p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171956240.png" alt="标准模型"></p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171956666.png" alt="我的训练结果"></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171957303.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171956240.png" alt="标准模型"></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309171956666.png" alt="我的训练结果"></p>
 <p>可以看到，在IoU指标上，整体的表现不好，说明在进行测试集关键对象标注时不能近似完全的标注。对于ACC而言，准确率较高，还有一定的提升空间。Dice参数，用于计算两个样本之间的相似度，这里表示成不同类别内部的相似程度，这里和标准模型的差距不是很大，说明模型整体的算法是适合的，但是对于green类别而言需要更多的迭代实现分辨方法的一般性。</p>
 <h3 id="训练得到的模型进行预测">训练得到的模型进行预测</h3>
 <p>这里使用配置文件是基于KNet的实现，对以下图片进行语义分割，对比图如下：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172019710.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172019710.png" alt=""></p>
 <p>可以看到，西瓜的基本边界以及内部的颜色、西瓜子都实现了较好的分割，这里我们结合图例进行具体的分析。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172020126.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172020126.png" alt=""></p>
 <p>对比原图，我们可以发现当前模型仍旧存在部分问题，如将黑色的西瓜子识别成白色、部分被勺子遮挡的西瓜子没有被识别出来，这些问题都是在以后对模型进行提升时需要注意的。这里还可以实现将特殊部分提取出来，如白色的西瓜子：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172024002.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172024002.png" alt=""></p>
 <p>生成多个图像进行评估是不现实的，因此这里着重对生成的混淆矩阵进行分析：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172026261.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172026261.png" alt=""></p>
 <p>可以看到，识别最为准确的为背景和基本的红色、绿色、白色，而形状最小的西瓜子不容易被识别出来，准确率较低。这也是KNet的简便性的代价。这里可以使用给出的DeepLabv3+模型进行评估，其模型应用的空洞卷积能够更有效地实现小目标检测。</p>
 <h3 id="用训练的模型预测视频">用训练的模型预测视频</h3>
 <p>这里不再赘述，就是逐帧进行处理，不是实时的因此比较简单，这里给出对测试集进行多张预测得到的结果：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172032866.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309172032866.png" alt=""></p>
 <h3 id="语义分割部署">语义分割部署</h3>
 <p>这一部分在本地进行相关环境的安装，同时进行摄像头的实时预测。其中使用了MMDeploy这一在线模型转换工具，他提供了一系列工具，帮助我们将OpenMMlab上的算法部署到各种设备和平台上，其基本流程如下图所示：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309191941025.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202309191941025.png" alt=""></p>
 <p>模型转换的主要功能是吧输入的模型格式进行转换，转换成目标设备的推理引擎所要求的模型格式。在本次实验过程中，我们将模型部署到PC端和手机端，即将Pytorch模型转换为ONNX模型、TorchScript等和设备无关的IR 模型。</p>
 <h3 id="本地onnxruntime部署">本地ONNXRuntime部署</h3>
 <p>ONNXRuntime是微软推出的一款推理框架，用户可以通过运行其实现基本预测，支持CPU和GPU多种形式，下面对其基本的实现方式进行介绍：</p>
@@ -173,11 +198,23 @@ ASPP模块接受backbone的第一部分输出作为输入，使用了四种不�
 <h3 id="本地mmdeploy_runtime部署">本地MMDeploy_Runtime部署</h3>
 <p>因为前文进行过介绍，这里不再赘述。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9AMMSegmentation%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E5%85%A8%E6%B5%81%E7%A8%8B&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F09%2F11%2Fmmsegmentation-yu-yi-fen-ge-quan-liu-cheng%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2026/02/28/zhihu-2011073739752769408/" ><b>01</b> <span>202601-02：记录与自省</span></a>
+</li><li>
+  <a href="/2025/12/30/zhihu-1989461899641890009/" ><b>02</b> <span>2025年终总结-xhsioi</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>03</b> <span>ALIGN论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/10/01/2023-nian-ji-suan-ji-bao-yan-jing-yan-fen-xiang-ci-jiu-rk8/"><small>← 较新</small>2023年计算机保研经验分享|次九rk8%</a><a href="/2023/08/22/cvpr2020-counterfactual-samples-synthesizing-for-robust-vqa-note/"><small>较早 →</small>CVPR2020 Counterfactual Samples Synthesizing for Robust VQA Note</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -199,6 +236,13 @@ ASPP模块接受backbone的第一部分输出作为输入，使用了四种不�
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

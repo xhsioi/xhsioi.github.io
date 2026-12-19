@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="前言 站在二月的尾巴上回望，我愈发确信今年将是我人生中最为焦灼的一年——横向课题即将验收，毕业论文迫在眉睫，暑期实习与秋招的战鼓已然擂响。多重压力交织之下，我想要比以往更勤勉地记录生活，通过复盘过去来校准方向，在有限的时…">
   <title>202601-02：记录与自省 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2026/02/28/zhihu-2011073739752769408/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="202601-02：记录与自省 · xhsioi / notebook">
+  <meta property="og:description" content="前言 站在二月的尾巴上回望，我愈发确信今年将是我人生中最为焦灼的一年——横向课题即将验收，毕业论文迫在眉睫，暑期实习与秋招的战鼓已然擂响。多重压力交织之下，我想要比以往更勤勉地记录生活，通过复盘过去来校准方向，在有限的时…">
+  <meta property="og:url" content="https://xhsioi.github.io/2026/02/28/zhihu-2011073739752769408/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -41,9 +55,20 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2026-02-28">2026.02.28</time></div><h1>202601-02：记录与自省</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 3 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E6%9D%82%E8%AE%B0/"># 杂记</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%8A%B3%E9%80%B8%E7%BB%93%E5%90%88%E7%9A%84%E4%B8%80%E6%9C%88"><span class="reading-toc-text">劳逸结合的一月</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%81%B6%E5%B0%94%E6%91%86%E7%83%82%E7%9A%84%E4%BA%8C%E6%9C%88"><span class="reading-toc-text">偶尔摆烂的二月</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="reading-toc-text">总结</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/2011073739752769408">知乎专栏</a></p>
@@ -52,14 +77,14 @@
 <p>站在二月的尾巴上回望，我愈发确信今年将是我人生中最为焦灼的一年——横向课题即将验收，毕业论文迫在眉睫，暑期实习与秋招的战鼓已然擂响。多重压力交织之下，我想要比以往更勤勉地记录生活，通过复盘过去来校准方向，在有限的时间里争取更优的解法，让人生的曲线收敛得更加漂亮。作为一个习惯用镜头定格瞬间的人，或许以照片为线索，能让这些思考更加清晰可循。</p>
 <h2 id="劳逸结合的一月">劳逸结合的一月</h2>
 <p>第一次在北京跨的年，因为31号是工作日，特意六点就早早溜了出来，坐上了新开的18号线。不得不说，从<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=1&amp;q=%E8%A5%BF%E5%8C%97%E6%97%BA&amp;zhida_source=entity">西北旺</a>的快手出发，18号线确实是更方便的选择，远离了<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=1&amp;q=%E8%A5%BF%E4%BA%8C%E6%97%97&amp;zhida_source=entity">西二旗</a>的拥挤，远离了慢慢悠悠的十三号线，一路坐着站站乐到达王府井。</p>
-<p><img src="/image/studio/fc74e90432c5394e9fea661b.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/fc74e90432c5394e9fea661b.jpg" alt=""></p>
 <p>王府井依旧灯火璀璨，人潮涌动。擦肩而过的有行色匆匆的路人，也有相拥合影的情侣，脸上洋溢着幸福的笑容。穿行其间，我的心中也升腾起对来年的期许——那是一种渴望在这座城市扎根、好好生活下去的朴素愿望。再过一年，我就要褪去学生的身份了。实习的日子里，我一直在尝试摆脱学生思维，学着多交流、多碰撞，而不是一味埋头苦干。回望过去这一年，最珍贵的收获或许不是技术上的精进，而是逐渐领悟到人际交往的分寸与方法。在AI浪潮席卷而来的时代，技术终将更迭，但与师长、朋友、同事之间建立的情谊却历久弥新，这些都将成为我未来人生路上最坚实的支点。</p>
 <p>然后就是第一次去逛了漫展。说实话，ijoy这种下回真不能去了，场馆小塞得满满都是人，可浏览的摊位也很少，加上本人比较社恐。不过优点也是有的，感觉集邮的老师们都很和善，而且还有免费物料拿（拿到了一个<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=1&amp;q=%E7%A9%BA%E6%B4%9E%E9%AA%91%E5%A3%AB&amp;zhida_source=entity">空洞骑士</a>的小挂件哈哈）</p>
-<p><img src="/image/studio/b5d3213ccb710ada8f1dc64e.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/b5d3213ccb710ada8f1dc64e.jpg" alt=""></p>
 <p>漫展之后，实验室的节奏陡然加快。项目验收迫在眉睫，每日的站会雷打不动。我的生活被切割成固定的模块：周一到周五，白天在公司上班，晚上八点下班后回家继续攻坚<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=2&amp;q=%E6%A8%AA%E5%90%91%E8%AF%BE%E9%A2%98&amp;zhida_source=entity">横向课题</a>；周末则是一天宅家推进进度，一天去公司自习。这段时间虽然被压力裹挟，但回头看去，也并非虚度——横向项目的框架逐渐清晰，实验成果也整理成文投递了出去；与此同时，简历更新、八股复习、刷题练习这些求职必备的“老三样”，我也尽力没有落下。</p>
 <h2 id="偶尔摆烂的二月">偶尔摆烂的二月</h2>
 <p>二月依然是横向项目的攻坚战。日会从小年一直开到年前，年后初五又准时重启，延续至今。从最初对<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=1&amp;q=%E6%AF%8F%E6%97%A5%E7%AB%99%E4%BC%9A&amp;zhida_source=entity">每日站会</a>的隐隐抗拒，到如今的心如止水，我的心态也在不知不觉间完成了某种蜕变。</p>
-<p><img src="/image/studio/16eaefa78c00e4ea4ee999b6.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/16eaefa78c00e4ea4ee999b6.jpg" alt=""></p>
 <p>由于被横向课题牵制了太多精力，春节前我在简历优化、面试准备和复盘反思上都做得不够到位。先后参加了<a href="https://zhida.zhihu.com/search?content_id=270768852&amp;content_type=Article&amp;match_order=1&amp;q=TikTok&amp;zhida_source=entity">TikTok</a>和美团的面试，最终都以失败告终。现在想来，当时的问题在于没能理清优先级，在多重任务面前乱了阵脚，导致了全线溃退。因此，年后我重新调整了节奏，针对京东、小红书、字节等公司的面试做了更加充分的准备。目前有几家已经进入了二面，三月份还需再加把劲。</p>
 <h2 id="总结">总结</h2>
 <blockquote>
@@ -67,11 +92,23 @@
 </blockquote>
 <p>回望这两个月，我清晰地感受到自己抗压能力的短板——遇事容易瞻前顾后，乱了方寸。未来的日子里，无论面对什么，都要学会厘清优先级，分辨什么才是真正值得投入精力的事，然后为这些重要的事情制定计划，并一步一个脚印地执行下去。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A202601-02%EF%BC%9A%E8%AE%B0%E5%BD%95%E4%B8%8E%E8%87%AA%E7%9C%81&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2026%2F02%2F28%2Fzhihu-2011073739752769408%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2025/12/30/zhihu-1989461899641890009/" ><b>01</b> <span>2025年终总结-xhsioi</span></a>
+</li><li>
+  <a href="/2024/12/31/2024-nian-zhong-zong-jie-xhsioi/" ><b>02</b> <span>2024年终总结——xhsioi</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>03</b> <span>ALIGN论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2026/04/04/zhihu-2023814308723717275/"><small>← 较新</small>20260404论文阅读-Batched Contextual Reinforcement: A Task-Scaling Law for Efficient Reasoning</a><a href="/2026/01/14/zhihu-1994823798160106789/"><small>较早 →</small>20260114论文阅读-Conditional Memory via Scalable Lookup</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -93,6 +130,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

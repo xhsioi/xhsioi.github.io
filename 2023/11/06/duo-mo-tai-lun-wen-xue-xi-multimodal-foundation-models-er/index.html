@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="多模态论文学习——Multimodal Foundation Models（二） 这一部分我们着重分析第三章内容，即视觉生成相关的技术前沿。视觉生成常用于图像、视频以及神经辐射场、3D点云等等，这里我们主要针对其在AIG…">
   <title>多模态论文学习——Multimodal Foundation Models（二） · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/06/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="多模态论文学习——Multimodal Foundation Models（二） · xhsioi / notebook">
+  <meta property="og:description" content="多模态论文学习——Multimodal Foundation Models（二） 这一部分我们着重分析第三章内容，即视觉生成相关的技术前沿。视觉生成常用于图像、视频以及神经辐射场、3D点云等等，这里我们主要针对其在AIG…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/06/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-oracle" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/"># 多模态</a><a href="/tags/%E7%BB%BC%E8%BF%B0/"># 综述</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86"><span class="reading-toc-text">相关知识</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#ai-alignments"><span class="reading-toc-text">AI Alignments</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87"><span class="reading-toc-text">扩散模型相关论文：</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#overview"><span class="reading-toc-text">Overview</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#human-alignments-in-visual-generation"><span class="reading-toc-text">Human Alignments in Visual Generation</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#t2i%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B"><span class="reading-toc-text">T2I发展历程</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#spatial-controllable-generation"><span class="reading-toc-text">Spatial Controllable Generation</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-based-editing"><span class="reading-toc-text">Text-based Editing</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#text-prompts-following"><span class="reading-toc-text">Text Prompts Following</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="多模态论文学习multimodal-foundation-models二">多模态论文学习——Multimodal Foundation Models（二）</h1>
 <p>这一部分我们着重分析第三章内容，即视觉生成相关的技术前沿。视觉生成常用于图像、视频以及神经辐射场、3D点云等等，这里我们主要针对其在AIGC领域的发展。文本条件（如类标签、文本、边界框、布局掩码等等）对图像生成产生了十分深远的影响。</p>
@@ -73,7 +98,7 @@
 <h2 id="overview">Overview</h2>
 <h3 id="human-alignments-in-visual-generation"><strong>Human Alignments in Visual Generation</strong></h3>
 <p>ai对齐研究致力于遵循人类的意图来合成所需生成的视觉内容，目前的文献都在关注于简单T2I模型的某一特定缺点上：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061336966.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061336966.png" alt=""></p>
 <ul>
 <li>空间可控的T2I生成：将文本输入与其他条件结合，从而使得视觉生成的空间位置更加可控（Yanget al., 2023b; Li et al., 2023n; Zhang and Agrawala, 2023）</li>
 <li>基于文本的图像编辑：从局部修改对象到调整全局的图像风格。(Brooks et al., 2023)</li>
@@ -81,7 +106,7 @@
 <li>视觉概念定制：在不同的环境中生成特定特征的图像，通过专门的token embedding或者conditioned image实现定制的模型 。(Ruiz et al., 2023; Chen et al., 2023f)</li>
 </ul>
 <h3 id="t2i发展历程">T2I发展历程</h3>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061347276.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061347276.png" alt=""></p>
 <p>输入：文本;</p>
 <p>输出：成对的图像作为输出；</p>
 <p>技术：</p>
@@ -97,7 +122,7 @@
 <li><strong>diffusion model：利用完全随机的图像来启动，在每次迭代预测之后去除一个噪声元素； (Sohl-Dickstein et al., 2015; Song and Ermon, 2020; Ho et al.,2020)</strong></li>
 </ul>
 <p>**下面对最广泛的开源T2I，即基于交叉注意力机制的文本图像融合Stable Diffusion进行介绍。**其主要构成是一个图像VAE、一个去噪的U-NET以及一个条件编码器。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061408008.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061408008.png" alt=""></p>
 <ul>
 <li>VAE：将原始图像转换为潜在表示，在去噪的同时压缩潜空间，从而显著提高运算效率；</li>
 <li>条件编码器：SD使用CLIP文本编辑器将输入文本转化为文本特征；</li>
@@ -114,7 +139,7 @@
 </li>
 <li>不进行微调的空间控制：</li>
 </ul>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061435240.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311061435240.png" alt=""></p>
 <h2 id="text-based-editing"><strong>Text-based Editing</strong></h2>
 <p>关注于图像中的特定对象更改。</p>
 <ul>
@@ -160,11 +185,23 @@
 <li>以图像-文本相似性作为惩罚；</li>
 </ul>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E5%A4%9A%E6%A8%A1%E6%80%81%E8%AE%BA%E6%96%87%E5%AD%A6%E4%B9%A0%E2%80%94%E2%80%94Multimodal%20Foundation%20Models%EF%BC%88%E4%BA%8C%EF%BC%89&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F06%2Fduo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/11/02/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models/" ><b>01</b> <span>多模态论文学习——Multimodal Foundation Models（一）</span></a>
+</li><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>02</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>03</b> <span>InstructBLIP论文阅读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/08/tu-shen-jing-wang-luo-xue-xi/"><small>← 较新</small>图神经网络学习</a><a href="/2023/11/02/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models/"><small>较早 →</small>多模态论文学习——Multimodal Foundation Models（一）</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -186,6 +223,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

@@ -16,7 +16,7 @@ function setSound(enabled) {
 try { setSound(localStorage.getItem('notebook.sound') === 'on'); } catch { setSound(false); }
 
 function cue(kind) {
-  if (sound.getAttribute('aria-pressed') !== 'true') return;
+  if (document.documentElement.classList.contains('focus-mode') || sound.getAttribute('aria-pressed') !== 'true') return;
   if (kind === 'move') {
     if (!audio || performance.now() - lastTick < 85) return;
     lastTick = performance.now();
@@ -83,7 +83,7 @@ document.addEventListener('pointermove', () => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+  if (document.querySelector('#library[open]') || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
     event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   const { key, target } = event;
   const direction = key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0;
@@ -147,38 +147,65 @@ function loadIndex() {
   }).then(text => {
     const xml = new DOMParser().parseFromString(text, 'application/xml');
     if (xml.querySelector('parsererror')) throw new Error('Invalid search index');
-    return [...xml.querySelectorAll('entry')].flatMap(entry => {
-      const title = entry.querySelector('title')?.textContent || '';
-      const href = entry.querySelector('url')?.textContent || '';
-      if (!href.startsWith('/') || href.startsWith('//')) return [];
-      const template = document.createElement('template');
-      template.innerHTML = entry.querySelector('content')?.textContent || '';
-      const body = template.content.textContent.replace(/\s+/g, ' ').trim();
-      return [{ title, href, body, searchable: `${title} ${body}`.toLocaleLowerCase() }];
-    });
+    return [...xml.querySelectorAll('entry')].map(entry => {
+      const get = name => entry.querySelector(name)?.textContent || '';
+      const body = get('content');
+      return { title:get('title'), href:get('url'), keywords:get('keywords').toLowerCase(), body, lower:body.toLowerCase() };
+    }).filter(post => /^\/[^/]/.test(post.href));
   }).catch(error => { index = undefined; throw error; });
 }
 
+function rank(post, query) {
+  const title = post.title.toLowerCase();
+  let total = 0;
+  for (const word of query) {
+    if (title.startsWith(word)) total += 12;
+    else if (title.includes(word)) total += 8;
+    else if (post.keywords.includes(word)) total += 4;
+    else if (post.lower.includes(word)) total++;
+    else return 0;
+  }
+  return total;
+}
 field.addEventListener('input', async () => {
   const version = ++generation;
-  const query = field.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const query = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   results.textContent = query.length ? '正在查找…' : '';
   if (!query.length) return;
   try {
-    const posts = (await loadIndex()).filter(post => query.every(part => post.searchable.includes(part)));
+    const items = await loadIndex();
     if (version !== generation) return;
-    results.replaceChildren();
-    if (!posts.length) results.textContent = '没有找到匹配的文章。';
-    for (const post of posts.slice(0, 20)) {
-      const link = document.createElement('a');
-      link.href = post.href;
-      link.textContent = post.title;
-      const snippet = document.createElement('small');
-      const offset = Math.max(0, post.body.toLocaleLowerCase().indexOf(query[0]) - 18);
-      snippet.textContent = `${offset ? '…' : ''}${post.body.slice(offset, offset + 92)}${post.body.length > offset + 92 ? '…' : ''}`;
-      link.append(snippet);
-      results.append(link);
+    const matches = items.map(post=>({post, score:rank(post,query)})).filter(m=>m.score).sort((a,b)=>b.score-a.score);
+    results.textContent = `找到 ${matches.length} 篇笔记`;
+    if (!matches.length) {
+      const other = document.createElement('a');
+      other.href = '/categories/';
+      other.textContent = '浏览技术专栏 ↗';
+      results.append(other);
+      return;
     }
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'ink-btn';
+    more.textContent = '显示更多 ↓';
+    let offset = 0;
+    function appendBatch() {
+      more.remove();
+      for (const {post} of matches.slice(offset, offset+20)) {
+        const link = document.createElement('a');
+        link.href = post.href;
+        link.textContent = post.title;
+        const snippet = document.createElement('small');
+        const start = Math.max(0,post.lower.indexOf(query[0])-18);
+        snippet.textContent = `${start?'…':''}${post.body.slice(start,start+92)}…`;
+        link.append(snippet);
+        results.append(link);
+      }
+      offset += 20;
+      if (matches.length > offset) results.append(more);
+    }
+    more.onclick = appendBatch;
+    appendBatch();
   } catch {
     if (version === generation) results.textContent = '搜索索引加载失败，请稍后重试。';
   }
@@ -234,7 +261,9 @@ field.addEventListener('input', async () => {
         }
         main.replaceWith(next);
         document.title = doc.title;
-        document.querySelector('meta[name="description"]').content = doc.querySelector('meta[name="description"]').content;
+        const metadata = 'meta[name="description"],meta[property^="og:"],link[rel="canonical"],meta[name="robots"]';
+        document.head.querySelectorAll(metadata).forEach(node=>node.remove());
+        document.head.append(...doc.head.querySelectorAll(metadata));
         const active = doc.querySelector('.site-header nav [aria-current]')?.getAttribute('href');
         for (const link of document.querySelectorAll('.site-header nav a')) {
           if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
@@ -248,6 +277,7 @@ field.addEventListener('input', async () => {
       }
       current = history.state.notebook;
       position(url, back ? offsets.get(current) : null);
+      if (!main.isConnected) document.dispatchEvent(new CustomEvent('notebook:page',{detail:{back}}));
     } catch {
       if (!request.signal.aborted) {
         if (back) location.reload();
@@ -263,7 +293,7 @@ field.addEventListener('input', async () => {
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+    if (!link || !(link instanceof HTMLAnchorElement) || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href);
     if (url.origin !== location.origin || !/(\/|\.html?)$/i.test(url.pathname)) return;

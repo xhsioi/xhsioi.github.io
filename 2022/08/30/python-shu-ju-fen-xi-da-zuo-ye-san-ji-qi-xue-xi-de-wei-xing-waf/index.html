@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="恶意URL检测：基于TF-IDF特征向量进行机器学习的微型WAF 数据源： Github开源数据集https://github.com/faizann24/Using-machine-learning-to-detect…">
   <title>python数据分析大作业（三）——机器学习的微型WAF · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="python数据分析大作业（三）——机器学习的微型WAF · xhsioi / notebook">
+  <meta property="og:description" content="恶意URL检测：基于TF-IDF特征向量进行机器学习的微型WAF 数据源： Github开源数据集https://github.com/faizann24/Using-machine-learning-to-detect…">
+  <meta property="og:url" content="https://xhsioi.github.io/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-violet" aria-hidden="true">
@@ -44,6 +58,17 @@
     <div class="chips"><a href="/tags/python/"># python</a><a href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%EF%BC%8C%E7%88%AC%E8%99%AB/"># 数据分析，爬虫</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%A0%94%E7%A9%B6%E8%83%8C%E6%99%AF"><span class="reading-toc-text">研究背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87"><span class="reading-toc-text">数据准备</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%8E%B7%E5%8F%96url%E8%AF%B7%E6%B1%82%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="reading-toc-text">获取URL请求数据集</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#url%E8%A7%A3%E7%A0%81%E7%BB%9F%E4%B8%80%E6%A0%BC%E5%BC%8F"><span class="reading-toc-text">URL解码统一格式</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E5%8E%BB%E9%87%8D"><span class="reading-toc-text">数据集去重</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9B%BF%E6%8D%A2%E5%8E%BB%E9%99%A4%E4%B8%8D%E5%90%88%E8%A7%84%E5%AD%97%E7%AC%A6"><span class="reading-toc-text">替换&#x2F;去除不合规字符</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">模型训练</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%B0%86url%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%BD%AC%E6%8D%A2%E4%B8%BAtf-idf%E7%89%B9%E5%BE%81%E7%9F%A9%E9%98%B5"><span class="reading-toc-text">将URL字符串转换为TF-IDF特征矩阵</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%BA%94%E7%94%A8%E4%B8%8D%E5%90%8C%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">应用不同模型进行训练</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%BA%94%E7%94%A8%E9%80%BB%E8%BE%91%E6%96%AF%E8%92%82%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">应用逻辑斯蒂回归模型进行训练</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%BA%94%E7%94%A8svm%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">应用svm支持向量机模型进行训练</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%BA%94%E7%94%A8%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E8%AE%AD%E7%BB%83"><span class="reading-toc-text">应用朴素贝叶斯模型进行训练</span></a></li></ol></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%87%86%E7%A1%AE%E5%BA%A6%E8%AF%84%E6%B5%8B"><span class="reading-toc-text">准确度评测</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%80%BB%E8%BE%91%E6%96%AF%E8%92%82%E5%9B%9E%E5%BD%92%E9%A2%84%E6%B5%8B%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">逻辑斯蒂回归预测结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%A4%E4%B8%AA%E5%AD%97%E7%AC%A6"><span class="reading-toc-text">定义向量中单个元素包含两个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%89%E4%B8%AA%E5%AD%97%E7%AC%A6"><span class="reading-toc-text">定义向量中单个元素包含三个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E5%9B%9B%E4%B8%AA%E5%AD%97%E7%AC%A6"><span class="reading-toc-text">定义向量中单个元素包含四个字符</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#svm%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E9%A2%84%E6%B5%8B%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">svm支持向量机预测结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%A4%E4%B8%AA%E5%AD%97%E7%AC%A6-2"><span class="reading-toc-text">定义向量中单个元素包含两个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%89%E4%B8%AA%E5%AD%97%E7%AC%A6-2"><span class="reading-toc-text">定义向量中单个元素包含三个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E5%9B%9B%E4%B8%AA%E5%AD%97%E7%AC%A6-2"><span class="reading-toc-text">定义向量中单个元素包含四个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%BA%94%E4%B8%AA%E5%AD%97%E7%AC%A6"><span class="reading-toc-text">定义向量中单个元素包含五个字符</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E9%A2%84%E6%B5%8B%E7%BB%93%E6%9E%9C"><span class="reading-toc-text">朴素贝叶斯预测结果</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%A4%E4%B8%AA%E5%AD%97%E7%AC%A6-3"><span class="reading-toc-text">定义向量中单个元素包含两个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E4%B8%89%E4%B8%AA%E5%AD%97%E7%AC%A6-3"><span class="reading-toc-text">定义向量中单个元素包含三个字符</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#%E5%AE%9A%E4%B9%89%E5%90%91%E9%87%8F%E4%B8%AD%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E5%8C%85%E5%90%AB%E5%9B%9B%E4%B8%AA%E5%AD%97%E7%AC%A6-3"><span class="reading-toc-text">定义向量中单个元素包含四个字符</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E8%AF%84%E4%BC%B0%E6%80%BB%E7%BB%93"><span class="reading-toc-text">评估总结</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8"><span class="reading-toc-text">模型应用</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%AE%8C%E5%96%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3"><span class="reading-toc-text">完善脚本接口</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8flask%E7%BC%96%E5%86%99restfulapi%E5%AF%B9%E8%84%9A%E6%9C%AC%E8%BF%9B%E8%A1%8C%E8%B0%83%E7%94%A8"><span class="reading-toc-text">使用flask编写restfulAPI对脚本进行调用</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E9%A1%B9%E7%9B%AE%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">项目完整代码</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%BD%BF%E7%94%A8%E7%9A%84python%E5%BA%93"><span class="reading-toc-text">使用的python库</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%80%BB%E8%BE%91%E6%96%AF%E8%92%82%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">逻辑斯蒂回归模型</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#svm%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">svm支持向量机模型</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%A8%A1%E5%9E%8B"><span class="reading-toc-text">朴素贝叶斯模型</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#flask%E8%A3%85%E8%BD%BDsvm%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%BE%AE%E5%9E%8Bwaf"><span class="reading-toc-text">flask装载svm支持向量机模型的微型WAF</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#apppy"><span class="reading-toc-text">app.py</span></a></li><li class="reading-toc-item reading-toc-level-4"><a class="reading-toc-link" href="#url_detectpy"><span class="reading-toc-text">url_detect.py</span></a></li></ol></li></ol></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="恶意url检测基于tf-idf特征向量进行机器学习的微型waf"><strong>恶意URL检测：基于TF-IDF特征向量进行机器学习的微型WAF</strong></h1>
 <p><strong>数据源：</strong> Github开源数据集<a href="https://github.com/faizann24/Using-machine-learning-to-detect-malicious-URLs">https://github.com/faizann24/Using-machine-learning-to-detect-malicious-URLs</a></p>
@@ -917,11 +942,21 @@ GRAM_BIT_NUM <span class="token operator">=</span> <span class="token number">3<
         model <span class="token operator">=</span> pickle<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token builtin">input</span><span class="token punctuation">)</span>
     model<span class="token punctuation">.</span>predict<span class="token punctuation">(</span><span class="token punctuation">[</span>url<span class="token punctuation">]</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9Apython%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%A7%E4%BD%9C%E4%B8%9A%EF%BC%88%E4%B8%89%EF%BC%89%E2%80%94%E2%80%94%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E5%BE%AE%E5%9E%8BWAF&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2022%2F08%2F30%2Fpython-shu-ju-fen-xi-da-zuo-ye-san-ji-qi-xue-xi-de-wei-xing-waf%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-yi/" ><b>01</b> <span>python数据分析大作业（一）</span></a>
+</li><li>
+  <a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-er/" ><b>02</b> <span>python数据分析大作业（二）</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2022/10/03/ruan-jian-gong-cheng-ji-yu-hua-wei-yun-ping-tai-de-feng-huang-shang-cheng-xiang-mu-shi-xi-bao-gao/"><small>← 较新</small>软件工程——基于华为云平台的凤凰商城项目实习报告</a><a href="/2022/08/30/python-shu-ju-fen-xi-da-zuo-ye-yi/"><small>较早 →</small>python数据分析大作业（一）</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -943,6 +978,13 @@ GRAM_BIT_NUM <span class="token operator">=</span> <span class="token number">3<
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

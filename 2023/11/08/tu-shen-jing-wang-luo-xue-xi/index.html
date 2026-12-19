@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="图神经网络学习 参考文献：https://distill.pub/2021/gnn-intro/ 前言 图神经网络的基本结构： 可以看到，在每一层传播之后图的基本结构没有发生变化，只对顶点、边以及全局信息进行了调整，也就…">
   <title>图神经网络学习 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/11/08/tu-shen-jing-wang-luo-xue-xi/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="图神经网络学习 · xhsioi / notebook">
+  <meta property="og:description" content="图神经网络学习 参考文献：https://distill.pub/2021/gnn-intro/ 前言 图神经网络的基本结构： 可以看到，在每一层传播之后图的基本结构没有发生变化，只对顶点、边以及全局信息进行了调整，也就…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/11/08/tu-shen-jing-wang-luo-xue-xi/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-panther" aria-hidden="true">
@@ -44,18 +58,29 @@
     <div class="chips"><a href="/tags/%E8%AE%BA%E6%96%87%E7%A0%94%E8%AF%BB/"># 论文研读</a><a href="/tags/%E8%87%AA%E6%88%91%E6%8F%90%E5%8D%87/"># 自我提升</a><a href="/tags/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/"># 图神经网络</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="reading-toc-text">图的定义</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="reading-toc-text">图神经网络</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C"><span class="reading-toc-text">实验</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%9B%BE%E7%9B%B8%E5%85%B3%E7%9A%84%E6%8A%80%E6%9C%AF"><span class="reading-toc-text">图相关的技术</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#gnn%E6%80%BB%E7%BB%93"><span class="reading-toc-text">GNN总结</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="图神经网络学习">图神经网络学习</h1>
 <p>参考文献：<a href="https://distill.pub/2021/gnn-intro/">https://distill.pub/2021/gnn-intro/</a></p>
 <h2 id="前言">前言</h2>
 <p>图神经网络的基本结构：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081428845.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081428845.png" alt=""></p>
 <p>可以看到，在每一层传播之后图的基本结构没有发生变化，只对顶点、边以及全局信息进行了调整，也就是权重的变化。图中给出了节点的信息是如何传递的，可以看出<strong>每一层的特定节点输出都是与结构上相邻节点的信息输入有关。</strong></p>
 <h2 id="图的定义">图的定义</h2>
 <p>理论上，任何数据都可以转化成图的形式，然后在神经网络中进行传播、训练。在图像处理领域，可以根据图像的像素矩阵中各像素块之间的邻接关系构建相关数据结构：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081433123.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081433123.png" alt=""></p>
 <p>同样的，自然语言处理的语料处理也可以进行图处理，将序列信息转化成有向图结构存储：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081434919.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081434919.png" alt=""></p>
 <p>以上的应用例子还有很多，如分子结构、社交网络以及引用文献网络等等。根据图的结构特点，引申出了以下三个目标：</p>
 <ul>
 <li>求解整体图的信息：常用于进行图像的分类，具有相似图结构的数据归纳为一类；</li>
@@ -69,9 +94,9 @@
 <li>邻接矩阵存在很多的同分异构体，也就是说特征的组合结果可能会影响邻接矩阵的结构。当同一个图的不同邻接矩阵作为输入获得的模型预测结果可能不一样。</li>
 </ul>
 <p>针对问题，采用邻接表存储可以缓解一部分情况，用邻接表代表全局关系，分别用向量表示点集和边集，结合简单的多层感知机，我们获得了最简单的GNN模型：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081532993.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081532993.png" alt=""></p>
 <p>可以看到每一层都有三个多层感知机分别处理UVE，三者互相独立。这种方法明显存在一种问题，假设我需要实现对某一点的预测，而相关的点集不存在该点的信息，我就需要根据相邻E的信息进行预测了。这就是引入的新概念——<strong>池化</strong>。当然，对边和全局信息的预测也可以进行池化操作。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081540056.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081540056.png" alt=""></p>
 <p>想要在原有网络上实现池化操作，需要保证各集合的相邻信息能够传递，其基本步骤：</p>
 <ul>
 <li>对图中每个节点，收集相邻节点的嵌入；</li>
@@ -79,15 +104,15 @@
 <li>汇集的消息通过更新函数传递；</li>
 </ul>
 <p>这个过程是三个集合在每层都可以进行的，因此更新的顺序是网络设计的重要一环。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081546589.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081546589.png" alt=""></p>
 <h2 id="实验">实验</h2>
 <p>实验部分对GNN在不同影响下的精确度变化：</p>
 <p>1.超参数的数量：更多的参数确实和更高的性能相关，但是过高的参数也会影响其性能。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081551164.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081551164.png" alt=""></p>
 <p>这一部分也可以通过观察不同图属性对性能的影响分布了解到：</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081553741.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081553741.png" alt=""></p>
 <p>可以看到维度的提升对预测的效果有一定的提升，但是影响不是很大。之后文章对聚合方法、消息传递方法等影响因素进行了研究，其中聚合方法之间相差不大，明显消息传递的方法对模型的影响最大。</p>
-<p><img src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081556418.png" alt=""></p>
+<p><img loading="lazy" src="https://gcore.jsdelivr.net/gh/xhsioi/blog-img@main/img/202311081556418.png" alt=""></p>
 <p>因此，如何进行聚合等方法其实是次要的，<strong>最重要的是如何构建图，如何为图注入额外的可以利用的结构和信息，增加能够传递的属性，从而提升模型的性能。这也是未来的发展方向之一</strong>。</p>
 <h2 id="图相关的技术">图相关的技术</h2>
 <p>在实际的应用领域，还存在这多重图、多边图、超图等等。<strong>如何训练和设计具有多种图属性的GNN也是当前的研究前沿领域。</strong></p>
@@ -100,11 +125,23 @@
 <h2 id="gnn总结">GNN总结</h2>
 <p>图神经网络的优化很难实现，同时对超参数非常敏感，因此在工业界落地的实践并不是很多。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%AD%A6%E4%B9%A0&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F11%2F08%2Ftu-shen-jing-wang-luo-xue-xi%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2024/03/01/align-lun-wen-yue-du/" ><b>01</b> <span>ALIGN论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/07/instructblip-lun-wen-yue-du/" ><b>02</b> <span>InstructBLIP论文阅读</span></a>
+</li><li>
+  <a href="/2023/12/05/shuang-liu-wang-luo-lun-wen-jing-du/" ><b>03</b> <span>双流网络论文精读</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/11/09/diffusion-ji-chu-lun-wen-yue-du/"><small>← 较新</small>diffusion基础论文阅读（更新至NVAE）</a><a href="/2023/11/06/duo-mo-tai-lun-wen-xue-xi-multimodal-foundation-models-er/"><small>较早 →</small>多模态论文学习——Multimodal Foundation Models（二）</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -126,6 +163,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

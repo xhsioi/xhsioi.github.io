@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="每日一题整理——2023.4 2023.4.1 Binary Search 二分查找，我老想当二分查找的狗了，但是二分查找说她喜欢的是sort 数据范围： 我的思路： 直接上代码，注意搜索空间的控制就好： class S…">
   <title>每日一题整理——2023.4 · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2023/05/01/mei-ri-yi-ti-zheng-li-2023-4/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="每日一题整理——2023.4 · xhsioi / notebook">
+  <meta property="og:description" content="每日一题整理——2023.4 2023.4.1 Binary Search 二分查找，我老想当二分查找的狗了，但是二分查找说她喜欢的是sort 数据范围： 我的思路： 直接上代码，注意搜索空间的控制就好： class S…">
+  <meta property="og:url" content="https://xhsioi.github.io/2023/05/01/mei-ri-yi-ti-zheng-li-2023-4/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-signal" aria-hidden="true">
@@ -44,14 +58,25 @@
     <div class="chips"><a href="/tags/c/"># c++</a><a href="/tags/%E7%AE%97%E6%B3%95/"># 算法</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#binary-search"><span class="reading-toc-text">Binary Search</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#successful-pairs-of-spells-and-potions"><span class="reading-toc-text">Successful Pairs of Spells and Potions</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#boats-to-save-people"><span class="reading-toc-text">Boats to Save People</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#optimal-partition-of-string"><span class="reading-toc-text">Optimal Partition of String</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#number-of-closed-islands"><span class="reading-toc-text">Number of Closed Islands</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#number-of-enclaves"><span class="reading-toc-text">Number of Enclaves</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#clone-graph"><span class="reading-toc-text">Clone Graph</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#valid-parentheses"><span class="reading-toc-text">Valid Parentheses</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#removing-stars-from-a-string"><span class="reading-toc-text">Removing Stars From a String</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#simplify-path"><span class="reading-toc-text">Simplify Path</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#validate-stack-sequences"><span class="reading-toc-text">Validate Stack Sequences</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#longest-palindromic-subsequence"><span class="reading-toc-text">Longest Palindromic Subsequence</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#maximum-value-of-k-coins-from-piles"><span class="reading-toc-text">Maximum Value of K Coins From Piles</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#merge-strings-alternately"><span class="reading-toc-text">Merge Strings Alternately</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#longest-zigzag-path-in-a-binary-tree"><span class="reading-toc-text">Longest ZigZag Path in a Binary Tree</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%B1%82%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E6%95%B0%E5%88%97f%E7%9A%84%E7%AC%ACn%E9%A1%B9"><span class="reading-toc-text">求斐波那契数列F的第n项</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#maximum-width-of-binary-tree"><span class="reading-toc-text">Maximum Width of Binary Tree</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#profitable-schemes"><span class="reading-toc-text">Profitable Schemes</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%9C%80%E9%95%BF%E7%AD%89%E5%B7%AE%E6%95%B0%E5%88%97"><span class="reading-toc-text">最长等差数列</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#last-stone-weight"><span class="reading-toc-text">Last Stone Weight</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E6%8C%89%E5%AD%97%E5%85%B8%E5%BA%8F%E6%8E%92%E5%9C%A8%E6%9C%80%E5%90%8E%E7%9A%84%E5%AD%90%E4%B8%B2"><span class="reading-toc-text">按字典序排在最后的子串</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#add-digits"><span class="reading-toc-text">Add Digits</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E4%B8%A4%E4%B8%AA%E9%9D%9E%E9%87%8D%E5%8F%A0%E5%AD%90%E6%95%B0%E7%BB%84%E7%9A%84%E6%9C%80%E5%A4%A7%E5%92%8C"><span class="reading-toc-text">两个非重叠子数组的最大和</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#bulb-switcher"><span class="reading-toc-text">Bulb Switcher</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#similar-string-groups"><span class="reading-toc-text">Similar String Groups</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E9%A4%90%E7%9B%98%E6%A0%88"><span class="reading-toc-text">餐盘栈</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#checking-existence-of-edge-length-limited-paths"><span class="reading-toc-text">Checking Existence of Edge Length Limited Paths</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><h1 id="每日一题整理20234">每日一题整理——2023.4</h1>
 <p>2023.4.1</p>
 <h3 id="binary-search"><strong>Binary Search</strong></h3>
 <p>二分查找，我老想当二分查找的狗了，但是二分查找说她喜欢的是sort</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332971.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332971.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332972.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332972.png" alt=""></p>
 <p>我的思路：</p>
 <p>直接上代码，注意搜索空间的控制就好：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -83,9 +108,9 @@
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.2</p>
 <h3 id="successful-pairs-of-spells-and-potions"><strong>Successful Pairs of Spells and Potions</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332973.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332973.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332974.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332974.png" alt=""></p>
 <p>我的思路：</p>
 <p>首先想到的就是排序后二分搜索得到最优值，实际的计算结果也是如此：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -136,9 +161,9 @@
 <p>2023.4.3</p>
 <h3 id="boats-to-save-people"><strong>Boats to Save People</strong></h3>
 <p>无限船制，每一艘船只能搭载两个人，这两个人的重量不能超过limit，问最小船数。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332975.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332975.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332976.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332976.png" alt=""></p>
 <p>我的思路：</p>
 <p>之前想复杂了，以为每一艘船不止能搭载两个人，后来发现用贪心算一下就好了。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -159,9 +184,9 @@
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.4</p>
 <h3 id="optimal-partition-of-string"><strong>Optimal Partition of String</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332977.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332977.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332978.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332978.png" alt=""></p>
 <p>我的思路：</p>
 <p>这题迷惑性比较大，虽然条条框框很多，其实只要对其进行遍历，每次找到出现过的元素就进行一次切割，得到的就是最少的分段。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -183,9 +208,9 @@
 <p>2023.4.6</p>
 <h3 id="number-of-closed-islands"><strong>Number of Closed Islands</strong></h3>
 <p>找出所有的空岛，空岛为上下左右都是水的连通集：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332979.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332979.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332981.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332981.png" alt=""></p>
 <p>我的思路：</p>
 <p>首先对边界进行处理，排除掉所有边界上的陆地对内部的影响，然后对内部进行深度搜索，每计算一次进行一次计数，最终得到结果。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -233,9 +258,9 @@
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.7</p>
 <h3 id="number-of-enclaves"><strong>Number of Enclaves</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332982.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332982.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332983.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332983.png" alt=""></p>
 <p>我的思路：</p>
 <p>跟昨天的题差不多，对边界进行处理之后查询内部的陆地个数即可；</p>
 <p>代码如下：</p>
@@ -281,9 +306,9 @@
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.8</p>
 <h3 id="clone-graph"><strong>Clone Graph</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332984.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332984.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332985.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332985.png" alt=""></p>
 <p>我的思路：</p>
 <p>整体过程很简单，dfs直搜即可，但是需要注意新增neighbor节点时需要考虑不要设重了。代码如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token comment">/*
@@ -338,9 +363,9 @@ public:
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.10</p>
 <h3 id="valid-parentheses"><strong>Valid Parentheses</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332986.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332986.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332987.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332987.png" alt=""></p>
 <p>我的思路：</p>
 <p>入栈，根据符号优先级进行筛选，代码如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -380,9 +405,9 @@ public:
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.11</p>
 <h3 id="removing-stars-from-a-string"><strong>Removing Stars From a String</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332988.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332988.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332989.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332989.png" alt=""></p>
 <p>我的思路：</p>
 <p>整体上看是移除所有*相关的字符串，注意一些提高速度的技巧即可。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -422,9 +447,9 @@ public:
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.12</p>
 <h3 id="simplify-path"><strong>Simplify Path</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332990.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332990.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332991.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332991.png" alt=""></p>
 <p>我的思路：</p>
 <p>文件系统的模拟，用栈保存每个路径上文件的名称，注意.对文件结构的影响。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -467,9 +492,9 @@ public:
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.13</p>
 <h3 id="validate-stack-sequences"><strong>Validate Stack Sequences</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332992.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332992.png" alt=""></p>
 <p>数据约束：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332993.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332993.png" alt=""></p>
 <p>我的思路：</p>
 <p>这道题的解法就是构造一个真实的栈，对栈持续进行弹进弹出操作，需要注意的是当元素和栈顶不相同时的处理方法，这里我构造了一个访问数组进行标记。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -521,9 +546,9 @@ public:
 <p>2023.4.14</p>
 <h3 id="longest-palindromic-subsequence"><strong>Longest Palindromic Subsequence</strong></h3>
 <p>寻找字符串中最有可能得回文串；</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332994.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332994.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332995.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332995.png" alt=""></p>
 <p>我的思路：</p>
 <p>动态规划，对于可能存在的字符串而言，需要从前往后考虑是否为回文，回文的判断代码整体如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -549,9 +574,9 @@ public:
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.15</p>
 <h3 id="maximum-value-of-k-coins-from-piles"><strong>Maximum Value of K Coins From Piles</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332996.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332996.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332997.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332997.png" alt=""></p>
 <p>我的思路：</p>
 <p>利用动态规划计算，首先构建一个k长度的数组，dp[k]代表取k个硬币时能够得到的最大值。每次遍历都会更新一个堆，piles[i][j]第i个堆取前j个元素后得到的数值。然后对dp数组进行遍历，考虑当前的堆，更新dp的每一个值。具体代码如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -577,9 +602,9 @@ public:
 <p>2023.4.18</p>
 <h3 id="merge-strings-alternately"><strong>Merge Strings Alternately</strong></h3>
 <p>交替合并两个字符串。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332998.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332998.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332999.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332999.png" alt=""></p>
 <p>我的思路：</p>
 <p>设立两个指针交替赋值即可。（力扣已经连续两天每日一题摆烂，望周知）</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -602,9 +627,9 @@ public:
 <p>2023.4.19</p>
 <h3 id="longest-zigzag-path-in-a-binary-tree"><strong>Longest ZigZag Path in a Binary Tree</strong></h3>
 <p>计算二叉树的zigzag路径：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332000.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332000.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332001.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332001.png" alt=""></p>
 <p>我的思路：</p>
 <p>一眼dfs，注意递归的数量，第一遍主函数都自递归了一遍，感觉很蠢。下次注意了。代码如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token comment">/**
@@ -645,7 +670,7 @@ public:
     <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="求斐波那契数列f的第n项">求斐波那契数列F的第n项</h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332002.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332002.png" alt=""></p>
 <p>嗨呀，是我最喜欢的模拟吗？感觉写的有点shi，以后再改。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span><span class="token string">&lt;iostream></span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span><span class="token string">&lt;string></span></span>
@@ -725,9 +750,9 @@ string <span class="token function">add</span><span class="token punctuation">(<
 <p>2023.4.20</p>
 <h3 id="maximum-width-of-binary-tree"><strong>Maximum Width of Binary Tree</strong></h3>
 <p>二叉树的最大宽度；</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332003.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332003.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332004.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332004.png" alt=""></p>
 <p>我的思路：</p>
 <p>最初想法：层序遍历+新节点添加，发现麻烦了，超时；</p>
 <p>后续想法：利用父节点进行计数，然后一减不就好了；</p>
@@ -776,9 +801,9 @@ string <span class="token function">add</span><span class="token punctuation">(<
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.21</p>
 <h3 id="profitable-schemes"><strong>Profitable Schemes</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332005.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332005.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332006.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332006.png" alt=""></p>
 <p>我的思路：</p>
 <p>对于n个人，存在最小的利益minProfit，两个长度相同的数组，分别存储某个犯罪事件的参与人数和最大价值，想要知道有多少种方案分配人数使利益至少为minProfit。这里动态变化的事两个量，一个就是组合事件构成的价值，另一个是参与组合事件的人数。因此这里给出dp[i][j]的构造：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>+</mo><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>i</mi><mo>−</mo><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><msub><mi>e</mi><mi>p</mi></msub><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo>−</mo><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><msub><mi>e</mi><mi>g</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
@@ -813,9 +838,9 @@ dp[i][j] = dp[i][j] + dp[i-value_p][j-value_g]
 <p>2023.4.22</p>
 <h3 id="最长等差数列"><strong><strong><a href="https://leetcode.cn/problems/longest-arithmetic-subsequence/">最长等差数列</a></strong></strong></h3>
 <p>计算数列内部的最长等差数列，可以不连续；</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332007.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332007.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332008.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332008.png" alt=""></p>
 <p>我的思路：</p>
 <p>首先注意到序列是可以不连续的，因此记忆化搜索是必要的。因此使用dp[i][j]表示以nums[i]结束的序列中，公差为j的等差数列的最长长度。因此得到如下的推导式：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">(</mo><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo separator="true">,</mo><mi>d</mi><mi>p</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mspace width="1em"/><mo stretchy="false">(</mo><mtext>其中</mtext><mi>j</mi><mo>=</mo><mi>n</mi><mi>u</mi><mi>m</mi><mi>s</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo>−</mo><mi>n</mi><mi>u</mi><mi>m</mi><mi>s</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>+</mo><mn>500</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
@@ -839,9 +864,9 @@ dp[i][j] = max(dp[i][j] , dp[k][j]+1) \quad (其中j = nums[i]-nums[k]+500)
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.24</p>
 <h3 id="last-stone-weight"><strong>Last Stone Weight</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332009.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332009.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332010.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332010.png" alt=""></p>
 <p>我的思路：<br>
 利用优先队列实时排序，然后进行层次遍历就可以了。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -870,7 +895,7 @@ dp[i][j] = max(dp[i][j] , dp[k][j]+1) \quad (其中j = nums[i]-nums[k]+500)
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.24</p>
 <h3 id="按字典序排在最后的子串"><strong><strong>按字典序排在最后的子串</strong></strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332011.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332011.png" alt=""></p>
 <p>我的思路：</p>
 <p>字典序最后一个字符串，毫无疑问的是他的左端是全串最小的，而且他一定是一个后缀串。掌握了这些知识后，只需要双指针计算最长最大后缀串即可。这里需要考虑优化问题，即左端不再遍历已经比对过的点。最后的代码如下：</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -900,9 +925,9 @@ dp[i][j] = max(dp[i][j] , dp[k][j]+1) \quad (其中j = nums[i]-nums[k]+500)
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.26</p>
 <h3 id="add-digits"><strong>Add Digits</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332012.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332012.png" alt=""></p>
 <p>范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332013.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332013.png" alt=""></p>
 <p>我的思路：</p>
 <p>首先是递归和非递归的模拟，其次就是新的方法：对于任何一个整数x，当他的各位之和等于y时，存在以下的式子：</p>
 <section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mspace width="1em"/><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
@@ -921,9 +946,9 @@ y \quad = x(mod 9)
     <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="两个非重叠子数组的最大和"><strong><strong>两个非重叠子数组的最大和</strong></strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332014.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332014.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332015.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332015.png" alt=""></p>
 <p>我的思路：</p>
 <p>数据范围较小，因此前缀和+暴力模拟就足够了，之前尝试了dp的做法，发现需要记忆的内容太多了，最后没用滑动窗口都过了，令人感慨。</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -956,9 +981,9 @@ y \quad = x(mod 9)
     <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="bulb-switcher"><strong>Bulb Switcher</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332016.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332016.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332017.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332017.png" alt=""></p>
 <p>我的思路：</p>
 <p>数据范围很大，我还存着侥幸心理试了试暴力+埃氏筛，结果不出所料挂了。看了题解，发现原来这么简单：对于灯泡i而言，只有当他的因子数量为奇数时，才会在最后不被关闭，因此只需要找出所有因子数量是奇数的序号即可。恰好，因子数量是奇数的数字为平方数，因此只需要统计n中的平方数即可；</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -969,9 +994,9 @@ y \quad = x(mod 9)
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.28</p>
 <h3 id="similar-string-groups"><strong>Similar String Groups</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332018.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332018.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332019.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332019.png" alt=""></p>
 <p>我的思路：</p>
 <p>记录一下，第一次做出来hard题，虽然花了一个小时的时间，基本的思路就是构建并查集，对于同一个集合的字符串进行归类操作。在两个字符串的比较上，我使用双指针的方法逼近最优，感觉如果多练一练就能半个小时写完，最后半个小时完全就是修改小错误、小bug；</p>
 <pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">Solution</span> <span class="token punctuation">&#123;</span>
@@ -1034,9 +1059,9 @@ y \quad = x(mod 9)
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.28</p>
 <h3 id="餐盘栈">餐盘栈</h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332020.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332020.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332021.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332021.png" alt=""></p>
 <p>我的思路：</p>
 <p>我擦，连续两道困难题暴力都过了，疑似今天运气很好。整个数据结构中，最小元素为node，代表一个栈，其中包含vector和top。利用size存储最大容量，index存储左端点（即右侧第一个不为空的栈），use_index用于存储第一个存在空余的栈。</p>
 <p>对于push操作和pop操作，首先考虑当前状态是否能进行操作，操作完成后考虑两端点的位置是否合法。对于popAtStack操作，需要考虑两端点的合法性，同时注意空栈情况的处理。</p>
@@ -1120,9 +1145,9 @@ y \quad = x(mod 9)
  */</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>2023.4.29</p>
 <h3 id="checking-existence-of-edge-length-limited-paths"><strong>Checking Existence of Edge Length Limited Paths</strong></h3>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332022.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332022.png" alt=""></p>
 <p>数据范围：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332023.png" alt=""></p>
+<p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xhsioi/blog-img@main/202305011332023.png" alt=""></p>
 <p>我的思路：</p>
 <p>对于每一次的查询，进行地杰斯特拉的最短路搜索，同时存储每个节点最短路径的前驱节点信息，然后对最短路径上各点的边长进行分析，从而确定查询结果。然后自然RE了（甚至是第三个样例的RE了，输完了）</p>
 <p>之后看了评论区的做法，感觉我会做的方法有下面这种：首先，根据并查集的思想构建各个节点的father，然后对各个边长和各个查询根据长度从小到大排序，从初始最短查询开始遍历，判断当前边是否超出标准，以此类推。整体上看，算法优化了每次查询都去反复查询最短边的问题，效果较好。</p>
@@ -1177,11 +1202,23 @@ y \quad = x(mod 9)
     <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98%E6%95%B4%E7%90%86%E2%80%94%E2%80%942023.4&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2023%2F05%2F01%2Fmei-ri-yi-ti-zheng-li-2023-4%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2023/12/15/mei-ri-yi-ti-zheng-li-2023-11/" ><b>01</b> <span>每日一题整理——2023.11</span></a>
+</li><li>
+  <a href="/2023/11/01/mei-ri-yi-ti-zheng-li-2023-10/" ><b>02</b> <span>每日一题整理——2023.10</span></a>
+</li><li>
+  <a href="/2023/05/31/mei-ri-yi-ti-zheng-li-2023-5/" ><b>03</b> <span>每日一题整理——2023-5</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2023/05/31/mei-ri-yi-ti-zheng-li-2023-5/"><small>← 较新</small>每日一题整理——2023-5</a><a href="/2023/04/21/xi-tong-fen-xi-yu-she-ji-fu-xi/"><small>较早 →</small>系统分析与设计复习</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -1203,6 +1240,13 @@ y \quad = x(mod 9)
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
-  <meta name="description" content="xhsioi 的技术笔记，关注智能体评测、检索与大模型训练。">
+  
+  <meta name="description" content="项目地址：https://github.com/JJumSSu/meta-analysis-frontier-LLMs 标签：自动化文献数据库；半自动化文献分析；提示词优化 前言 在之前阅读Tabular Data Un…">
   <title>20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs · xhsioi / notebook</title>
+  
+  <link rel="canonical" href="https://xhsioi.github.io/2025/12/25/zhihu-1987560093085098086/">
+  <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
+  
+  <meta property="og:title" content="20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs · xhsioi / notebook">
+  <meta property="og:description" content="项目地址：https://github.com/JJumSSu/meta-analysis-frontier-LLMs 标签：自动化文献数据库；半自动化文献分析；提示词优化 前言 在之前阅读Tabular Data Un…">
+  <meta property="og:url" content="https://xhsioi.github.io/2025/12/25/zhihu-1987560093085098086/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
+  
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=motion1">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink20">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=motion1" defer></script><script src="/js/companion.js?v=local1" defer></script>
+  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink20" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -22,17 +33,20 @@
       
       <a  href="/categories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg>主题</a>
       
+      <a  href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>项目</a>
+      
       <a  href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-2a7 6 0 0 1 14 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>关于</a>
       
     </nav>
     <div class="tools">
+      <button id="shelf" aria-label="阅读记录与偏好" title="阅读记录与偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
       <button id="music" type="button" aria-label="背景音乐：P5 Style Acid Jazz" title="背景音乐" aria-expanded="false" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
       <button id="sound" type="button" aria-label="交互音效" aria-pressed="false" title="交互音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
       <button id="search-open" type="button" aria-label="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>/</kbd></button>
     </div>
   </div></header>
   <main id="main">
-<article class="reader">
+<article class="reader" >
   <header class="post-header">
     
 <div class="panel-art panel-oracle" aria-hidden="true">
@@ -41,9 +55,20 @@
 
     <div class="banner-copy">
     <div class="row-meta"><a href="/archives/">← 归档</a><span class="meta-dot">/</span><time datetime="2025-12-25">2025.12.25</time></div><h1>20251225论文阅读-A Large-Scale Automated Literature Analysis of Frontier LLMs</h1><div class="post-byline"><span>xhsioi</span><span aria-hidden="true">·</span><span>约 5 分钟阅读</span></div>
-    
+    <div class="chips"><a href="/tags/%E7%BB%BC%E8%BF%B0/"># 综述</a><a href="/tags/%E6%96%87%E7%8C%AE%E5%88%86%E6%9E%90/"># 文献分析</a></div>
     </div>
   </header>
+  
+  <div class="read-tools">
+    <button class="ink-btn" id="save-note">☆ 收藏</button>
+    <button class="ink-btn" data-mode="focus-mode">专注</button>
+    <button class="ink-btn" data-mode="night-mode">夜读</button>
+    <button class="ink-btn" data-copy-url>复制链接</button>
+    <button class="ink-btn" id="resume-note" hidden>继续阅读</button>
+  </div>
+  <div class="page-meter" aria-hidden="true"></div>
+  <div class="quick-read"><button id="jump-toc">目录</button><button id="jump-top">回顶部 ↑</button></div>
+  
   <div class="reading-grid"><aside class="reading-aside"><details open><summary id="toc-label">文章目录</summary><nav id="toc-content" aria-labelledby="toc-label"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="reading-toc-text">前言</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%83%8C%E6%99%AF"><span class="reading-toc-text">背景</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E8%B4%A1%E7%8C%AE"><span class="reading-toc-text">贡献</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B"><span class="reading-toc-text">数据集构建流程</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E8%B4%A8%E9%87%8F%E9%AA%8C%E8%AF%81"><span class="reading-toc-text">数据集质量验证</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B%E4%B8%AD%E7%9A%84tricks"><span class="reading-toc-text">实验过程中的tricks</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B%E4%B8%AD%E5%BE%97%E5%88%B0%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="reading-toc-text">实验过程中得到的结论</span></a><ol class="reading-toc-child"><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#COT%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="reading-toc-text">COT的作用</span></a></li><li class="reading-toc-item reading-toc-level-3"><a class="reading-toc-link" href="#%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="reading-toc-text">少样本学习的作用</span></a></li></ol></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E7%9C%8B%E6%B3%95%E2%80%94%E2%80%94%E5%AF%B9%E8%A1%A8%E6%A0%BC%E7%90%86%E8%A7%A3%E8%80%8C%E8%A8%80"><span class="reading-toc-text">看法——对表格理解而言</span></a></li></ol></nav></details></aside>
     <div class="reading-copy"><div class="prose" id="articleContent"><blockquote>
 <p>原文：<a href="https://zhuanlan.zhihu.com/p/1987560093085098086">知乎专栏</a></p>
@@ -53,7 +78,7 @@
 <h2 id="前言">前言</h2>
 <p>在之前阅读Tabular Data Understanding with LLMs: A Survey of Recent Advances and Challenge（<a href="https://zhuanlan.zhihu.com/p/1987206223586682703%EF%BC%89%E8%BF%99%E7%AF%87%E8%AE%BA%E6%96%87%E7%9A%84%E8%BF%87%E7%A8%8B%E4%B8%AD%EF%BC%8C%E7%BB%99%E5%87%BA%E4%BA%86%E4%B8%80%E4%B8%AA%E8%A1%A8%E6%A0%BC%E7%90%86%E8%A7%A3%E7%9A%84%E6%96%B0%E4%BB%BB%E5%8A%A1%EF%BC%8C%E5%8D%B3%E5%AD%A6%E6%9C%AF%E8%A1%A8%E6%A0%BC%E7%90%86%E8%A7%A3%E3%80%81%E6%95%B4%E5%90%88%E3%80%82%E5%9C%A8%E8%AF%A5%E7%BB%BC%E8%BF%B0%E4%B8%AD%E9%80%89%E6%8B%A9%E4%BA%86%E6%AF%94%E8%BE%83%E6%96%B0%E7%9A%84%E8%BF%99%E4%B8%80%E7%AF%87%E8%BF%9B%E8%A1%8C%E6%B7%B1%E5%85%A5%E9%98%85%E8%AF%BB%E3%80%82">https://zhuanlan.zhihu.com/p/1987206223586682703</a>）这篇论文的过程中，给出了一个表格理解的新任务，即学术表格理解、整合。在该综述中选择了比较新的这一篇进行深入阅读。</p>
 <h2 id="背景">背景</h2>
-<p><img src="/image/studio/87d4387ebacd01575b43c15e.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/87d4387ebacd01575b43c15e.jpg" alt=""></p>
 <p>大模型各个领域的论文数量变化</p>
 <p>在LLM领域，论文发表的速度已经远超人类的研究能力。如图所示，从2023年Q1到2024年Q4，关于LLM评估的论文呈指数级增长。研究者面临的痛点在于：不同的论文使用不同的模型、数据集和提示词配置，手动整合这些实验数据极其耗时。本文正是在这种背景下，探索LLM帮助我们理解LLM研究现状。</p>
 <h2 id="贡献">贡献</h2>
@@ -79,7 +104,7 @@
 </li>
 </ul>
 <h2 id="数据集构建流程">数据集构建流程</h2>
-<p><img src="/image/studio/4bc32e9cbe4b396aa7d04b68.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/4bc32e9cbe4b396aa7d04b68.jpg" alt=""></p>
 <p>数据集构建流程-基础</p>
 <ul>
 <li><strong>预处理与过滤</strong>：由于90%以上的arXiv论文使用<a href="https://zhida.zhihu.com/search?content_id=268174856&amp;content_type=Article&amp;match_order=1&amp;q=LaTeX&amp;zhida_source=entity">LaTeX</a>，系统直接处理<strong>LaTeX源代码</strong>而非PDF，利用正则和Llama-3.1过滤出包含目标模型（如GPT-4, Gemini）的排行榜表格。</li>
@@ -87,7 +112,7 @@
 <li><strong>上下文增强</strong>：这是关键的一步。LLM不仅看表格，还会阅读论文全文，补充表格中未标明的信息（如具体的Prompting方法、<a href="https://zhida.zhihu.com/search?content_id=268174856&amp;content_type=Article&amp;match_order=1&amp;q=few-shot&amp;zhida_source=entity">few-shot</a>的数量）。</li>
 <li><strong>描述生成</strong>：如果LLM不了解某个数据集，它会自动追踪论文中的引用，找到原数据集论文的arXiv页面进行摘要生成。</li>
 </ul>
-<p><img src="/image/studio/325111bd6df8f33c19d2fc12.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/325111bd6df8f33c19d2fc12.jpg" alt=""></p>
 <p>数据集构建流程-数据增强/补充</p>
 <h2 id="数据集质量验证">数据集质量验证</h2>
 <p>为了证明自动提取的数据是靠谱的，作者进行了两项验证：</p>
@@ -95,7 +120,7 @@
 <li><strong>人工校验</strong>：邀请两位NLP博士生对采样记录进行审核。结果显示，模型名称和指标提取的准确率达到100%，数值准确率98.8%，证明了自动化的可靠性。</li>
 <li><strong>复现经典研究</strong>：作者利用LLMEVALDB成功复现了Sprague等人(2024)的手动分析结论，即CoT在数学和符号推理任务中最为有效，这从逻辑上验证了数据集的科研价值。</li>
 </ul>
-<p><img src="/image/studio/2cc22748c750c5928006e940.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/2cc22748c750c5928006e940.jpg" alt=""></p>
 <h2 id="实验过程中的tricks">实验过程中的tricks</h2>
 <ul>
 <li><strong>利用LaTeX而非PDF</strong>：LaTeX能保留表格的逻辑结构，极大降低了OCR解析错误。</li>
@@ -112,25 +137,37 @@
 <li>CoT 在数学任务中显著提升性能，中位数和平均数的改善均超过了整体中位数；</li>
 <li>在推理类别中，与其它推理任务相比，CoT 在符号推理任务上相对于直接提示显示了显著提升（这里的好坏是通过大部分实验结果分布在高增益区域所决定的）；</li>
 </ul>
-<p><img src="/image/studio/1b4a2a7daba16026c61e7f90.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/1b4a2a7daba16026c61e7f90.jpg" alt=""></p>
 <h3 id="少样本学习的作用">少样本学习的作用</h3>
 <p>结论：</p>
 <ul>
 <li>ICL 在数学任务上仅显示出适度的优势；</li>
 <li>CL 在<a href="https://zhida.zhihu.com/search?content_id=268174856&amp;content_type=Article&amp;match_order=1&amp;q=coding&amp;zhida_source=entity">coding</a>和多模态应用方面表现出更显著的改进，尽管在不同案例中的性能存在较大差异。这种差异可能由于多模态任务的广泛范围，包括语音和图像处理。</li>
 </ul>
-<p><img src="/image/studio/1b4a2a7daba16026c61e7f90.jpg" alt=""></p>
+<p><img loading="lazy" src="/image/studio/1b4a2a7daba16026c61e7f90.jpg" alt=""></p>
 <ul>
 <li>COT和ICL的相互作用：在COT中添加shot可以提高效果，但是COT之外的shot是很难对COT产生优化的；</li>
 </ul>
 <h2 id="看法——对表格理解而言">看法——对表格理解而言</h2>
 <p>因为有开源的代码，或许可以包装成一个工具用于最终的论文分析系统。总之应该是有很大的发展空间，后续的table agent训练可以看看。</p>
 </div>
+    
+<div class="byline-links"><a href="mailto:xhsioi@foxmail.com?subject=%E7%AC%94%E8%AE%B0%E5%8B%98%E8%AF%AF%EF%BC%9A20251225%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-A%20Large-Scale%20Automated%20Literature%20Analysis%20of%20Frontier%20LLMs&amp;body=https%3A%2F%2Fxhsioi.github.io%2F2025%2F12%2F25%2Fzhihu-1987560093085098086%2F">报告勘误 ↗</a> · 引用请注明作者及原文链接</div>
+
+<section class="route"><h3>相关笔记 / NEXT</h3><ol class="route-links"><li>
+  <a href="/2025/12/22/zhihu-1986532539326825883/" ><b>01</b> <span>Mid-Training of Large Language Models: A Survey</span></a>
+</li><li>
+  <a href="/2026/01/14/zhihu-1994823798160106789/" ><b>02</b> <span>Conditional Memory via Scalable Lookup</span></a>
+</li><li>
+  <a href="/2026/01/05/zhihu-1991533513304982013/" ><b>03</b> <span>RECURSIVE LANGUAGE MODELS</span></a>
+</li></ol>
+</section>
+
     <nav class="post-nav" aria-label="相邻文章"><a href="/2025/12/26/zhihu-1987921859023509264/"><small>← 较新</small>20251226论文阅读-MemEvolve: Meta-Evolution of Agent Memory Systems</a><a href="/2025/12/24/zhihu-1987206223586682703/"><small>较早 →</small>20251224论文阅读-Tabular Data Understanding with LLMs: A Survey of Recent Advances and Challenge</a></nav></div>
   </div>
 </article>
 </main>
-  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><b>XHSIOI / NOTEBOOK</b><a href="/friends/">友链</a><a href="/contact/">联系</a><a href="/atom.xml">订阅 Atom</a><a href="https://github.com/xhsioi">GitHub ↗</a></div></footer>
   <aside id="companion" aria-label="桌宠" data-side="right">
   <button id="pet" type="button" aria-expanded="false" aria-controls="pet-menu" aria-label="猫猫桌宠，点击互动或拖动换边" title="点我互动，拖动换边">
     
@@ -152,6 +189,13 @@
   <div class="music-controls"><button type="button" id="playback">播放</button><label>音量 <input type="range" id="volume" min="0" max="100" value="10"></label><output for="volume">10%</output></div>
   <small id="music-status" role="status"></small>
 </aside>
+<dialog id="library" class="library-box" aria-labelledby="lib-title">
+  <form method="dialog" class="search-head"><h2 id="lib-title">阅读档案 <i>LOG</i></h2><button aria-label="关闭阅读档案">×</button></form>
+  <div class="read-tools"><button class="ink-btn" data-mode="focus-mode">专注</button><button class="ink-btn" data-mode="night-mode">夜读</button></div>
+  <p id="visit-count"></p><h3>我的收藏</h3><div id="saved-notes"></div>
+  <h3>最近阅读</h3><div id="seen-notes"></div>
+  <button id="erase-notes" class="text-link">清空阅读记录与收藏</button>
+</dialog>
 <dialog id="site-search" data-src="/search.xml" aria-labelledby="search-title">
     <form method="dialog"><div class="search-head"><strong id="search-title">搜索笔记 <i>SEARCH!</i></strong><button aria-label="关闭搜索">×</button></div></form>
     <label class="sr" for="search-query">关键词</label><input id="search-query" type="search" placeholder="试试：强化学习、检索、Agent" autocomplete="off">

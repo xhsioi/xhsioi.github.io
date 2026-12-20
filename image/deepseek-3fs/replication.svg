@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" viewBox="0 0 720 426" width="1440" height="852" role="img" aria-label="CRAQ 覆盖写时序与中间节点读重试机制">
+  <rect width="720" height="100%" fill="white"/>
+  <defs>
+    <marker id="arr4-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#006A69"/>
+    </marker>
+    <marker id="arr4-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#111418"/>
+    </marker>
+  </defs>
+
+  
+  <text x="26" y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4B5563">时间</text>
+  <line x1="26" y1="52" x2="26" y2="274" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr4-dark)"/>
+
+  
+  <rect x="86" y="16" width="128" height="38" rx="4" fill="#F4F6F8" stroke="#111418" stroke-width="1.5"/>
+  <text x="150" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111418">A · 链头</text>
+
+  <rect x="316" y="16" width="128" height="38" rx="4" fill="#F4F6F8" stroke="#111418" stroke-width="1.5"/>
+  <text x="380" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111418">B · 中间节点</text>
+
+  <rect x="546" y="16" width="128" height="38" rx="4" fill="#F4F6F8" stroke="#111418" stroke-width="1.5"/>
+  <text x="610" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111418">C · 链尾</text>
+
+  
+  <line x1="150" y1="54" x2="150" y2="282" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="380" y1="54" x2="380" y2="282" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="610" y1="54" x2="610" y2="144" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="610" y1="190" x2="610" y2="282" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  
+  <text x="140" y="96" text-anchor="end" font-size="12.5" fill="#2D343E">写 v2（保留 v1）</text>
+  <line x1="154" y1="92" x2="366" y2="92" stroke="#006A69" stroke-width="2.2" marker-end="url(#arr4-teal)"/>
+  <text x="260" y="81" text-anchor="middle" font-size="12.5" font-weight="600" fill="#005251">1. 转发 v2</text>
+
+  
+  <rect x="372" y="92" width="16" height="124" rx="3" fill="#B41136"/>
+  <text x="362" y="158" text-anchor="end" font-size="12.5" font-weight="700" fill="#8F0D2A">B 处于待提交窗口</text>
+
+  
+  <line x1="392" y1="126" x2="604" y2="126" stroke="#006A69" stroke-width="2.2" marker-end="url(#arr4-teal)"/>
+  <text x="498" y="115" text-anchor="middle" font-size="12.5" font-weight="600" fill="#005251">2. 转发 v2</text>
+
+  
+  <rect x="526" y="144" width="168" height="46" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.8"/>
+  <text x="610" y="164" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">3. C 提交 v2</text>
+  <text x="610" y="182" text-anchor="middle" font-size="12" fill="#2D343E">此时可从 C 读到 v2</text>
+
+  
+  <line x1="604" y1="216" x2="394" y2="216" stroke="#111418" stroke-width="2" marker-end="url(#arr4-dark)"/>
+  <text x="498" y="205" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111418">4. 提交确认回传</text>
+
+  
+  <line x1="374" y1="254" x2="156" y2="254" stroke="#111418" stroke-width="2" marker-end="url(#arr4-dark)"/>
+  <text x="265" y="243" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111418">5. 提交确认回传</text>
+
+  
+  <rect x="20" y="300" width="680" height="114" rx="5" fill="#FDF2F4" stroke="#B41136" stroke-width="1.4"/>
+  <text x="38" y="325" font-size="13.5" font-weight="700" fill="#8F0D2A">为什么 B 在待提交窗口（红色区间）不能直接返回旧版本 v1？</text>
+  <text x="38" y="349" font-size="12.5" fill="#2D343E">• B 仅靠本地状态无法判断 C 是否已完成第 3 步提交。</text>
+  <text x="38" y="372" font-size="12.5" fill="#2D343E">• 若客户端 1 已从 C 读到 v2，随后客户端 2 从 B 读到 v1，就会出现“先读新值、后读旧值”的倒退。</text>
+  <text x="38" y="395" font-size="12.5" font-weight="700" fill="#8F0D2A">• 3FS 默认让 B 通知客户端稍后重试；第 4 步确认到达后，A、B、C 均可直接响应读请求。</text>
+</svg>

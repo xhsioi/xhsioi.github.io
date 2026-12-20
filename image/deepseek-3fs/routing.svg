@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" viewBox="0 0 720 360" width="1440" height="720" role="img" aria-label="从文件字节偏移到 SSD 物理地址的四级定位映射流程">
+  <rect width="720" height="100%" fill="white"/>
+  <defs>
+    <marker id="arrm-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#111418"/>
+    </marker>
+    <marker id="arrm-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#006A69"/>
+    </marker>
+    <marker id="arrm-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#B41136"/>
+    </marker>
+  </defs>
+
+  
+  <rect x="16" y="14" width="468" height="28" rx="4" fill="#EDF7F6"/>
+  <text x="250" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#005251">客户端本地内存计算（零元数据网络往返）</text>
+  <rect x="502" y="14" width="202" height="28" rx="4" fill="#FDF2F4"/>
+  <text x="603" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#8F0D2A">块服务器本机定位</text>
+
+  
+  <rect x="16" y="56" width="136" height="170" rx="5" fill="#F7F9FA" stroke="#111418" stroke-width="1.5"/>
+  <text x="84" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111418">1. 切分块号</text>
+  <text x="84" y="106" text-anchor="middle" font-size="12" fill="#4B5563">输入偏移量</text>
+  <text x="84" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#111418">[480, 608) KiB</text>
+  <text x="84" y="150" text-anchor="middle" font-size="12" fill="#4B5563">按 512 KiB 整除</text>
+  <text x="84" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#005251">chunk 0 (32K)</text>
+  <text x="84" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#005251">chunk 1 (96K)</text>
+
+  
+  <line x1="152" y1="141" x2="176" y2="141" stroke="#006A69" stroke-width="1.8" marker-end="url(#arrm-teal)"/>
+
+  
+  <rect x="182" y="56" width="136" height="170" rx="5" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="250" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">2. 种子算链号</text>
+  <text x="250" y="106" text-anchor="middle" font-size="12" fill="#2D343E">inode 布局参数</text>
+  <text x="250" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#005251">seed + stripe=4</text>
+  <text x="250" y="150" text-anchor="middle" font-size="12" fill="#2D343E">确定性选链条带</text>
+  <text x="250" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">chunk 0 → 链 12</text>
+  <text x="250" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">chunk 1 → 链 47</text>
+
+  
+  <line x1="318" y1="141" x2="342" y2="141" stroke="#006A69" stroke-width="1.8" marker-end="url(#arrm-teal)"/>
+
+  
+  <rect x="348" y="56" width="136" height="170" rx="5" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="416" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">3. 查链映射表</text>
+  <text x="416" y="106" text-anchor="middle" font-size="12" fill="#2D343E">本地缓存成员表</text>
+  <text x="416" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#005251">含 chain_version</text>
+  <text x="416" y="150" text-anchor="middle" font-size="12" fill="#2D343E">任选可用副本</text>
+  <text x="416" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">链 12 → 节点 A</text>
+  <text x="416" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">链 47 → 节点 B</text>
+
+  
+  <line x1="484" y1="141" x2="508" y2="141" stroke="#B41136" stroke-width="2" marker-end="url(#arrm-red)"/>
+
+  
+  <rect x="514" y="56" width="190" height="170" rx="5" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="609" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">4. 查 RocksDB 读盘</text>
+  <text x="609" y="106" text-anchor="middle" font-size="12" fill="#2D343E">校验 chain_version</text>
+  <text x="609" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#8F0D2A">查 (chain, inode, chunk)</text>
+  <text x="609" y="154" text-anchor="middle" font-size="12" fill="#2D343E">映射至预分配大文件偏移</text>
+  <text x="609" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">Direct I/O 读取 SSD</text>
+  <text x="609" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111418">RDMA WRITE 写回内存</text>
+
+  
+  <line x1="16" y1="252" x2="704" y2="252" stroke="#D5DCE2" stroke-width="1"/>
+  <text x="16" y="280" font-size="13.5" font-weight="700" fill="#111418">两层解耦的关键点</text>
+  <text x="16" y="306" font-size="12.5" fill="#005251"><tspan font-weight="700">静态层（步骤 1～2）：</tspan>文件创建时固定 chunk_size、seed 与条带范围，任意客户端算出的链号完全一致。</text>
+  <text x="16" y="332" font-size="12.5" fill="#8F0D2A"><tspan font-weight="700">动态层（步骤 3～4）：</tspan>节点上下线时集群管理器只更新链映射表并递增版本号，旧路由会在步骤 4 被拒绝并触发刷新。</text>
+</svg>

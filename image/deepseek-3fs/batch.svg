@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" viewBox="0 0 720 385" width="1440" height="770" role="img" aria-label="USRBIO 批量读取的拆分、按目标节点合并与 32 名额限流">
+  <rect width="720" height="100%" fill="white"/>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#111418"/>
+    </marker>
+    <marker id="arr2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#006A69"/>
+    </marker>
+    <marker id="arr2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#B41136"/>
+    </marker>
+  </defs>
+
+  
+  <text x="16" y="28" font-size="14" font-weight="700" fill="#111418">1. 应用提交同一批次（Ior 队列）</text>
+  <text x="272" y="28" font-size="14" font-weight="700" fill="#111418">2. 按 512 KiB 块边界拆分</text>
+  <text x="504" y="28" font-size="14" font-weight="700" fill="#111418">3. 按目标服务器合并 RPC</text>
+  <line x1="16" y1="40" x2="704" y2="40" stroke="#D5DCE2" stroke-width="1"/>
+
+  
+  <rect x="16" y="60" width="216" height="86" rx="5" fill="#F7F9FA" stroke="#111418" stroke-width="1.5"/>
+  <text x="30" y="86" font-size="14" font-weight="700" fill="#111418">请求 1（跨块读）</text>
+  <text x="30" y="108" font-size="13" fill="#2D343E">区间 [480, 608) KiB</text>
+  <text x="30" y="130" font-size="12.5" fill="#4B5563">共 128 KiB，跨 512 KiB 块界</text>
+
+  <rect x="16" y="180" width="216" height="74" rx="5" fill="#F7F9FA" stroke="#111418" stroke-width="1.5"/>
+  <text x="30" y="208" font-size="14" font-weight="700" fill="#111418">请求 2（独立读 X）</text>
+  <text x="30" y="232" font-size="13" fill="#2D343E">目标块同样位于服务器 A</text>
+
+  
+  <rect x="272" y="56" width="184" height="56" rx="5" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="364" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">块 1：96 KiB</text>
+  <text x="364" y="100" text-anchor="middle" font-size="12.5" fill="#2D343E">归属：服务器 B</text>
+
+  <rect x="272" y="126" width="184" height="56" rx="5" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="364" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">块 0：32 KiB</text>
+  <text x="364" y="170" text-anchor="middle" font-size="12.5" fill="#2D343E">归属：服务器 A</text>
+
+  <rect x="272" y="196" width="184" height="56" rx="5" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="364" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">数据段 X</text>
+  <text x="364" y="240" text-anchor="middle" font-size="12.5" fill="#2D343E">归属：服务器 A</text>
+
+  
+  <line x1="232" y1="84" x2="266" y2="84" stroke="#111418" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <path d="M 232 124 L 252 124 L 252 154 L 266 154" fill="none" stroke="#111418" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="232" y1="224" x2="266" y2="224" stroke="#111418" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  
+  <rect x="504" y="56" width="200" height="76" rx="5" fill="#FDF2F4" stroke="#B41136" stroke-width="2"/>
+  <text x="604" y="81" text-anchor="middle" font-size="14" font-weight="700" fill="#8F0D2A">1 次 RPC → 服务器 B</text>
+  <text x="604" y="102" text-anchor="middle" font-size="13" fill="#2D343E">包含：块 1 (96 KiB)</text>
+  <text x="604" y="121" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8F0D2A">占 1 个 RDMA 接收名额</text>
+
+  <rect x="504" y="154" width="200" height="98" rx="5" fill="#EDF7F6" stroke="#006A69" stroke-width="2"/>
+  <text x="604" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">1 次 RPC → 服务器 A</text>
+  <text x="604" y="206" text-anchor="middle" font-size="13" fill="#2D343E">打包：块 0 (32 KiB) + X</text>
+  <text x="604" y="230" text-anchor="middle" font-size="12.5" font-weight="600" fill="#005251">仅占 1 个 RDMA 接收名额</text>
+
+  
+  <line x1="456" y1="84" x2="498" y2="84" stroke="#B41136" stroke-width="1.8" marker-end="url(#arr2-red)"/>
+  <path d="M 456 154 L 480 154 L 480 184 L 498 184" fill="none" stroke="#006A69" stroke-width="1.8" marker-end="url(#arr2-teal)"/>
+  <line x1="456" y1="224" x2="498" y2="224" stroke="#006A69" stroke-width="1.8" marker-end="url(#arr2-teal)"/>
+
+  
+  <line x1="16" y1="286" x2="704" y2="286" stroke="#D5DCE2" stroke-width="1"/>
+  <text x="16" y="314" font-size="13.5" font-weight="700" fill="#111418">为什么合并 RPC 很关键？</text>
+  <text x="16" y="338" font-size="13" fill="#2D343E">• 合并的是网络调用，A 上的两段数据在 SSD 上仍可以不连续。</text>
+  <text x="16" y="362" font-size="13" fill="#2D343E">• 为防止多对一拥塞（incast），客户端最多同时放行 32 个 RDMA 写许可；合并后 3 段读只占 2 个名额。</text>
+</svg>

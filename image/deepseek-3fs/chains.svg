@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" viewBox="0 0 720 400" width="1440" height="800" role="img" aria-label="简单固定分组与 BIBD 链映射表在节点 A 故障时的流量对比">
+  <rect width="720" height="100%" fill="white"/>
+  
+  <text x="16" y="28" font-size="15" font-weight="700" fill="#8F0D2A">对比：简单固定三副本组</text>
+  <text x="16" y="48" font-size="13" fill="#4B5563">A 的数据全存在固定搭档 B、C 上</text>
+
+  <rect x="16" y="68" width="210" height="176" rx="5" fill="#F7F9FA" stroke="#D5DCE2" stroke-width="1.2"/>
+  <text x="121" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#4B5563">受影响的所有链均含 A/B/C</text>
+
+  <rect x="46" y="106" width="150" height="34" rx="4" fill="#B41136"/>
+  <text x="121" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">节点 A（故障）</text>
+
+  <rect x="46" y="150" width="150" height="34" rx="4" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="121" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">节点 B（承接 +50%）</text>
+
+  <rect x="46" y="194" width="150" height="34" rx="4" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="121" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">节点 C（承接 +50%）</text>
+
+  <text x="16" y="274" font-size="13.5" font-weight="700" fill="#8F0D2A">结果：负载集中</text>
+  <text x="16" y="298" font-size="13" fill="#2D343E">A 宕机后，原流量全压到 B、C，</text>
+  <text x="16" y="320" font-size="13" fill="#2D343E">其余 D、E、F、G 完全帮不上忙。</text>
+
+  
+  <line x1="252" y1="16" x2="252" y2="380" stroke="#D5DCE2" stroke-width="1.5"/>
+
+  
+  <text x="276" y="28" font-size="15" font-weight="700" fill="#005251">3FS 方案：BIBD 链映射表（论文表 4，7 节点 7 链）</text>
+  <text x="276" y="48" font-size="13" fill="#4B5563">任意两台机器在表中恰好共同出现 1 次（共 7×6÷2 = 21 对）</text>
+
+  
+  <text x="292" y="116" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4B5563">链头</text>
+  <text x="292" y="160" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4B5563">链中</text>
+  <text x="292" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4B5563">链尾</text>
+
+  
+  
+  <text x="342" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#005251">链1</text>
+  <rect x="319" y="94" width="46" height="34" rx="4" fill="#B41136"/>
+  <text x="342" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+  <rect x="319" y="138" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="342" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">B</text>
+  <rect x="319" y="182" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="342" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">C</text>
+
+  
+  <text x="398" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#005251">链2</text>
+  <rect x="375" y="94" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="398" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">E</text>
+  <rect x="375" y="138" width="46" height="34" rx="4" fill="#B41136"/>
+  <text x="398" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+  <rect x="375" y="182" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="398" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">D</text>
+
+  
+  <text x="454" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#005251">链3</text>
+  <rect x="431" y="94" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="454" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">F</text>
+  <rect x="431" y="138" width="46" height="34" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="454" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#005251">G</text>
+  <rect x="431" y="182" width="46" height="34" rx="4" fill="#B41136"/>
+  <text x="454" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+
+  
+  <text x="510" y="84" text-anchor="middle" font-size="13" fill="#4B5563">链4</text>
+  <rect x="487" y="94" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="510" y="116" text-anchor="middle" font-size="14" fill="#4B5563">B</text>
+  <rect x="487" y="138" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="510" y="160" text-anchor="middle" font-size="14" fill="#4B5563">D</text>
+  <rect x="487" y="182" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="510" y="204" text-anchor="middle" font-size="14" fill="#4B5563">F</text>
+
+  
+  <text x="566" y="84" text-anchor="middle" font-size="13" fill="#4B5563">链5</text>
+  <rect x="543" y="94" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="566" y="116" text-anchor="middle" font-size="14" fill="#4B5563">G</text>
+  <rect x="543" y="138" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="566" y="160" text-anchor="middle" font-size="14" fill="#4B5563">E</text>
+  <rect x="543" y="182" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="566" y="204" text-anchor="middle" font-size="14" fill="#4B5563">B</text>
+
+  
+  <text x="622" y="84" text-anchor="middle" font-size="13" fill="#4B5563">链6</text>
+  <rect x="599" y="94" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="622" y="116" text-anchor="middle" font-size="14" fill="#4B5563">D</text>
+  <rect x="599" y="138" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="622" y="160" text-anchor="middle" font-size="14" fill="#4B5563">C</text>
+  <rect x="599" y="182" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="622" y="204" text-anchor="middle" font-size="14" fill="#4B5563">G</text>
+
+  
+  <text x="678" y="84" text-anchor="middle" font-size="13" fill="#4B5563">链7</text>
+  <rect x="655" y="94" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="678" y="116" text-anchor="middle" font-size="14" fill="#4B5563">C</text>
+  <rect x="655" y="138" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="678" y="160" text-anchor="middle" font-size="14" fill="#4B5563">F</text>
+  <rect x="655" y="182" width="46" height="34" rx="4" fill="#F1F4F7"/>
+  <text x="678" y="204" text-anchor="middle" font-size="14" fill="#4B5563">E</text>
+
+  
+  <line x1="276" y1="240" x2="704" y2="240" stroke="#D5DCE2" stroke-width="1"/>
+  <text x="276" y="268" font-size="13.5" font-weight="700" fill="#005251">结果：A 故障后，受影响的 3 条链由其余 6 台机器平摊</text>
+  <rect x="276" y="284" width="132" height="38" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.2"/>
+  <text x="342" y="308" text-anchor="middle" font-size="13.5" font-weight="600" fill="#005251">链 1 → B, C</text>
+  <rect x="424" y="284" width="132" height="38" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.2"/>
+  <text x="490" y="308" text-anchor="middle" font-size="13.5" font-weight="600" fill="#005251">链 2 → E, D</text>
+  <rect x="572" y="284" width="132" height="38" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.2"/>
+  <text x="638" y="308" text-anchor="middle" font-size="13.5" font-weight="600" fill="#005251">链 3 → F, G</text>
+  <text x="276" y="350" font-size="13" fill="#2D343E">B~G 每台仅多承接 1/6（约 16.7%）的额外读流量，</text>
+  <text x="276" y="370" font-size="13" fill="#2D343E">且对 7 节点中任意一台故障均成立。</text>
+</svg>

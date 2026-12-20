@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" viewBox="0 0 720 385" width="1440" height="770" role="img" aria-label="512 KiB 数据块在双副本与 8+2 纠删码之间的转换规则">
+  <rect width="720" height="100%" fill="white"/>
+  <defs>
+    <marker id="arr5-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#006A69"/>
+    </marker>
+    <marker id="arr5-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#B41136"/>
+    </marker>
+  </defs>
+
+  
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111418">双副本模式（适合热写、未满尾块、局部改写）</text>
+  <text x="700" y="28" text-anchor="end" font-size="14" font-weight="700" fill="#111418" font-family="Consolas, Microsoft YaHei, monospace">占用 1,024 KiB（冗余 +100%）</text>
+
+  <rect x="20" y="42" width="332" height="52" rx="5" fill="#F1F4F7" stroke="#111418" stroke-width="1.5"/>
+  <text x="186" y="73" text-anchor="middle" font-size="14.5" font-weight="700" fill="#111418">副本 1 · 512 KiB</text>
+
+  <rect x="368" y="42" width="332" height="52" rx="5" fill="#F1F4F7" stroke="#111418" stroke-width="1.5"/>
+  <text x="534" y="73" text-anchor="middle" font-size="14.5" font-weight="700" fill="#111418">副本 2 · 512 KiB</text>
+
+  
+  <line x1="120" y1="106" x2="120" y2="196" stroke="#006A69" stroke-width="2.2" marker-end="url(#arr5-teal)"/>
+  <text x="136" y="136" font-size="13.5" font-weight="700" fill="#005251">后台转码为 EC</text>
+  <text x="136" y="158" font-size="12.5" fill="#2D343E">条件：块已写满，且静默</text>
+  <text x="136" y="177" font-size="12.5" fill="#2D343E">一段时间（如 30 分钟）</text>
+
+  <line x1="600" y1="196" x2="600" y2="106" stroke="#B41136" stroke-width="2.2" marker-end="url(#arr5-red)"/>
+  <text x="584" y="136" text-anchor="end" font-size="13.5" font-weight="700" fill="#8F0D2A">局部改写前转回副本</text>
+  <text x="584" y="158" text-anchor="end" font-size="12.5" fill="#2D343E">避免 4 KiB 小改写引发</text>
+  <text x="584" y="177" text-anchor="end" font-size="12.5" fill="#2D343E">跨多节点的数据/校验协调</text>
+
+  
+  <text x="20" y="226" font-size="15" font-weight="700" fill="#111418">8 + 2 纠删码模式（适合写满后的冷数据）</text>
+  <text x="700" y="226" text-anchor="end" font-size="14" font-weight="700" fill="#005251" font-family="Consolas, Microsoft YaHei, monospace">占用 640 KiB（冗余 +25%）</text>
+
+  
+  <rect x="20"  y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="51"  y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D1</text>
+  <rect x="88"  y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="119" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D2</text>
+  <rect x="156" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="187" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D3</text>
+  <rect x="224" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="255" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D4</text>
+  <rect x="292" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="323" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D5</text>
+  <rect x="360" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="391" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D6</text>
+  <rect x="428" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="459" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D7</text>
+  <rect x="496" y="242" width="62" height="48" rx="4" fill="#EDF7F6" stroke="#006A69" stroke-width="1.5"/>
+  <text x="527" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#005251">D8</text>
+
+  
+  <rect x="570" y="242" width="62" height="48" rx="4" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="601" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">P1</text>
+  <rect x="638" y="242" width="62" height="48" rx="4" fill="#FDF2F4" stroke="#B41136" stroke-width="1.5"/>
+  <text x="669" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8F0D2A">P2</text>
+
+  
+  <text x="289" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#005251">8 个数据片 × 64 KiB</text>
+  <text x="635" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#8F0D2A">2 个校验片 × 64 KiB</text>
+
+  <line x1="20" y1="334" x2="700" y2="334" stroke="#D5DCE2" stroke-width="1"/>
+  <text x="20" y="360" font-size="13" fill="#2D343E"><tspan font-weight="700" fill="#111418">抗长尾读取策略：</tspan>读 EC 块时并发拉取 8 片数据 + 1 片校验（共 9 片），最先返回的任意 8 片即可还原数据。</text>
+</svg>

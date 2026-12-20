@@ -4,22 +4,22 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
   
-  <meta name="description" content="软件工程硕士在读，做过智能体评测、检索排序和大模型训练。">
+  <meta name="description" content="软件工程硕士在读。这里放着我读论文时记的笔记，也有几年前参加比赛留下的长篇复盘。">
   <title>关于 · xhsioi / notebook</title>
   
   <link rel="canonical" href="https://xhsioi.github.io/about/">
   <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
   
   <meta property="og:title" content="关于 · xhsioi / notebook">
-  <meta property="og:description" content="软件工程硕士在读，做过智能体评测、检索排序和大模型训练。">
+  <meta property="og:description" content="软件工程硕士在读。这里放着我读论文时记的笔记，也有几年前参加比赛留下的长篇复盘。">
   <meta property="og:url" content="https://xhsioi.github.io/about/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink22">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
+  <script src="/js/notebook.js?v=ink22" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink22" defer></script><script src="/js/cursor.js?v=ink22" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -52,37 +52,39 @@
   <img src="/medias/panels/violet.webp" width="1100" height="600" alt="" fetchpriority="high">
 </div>
 
+
     <div class="banner-copy">
       <div class="profile-banner">
         <img src="/medias/avatars/avatar.jpg" width="48" height="48" alt="xhsioi 的头像">
         <span class="eyebrow">04 / ABOUT</span>
       </div>
-      <h1>你好，我是 xhsioi。</h1><p>软件工程硕士在读，做过智能体评测、检索排序和大模型训练。</p>
+      <h1>你好，我是 xhsioi。</h1><p>软件工程硕士在读。这里放着我读论文时记的笔记，也有几年前参加比赛留下的长篇复盘。</p>
     </div>
   </header>
   <div class="page-body">
     <section class="about-tile career-card" aria-labelledby="career-title">
-      <h2 id="career-title">求职方向</h2>
-      <p><strong>2027 届 · 大模型算法（Agent / 搜广推）</strong></p>
-      <p>如果你的团队正在招智能体、检索排序或大模型训练方向的同学，欢迎来信聊聊。</p>
+      <h2 id="career-title">我在找 2027 届算法岗</h2>
+      <p>想继续做智能体评测和训练，也在看搜索、广告和推荐方向的机会。如果你们团队正好在招人，欢迎发邮件给我。</p>
       <a class="text-link" href="mailto:xhsioi@foxmail.com">xhsioi@foxmail.com</a>
+      <button class="ink-btn" data-email="xhsioi@foxmail.com">复制邮箱</button>
     </section>
-    <div class="prose"><div class="case-links"><a class="ink-btn" href="/projects/">查看项目档案 ↗</a><button class="ink-btn" data-email="xhsioi@foxmail.com">复制邮箱</button></div>
-    <h2 id="experience">实习经历</h2>
+    <div class="prose"><p>最近我在百度做智能体评测。有些任务要求模型交一份文件。它在对话里说“做完了”，不代表文件真的交了。我得去看它留下的文件，再对照它操作的每一步，找出问题出在哪儿。</p>
+<p>我还在做<a href="/projects/#papers">论文问答</a>和<a href="/projects/#reports">长报告抽取</a>。往前翻几年的笔记，画风就不太一样了。那会儿我在为<a href="/projects/#robot">怎么让几台机器人少撞几次墙</a>发愁。</p>
+<h2 id="experience">实习经历</h2>
 <h3 id="百度-·-大模型算法实习生">百度 · 大模型算法实习生</h3>
 <p><em>2026.07 起 · 智能体评测</em></p>
-<p>负责复现公开基准 Toolathlon-Verified，把任务运行适配到 Harbor，并对齐官方评分口径。独立实现任务生成、评分和结果汇总的核心模块；遇到失分时，结合执行轨迹和交付物判断是哪一步出了问题。</p>
+<p>我把 Toolathlon-Verified 的任务接到 Harbor 上，逐项核对评分结果。我还写了生成任务、打分和汇总结果的代码。像“文件有没有交”这种问题，程序就能查；文件内容有没有答到点上，再交给模型判断。</p>
 <h3 id="百度-·-NLP-算法实习生">百度 · NLP 算法实习生</h3>
 <p><em>2026.04–2026.06 · 文档质量与内容生成</em></p>
-<p>参与文档质量评分规则设计和模型训练，区分题文不符、内容缺失等问题。为检索增强的内容生成流程编写批量推理验证脚本，便于逐段排查问题。</p>
+<p>我参与了文档质检模型的训练。标题和正文对不上、文章写到一半就结束，这两种情况各扣几分，是我参与制定评分规则时要考虑的问题。另外写了个批量验证脚本，可以只跑一小批样本，分别看检索、生成和后处理的结果。</p>
 <h3 id="快手-·-大模型算法实习生">快手 · 大模型算法实习生</h3>
 <p><em>2025.10–2026.02 · 检索排序与工具调用</em></p>
-<p>提出向量检索方案，负责 Embedding 和 Reranker 的领域微调。为容易混淆的场景构造难负例，用召回指标和人工抽样检查效果；也做过工具调用的强化学习训练。</p>
+<p>我提出用向量检索来匹配用户会话和业务场景，负责微调 Embedding 和 Reranker。两段话用词很像，用户想解决的问题却不同，我会把这样的例子挑出来做难负样本。也做过工具调用的强化学习训练。</p>
 <h3 id="作业帮-·-大模型算法实习生">作业帮 · 大模型算法实习生</h3>
-<p><em>2025.05–2025.08 · 领域微调与数学推理</em></p>
-<p>负责领域数据清洗和训练流程，完成 32B 模型的全量微调。训练过给解题步骤打分的模型，并把过程奖励用于数学推理训练。</p>
-<h2 id="项目与奖项">项目与奖项</h2>
-<p>做过面向论文的多智能体问答系统。我把问题拆解、正文和表格检索、证据汇总分成几个可回放的阶段，方便查清报告里的结论来自哪里。曾获国家奖学金，也曾带队获得 CAIL 司法考试主观题赛道三等奖。</p>
+<p><em>2025.05–2025.08 · 理科解题与数学推理</em></p>
+<p>我清洗了理科解题数据，做了 Qwen2.5-32B 的全量微调。后来又训练了一个能给解题步骤打分的模型，把每一步的反馈用到数学推理训练里。</p>
+<h2 id="读书和比赛">读书和比赛</h2>
+<p>读书期间拿过国家奖学金。2024 年我带队参加了 <a href="/projects/#cail">CAIL 司法考试主观题比赛</a>，拿了三等奖。那一年还和队友做了<a href="/projects/#finance">财务问答</a>，相关的发明专利已经授权。</p>
 <h2 id="从这几篇读起">从这几篇读起</h2>
 <ul>
 <li><a href="/2026/06/16/zhihu-2050232723357414314/">评分规则怎样写得更具体：Rubrics 论文阅读</a></li>

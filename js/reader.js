@@ -104,6 +104,21 @@
     const paint = ()=>{bookmark.textContent = entry.saved ? '★ 已收藏' : '☆ 收藏';};
     paint(); save();
     bookmark.onclick = ()=>{entry.saved=!entry.saved;records[path]=entry;paint();save();};
+    // Keep controls outside the horizontal scroller, and copy the original TeX, not its visual spans.
+    for (const eq of body.querySelectorAll('eqn')) {
+      const source = eq.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim();
+      if (!source) continue;
+      const block = document.createElement('div');
+      block.className = 'formula-block';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy-math';
+      button.textContent = '复制 LaTeX';
+      button.setAttribute('aria-live', 'polite');
+      button.onclick = () => copy(button, source);
+      eq.before(block);
+      block.append(button,eq);
+    }
     body.querySelectorAll('pre').forEach(pre=>{
       const button=document.createElement('button');
       button.className='copy-code';

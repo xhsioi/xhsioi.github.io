@@ -127,6 +127,30 @@ function bindCover() {
   const stage = document.querySelector('.stage, .section-banner, .post-header');
   const layer = stage?.querySelector('.portrait, .panel-art');
   if (!layer) return;
+  const picker = stage.querySelector('.panel-picker');
+  if (picker) {
+    const select = picker.querySelector('select');
+    const button = picker.querySelector('button');
+    const image = layer.querySelector('img');
+    const storageKey = 'notebook.panel:' + location.pathname;
+    function show(id) {
+      if (![...select.options].some(o => o.value === id)) return;
+      select.value = id;
+      image.src = new URL(id + '.webp', image.src).href;
+      layer.className = 'panel-art panel-' + id;
+    }
+    try { show(localStorage.getItem(storageKey)); } catch {}
+    select.onchange = () => {
+      show(select.value);
+      try { localStorage.setItem(storageKey, select.value); } catch {}
+    };
+    button.onclick = () => {
+      const n = select.options.length;
+      select.selectedIndex = (select.selectedIndex + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      select.onchange();
+    };
+    picker.hidden = false;
+  }
   stage.addEventListener('pointermove', event => {
     if (!motion.matches || event.pointerType === 'touch') return;
     const rect = stage.getBoundingClientRect();

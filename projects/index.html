@@ -4,22 +4,22 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
   
-  <meta name="description" content="论文多智能体问答系统：从问题拆解到正文和表格检索，再到可以回放的证据链。">
+  <meta name="description" content="最近在教模型读论文、查报告。往前翻，还有我给机器人调转弯速度的比赛记录。">
   <title>项目档案 · xhsioi / notebook</title>
   
   <link rel="canonical" href="https://xhsioi.github.io/projects/">
   <link rel="alternate" type="application/atom+xml" title="XHSIOI · 订阅" href="/atom.xml">
   
   <meta property="og:title" content="项目档案 · xhsioi / notebook">
-  <meta property="og:description" content="论文多智能体问答系统：从问题拆解到正文和表格检索，再到可以回放的证据链。">
+  <meta property="og:description" content="最近在教模型读论文、查报告。往前翻，还有我给机器人调转弯速度的比赛记录。">
   <meta property="og:url" content="https://xhsioi.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://xhsioi.github.io/medias/morgana/cover.webp">
   
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/notebook.css?v=ink21">
+  <link rel="stylesheet" href="/css/notebook.css?v=ink22">
   <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <script src="/js/notebook.js?v=ink20" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink21" defer></script><script src="/js/cursor.js?v=ink21" defer></script>
+  <script src="/js/notebook.js?v=ink22" defer></script><script src="/js/companion.js?v=ink20" defer></script><script src="/js/reader.js?v=ink22" defer></script><script src="/js/cursor.js?v=ink22" defer></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
@@ -48,31 +48,58 @@
   <main id="main"><section class="listing dossier">
   <header class="section-banner">
   
-<div class="panel-art panel-flash" aria-hidden="true">
-  <img src="/medias/panels/flash.webp" width="1100" height="600" alt="" fetchpriority="high">
+<div class="panel-art panel-joker" aria-hidden="true">
+  <img src="/medias/panels/joker.webp" width="1100" height="600" alt="" fetchpriority="high">
 </div>
+
 
   <div class="banner-copy">
     <p class="eyebrow">03 / CASE FILE</p>
     <h1>项目档案</h1>
-    <p>2027 届 · 大模型算法（Agent / 搜广推）</p>
+    <p>最近在教模型读论文、查报告。往前翻，还有我给机器人调转弯速度的比赛记录。</p>
   </div>
 </header>
 
-  <div class="section-head"><h2>论文多智能体问答 <i>CASE 01</i></h2></div>
-  <p class="case-intro">一篇论文里，实验设置可能写在正文，结果却藏在表格中。系统给出结论后，怎样查清它究竟依据了哪段话、哪一行数据？</p>
-  <p>我把问答过程拆成三个能分别回放的阶段。出现错误时，可以沿着中间结果检查是问题拆解、检索，还是汇总出了偏差。</p>
-  <ol class="evidence">
-    <li><b>01 / PLAN</b><h3>拆解问题</h3><p>把复杂问题拆成可分别检索的子问题，明确需要找到的条件和结果。</p></li>
-    <li><b>02 / RETRIEVE</b><h3>检索正文与表格</h3><p>分别查找文字依据和表格数据，保留各自的来源。</p></li>
-    <li><b>03 / TRACE</b><h3>汇总与回放</h3><p>把证据汇入回答。回看每个阶段的结果，定位缺失或不匹配的证据。</p></li>
-  </ol>
-  <section class="route"><h3>相关论文阅读 / 非项目实现</h3><ol class="route-links"><li>
-  <a href="/2025/12/24/zhihu-1987206223586682703/" ><b>01</b> <span>Tabular Data Understanding with LLMs: A Survey of Recent Advances and Challenge</span></a>
-</li><li>
-  <a href="/2025/12/30/zhihu-1989373584032945972/" ><b>02</b> <span>TableMind：让智能体读表</span></a>
-</li></ol>
-</section>
+  <nav class="case-index" aria-label="按项目跳转">
+    <a href="#papers">01 论文问答</a><a href="#reports">02 报告抽取</a><a href="#cail">03 司法考试</a><a href="#finance">04 财务问答</a><a href="#robot">05 机器人调度</a>
+  </nav>
+  <article class="project-story" id="papers">
+    <div class="section-head"><h2>让模型查论文里的表格 <i>CASE 01</i></h2></div>
+    <p class="project-meta">毕业设计 · 项目负责人</p>
+    <p>读论文时，碰到同一个模型有好几行结果，我得翻回去看表头。有时两行之间的差别只是训练时多用了一份数据。模型要是抄对了数字，却漏掉这个条件，最后写出来的结论就不可信了。</p>
+    <p>我的毕设做了一套论文问答系统。我把查正文和读表格的过程分开记录，再把两边找到的依据交给模型写报告。为了知道它到底在哪一步读错了，我做了一套人工评测集，也给每次问答留了回放。</p>
+    <ol class="evidence">
+      <li><b>01 / PLAN</b><h3>先把问题拆开</h3><p>要比哪两个模型？用的是哪个数据集、哪一项指标？</p></li>
+      <li><b>02 / READ</b><h3>对着表头查数</h3><p>从正文找实验设置，再核对表格里的行、列和数值。</p></li>
+      <li><b>03 / REPLAY</b><h3>回头查错</h3><p>没找到表、读串了行，还是写报告时漏了条件？逐步回看就能区分。</p></li>
+    </ol>
+    <a class="text-link" href="/2025/12/30/zhihu-1989373584032945972/">读书笔记：TableMind 怎么用代码读表格 ↗</a>
+  </article>
+  <article class="project-story" id="reports">
+    <div class="section-head"><h2>从长报告里找数据 <i>CASE 02</i></h2></div>
+    <p class="project-meta">省级项目 · 项目负责人 · 已通过验收</p>
+    <p>这次要从一批油田报告里提取信息。跟毕设里读论文不同，这里要把结果填进固定的字段。两处资料说法不一致时，系统得知道该回到哪里核对。</p>
+    <p>我把每一步读到的内容、用过的工具和判断结果都记下来。遇到冲突，可以退回上一步重新查；查到次数上限还缺依据，就不填这个字段。训练时，我把认版面和理解内容分开做，再让模型一起练这两件事。</p>
+  </article>
+  <article class="project-story" id="cail">
+    <div class="section-head"><h2>给法考主观题找依据 <i>CASE 03</i></h2></div>
+    <p class="project-meta">CAIL 2024 · 队长 · 司法考试主观题赛道三等奖</p>
+    <p>做这道赛题时，有一类错答特别容易看漏：模型能引用一条真的法条，但这条法条用不到题目里的情形上。</p>
+    <p>我们用 LightRAG 把法条、判例里的实体和关系连起来，和文本检索的结果一起排序。看错题时，我会先翻检索记录：该找的条文有没有进候选？是排序把它挤下去了，还是模型拿到了原文却用错了？</p>
+  </article>
+  <article class="project-story" id="finance">
+    <div class="section-head"><h2>模型查公式，计算器算数 <i>CASE 04</i></h2></div>
+    <p class="project-meta">财务问答 · 项目成员 · 相关发明专利已授权</p>
+    <p>比如有人问某个财务指标，数据库里可能只有计算它所需的几项原始数据。模型得先查公式，弄清楚还缺哪些数，才能写查询。</p>
+    <p>我参与了 Baichuan2-Chat-13B 的工具调用微调。我们用 ReAct 把公式检索、数据库查询和计算器串起来。碰上嵌套公式，先把子式逐个算完，再把结果代回去。</p>
+  </article>
+  <article class="project-story" id="robot">
+    <div class="section-head"><h2>机器人拐弯，先停一下 <i>CASE 05</i></h2></div>
+    <p class="project-meta">2023 华为软件精英挑战赛 · 普朗克计划</p>
+    <p>这份代码里，机器人空着手时要找有货的工作台，拿到货又得找缺这种原料的下家。几台车同时跑，还要避免它们都盯上同一个工作台。</p>
+    <p>复赛加了墙，我花了不少时间调 PID，试着让车一边走一边转。结果在当时的判题器里，最管用的办法反而很朴素：做完一次操作，先把线速度降到零，转好方向再走。</p>
+    <div class="case-links"><a class="ink-btn" href="https://github.com/xhsioi/huawei_robot">GitHub 源码 ↗</a><a class="ink-btn" href="/2023/04/15/hua-wei-ruan-jian-jing-ying-tiao-zhan-sai-pu-lang-ke-ji-hua/">当年的比赛复盘 ↗</a></div>
+  </article>
   <div class="case-links"><a class="ink-btn" href="/about/#experience">实习经历 ↗</a><a class="ink-btn" href="mailto:xhsioi@foxmail.com">发邮件 ↗</a><button class="ink-btn" data-email="xhsioi@foxmail.com">复制邮箱</button></div>
 </section>
 </main>

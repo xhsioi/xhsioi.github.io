@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388" role="img" aria-label="DeepSeek-V3.2 同层双路径架构：左侧主注意力 MLA 与右侧 Lightning Indexer">
+  <rect width="100%" height="100%" fill="white"/>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1B18" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E2A2B" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B4C7E" />
+    </marker>
+  </defs>
+
+  <!-- Left Container: MLA -->
+  <rect x="18" y="82" width="248" height="292" rx="2" fill="#FAF9F6" stroke="#2B4C7E" stroke-width="1.2" stroke-dasharray="5 3" />
+  <text x="30" y="102" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A63">主注意力（MLA）</text>
+
+  <!-- Right Container: Lightning Indexer -->
+  <rect x="302" y="82" width="400" height="292" rx="2" fill="#FAF9F6" stroke="#9E2A2B" stroke-width="1.2" stroke-dasharray="5 3" />
+  <text x="314" y="102" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#831F20">Lightning Indexer（索引器）</text>
+
+  <!-- Top Input Box -->
+  <rect x="210" y="12" width="300" height="40" rx="2" fill="#FFFFFF" stroke="#1C1B18" stroke-width="1.5" />
+  <text x="360" y="37" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#1C1B18">当前层输入（当前 token 与全部历史序列）</text>
+
+  <!-- Splitter Orthogonal Lines (routed clear of container titles) -->
+  <path d="M 360 52 L 360 66" stroke="#1C1B18" stroke-width="1.4" fill="none" />
+  <path d="M 200 66 L 603 66" stroke="#1C1B18" stroke-width="1.4" fill="none" />
+  <!-- Left branch to MLA L1 -->
+  <path d="M 200 66 L 200 122" stroke="#2B4C7E" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)" />
+  <!-- Right branch into Indexer R1a & R1b -->
+  <path d="M 603 66 L 603 122" stroke="#9E2A2B" stroke-width="1.4" fill="none" marker-end="url(#arr-red)" />
+  <path d="M 603 113 L 408 113 L 408 122" stroke="#9E2A2B" stroke-width="1.4" fill="none" marker-end="url(#arr-red)" />
+
+  <!-- MLA Box 1 -->
+  <rect x="34" y="124" width="216" height="54" rx="2" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.4" />
+  <text x="142" y="147" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1C1B18">主注意力 Q 与 KV 缓存</text>
+  <text x="142" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">完整历史 KV（如 1M 长度）</text>
+
+  <!-- MLA vertical line L1 -> L2 -->
+  <path d="M 142 178 L 142 290" stroke="#2B4C7E" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)" />
+  <rect x="52" y="218" width="180" height="26" fill="#FAF9F6" />
+  <text x="142" y="236" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">按右侧编号稀疏读取 1/512</text>
+
+  <!-- MLA Box 2 -->
+  <rect x="34" y="292" width="216" height="62" rx="2" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.6" />
+  <text x="142" y="317" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A63">稀疏读取 2048 个 KV</text>
+  <text x="142" y="339" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">独立重算注意力权重并输出</text>
+
+  <!-- Indexer Box R1a: Multi-head Q & w -->
+  <rect x="316" y="124" width="184" height="54" rx="2" fill="#FFFFFF" stroke="#9E2A2B" stroke-width="1.4" />
+  <text x="408" y="147" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1C1B18"><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="14.5">H</tspan> 个查询 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="14.5">q</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="10.5" dy="3">h</tspan><tspan dy="-3"> 与权重 </tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="14.5">w</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="10.5" dy="3">h</tspan></text>
+  <text x="408" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E"><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="13.5">w</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="9.5" dy="2.5">h</tspan><tspan dy="-2.5"> 为标量，可正可负</tspan></text>
+
+  <!-- Indexer Box R1b: Shared Key -->
+  <rect x="518" y="124" width="170" height="54" rx="2" fill="#FFFFFF" stroke="#9E2A2B" stroke-width="1.4" />
+  <text x="603" y="147" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1C1B18">单头共享索引键 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="14.5">k</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="10.5" dy="3">i</tspan></text>
+  <text x="603" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">所有索引头共用同一 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="13.5">k</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="9.5" dy="2.5">i</tspan></text>
+
+  <!-- Arrows R1a/R1b -> R2 -->
+  <path d="M 408 178 L 408 202" stroke="#9E2A2B" stroke-width="1.4" fill="none" marker-end="url(#arr-red)" />
+  <path d="M 603 178 L 603 202" stroke="#9E2A2B" stroke-width="1.4" fill="none" marker-end="url(#arr-red)" />
+
+  <!-- Indexer Box R2: Scoring formula -->
+  <rect x="316" y="204" width="372" height="62" rx="2" fill="#FFFFFF" stroke="#1C1B18" stroke-width="1.5" />
+  <text x="502" y="230" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-size="16" fill="#1C1B18"><tspan font-style="italic">s</tspan><tspan font-style="italic" font-size="11" dy="3.5">i</tspan><tspan dy="-3.5"> = ∑</tspan><tspan font-style="italic" font-size="10.5" dy="4">h</tspan><tspan font-size="10.5">=1..</tspan><tspan font-style="italic" font-size="10.5">H</tspan><tspan dy="-4"> </tspan><tspan font-style="italic">w</tspan><tspan font-style="italic" font-size="11" dy="3.5">h</tspan><tspan dy="-3.5"> · max(</tspan><tspan font-style="italic">q</tspan><tspan font-style="italic" font-size="10.5" dy="3.5">h</tspan><tspan font-size="10" dy="-8.5">⊤</tspan><tspan dy="5"> </tspan><tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="11" dy="3.5">i</tspan><tspan dy="-3.5">, 0)</tspan></text>
+  <text x="502" y="253" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">先做多头点积与 ReLU，再在 ReLU 外乘 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="13.5">w</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="9.5" dy="2.5">h</tspan><tspan dy="-2.5"> 求和</tspan></text>
+
+  <!-- Arrow R2 -> R3 -->
+  <path d="M 502 266 L 502 290" stroke="#9E2A2B" stroke-width="1.4" fill="none" marker-end="url(#arr-red)" />
+
+  <!-- Indexer Box R3: Top-K -->
+  <rect x="364" y="292" width="276" height="62" rx="2" fill="#FFFFFF" stroke="#9E2A2B" stroke-width="1.6" />
+  <text x="502" y="317" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#831F20">Top-K 选择（K = 2048）</text>
+  <text x="502" y="339" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#57534E">筛选全部可见位置，仅输出位置编号</text>
+
+  <!-- Cross-column horizontal arrow R3 -> L2 -->
+  <path d="M 364 323 L 252 323" stroke="#9E2A2B" stroke-width="1.8" fill="none" marker-end="url(#arr-red)" />
+  <rect x="268" y="296" width="82" height="20" fill="#FFFFFF" />
+  <text x="309" y="311" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#831F20">位置编号</text>
+</svg>

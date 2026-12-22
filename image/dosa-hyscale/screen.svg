@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" role="img" aria-labelledby="title desc">
+  <title id="title">同一个 D，为什么会漏选？</title>
+  <desc id="desc">示例只画三个非种子 key。D 的原分是 9，DoSA 上界为 9.28，高于种子门槛 4。DoSA++ 的预测为 2，低于粗筛门槛 3，因此没有进入精排。</desc>
+  <style>
+    text {font: 22px 'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif; fill:#232a39}
+    .bold {font-weight:700} .muted {fill:#5c6675} .exact {fill:#006c64} .approx {fill:#a43541}
+    .guide {fill:none; stroke:#d6dbe2;stroke-width:2} .threshold {stroke-width:2.5;stroke-dasharray:6 5}
+  </style>
+  <rect width="760" height="520" rx="16" fill="#f7f8f9"/>
+  <g transform="translate(30 37)">
+    <circle r="7" cx="9" cy="-7" fill="#232a39"/><text x="28">原分</text>
+    <path d="M142 -16l9 9-9 9-9-9z" fill="#006c64"/><text x="162">DoSA 上界</text>
+    <rect x="345" y="-15" width="16" height="16" fill="#a43541"/><text x="374">DoSA++ 预测分</text>
+    <text x="700" text-anchor="end" class="muted">示例 · K = 2</text>
+  </g>
+  <!-- x = 88 + score * 44. Labels at right show the result of screening, not final rank. -->
+  <g id="tracks">
+    <rect x="20" y="147" width="720" height="50" rx="7" fill="#e9edf1"/>
+    <path d="M88 116H616M88 172H616M88 228H616" class="guide"/>
+    <g class="bold" text-anchor="middle"><text x="47" y="123">C</text><text x="47" y="179" class="bold">D</text><text x="47" y="235">E</text></g>
+    <g text-anchor="middle"><text class="muted" x="88" y="267">0</text><text class="muted" x="176" y="267">2</text><text class="muted" x="264" y="267">4</text><text class="muted" x="352" y="267">6</text><text class="muted" x="440" y="267">8</text><text class="muted" x="528" y="267">10</text><text class="muted" x="616" y="267">12</text></g>
+    <g fill="#232a39"><circle cx="176" cy="116" r="7"/><circle cx="484" cy="172" r="5"/><circle cx="220" cy="228" r="7"/></g>
+  </g>
+  <path d="M264 93V241" stroke="#006c64" class="threshold"/>
+  <text x="264" y="82" text-anchor="middle" class="exact bold">种子门槛 4</text>
+  <path d="M194.23 108l8 8-8 8-8-8zM496.33 165l7 7-7 7-7-7zM440 220l8 8-8 8-8-8z" fill="#006c64"/>
+  <text x="522" y="180" class="exact bold">9.28</text>
+  <text x="659" y="124" class="muted">跳过</text><text x="659" y="180" class="exact bold">精算</text><text x="659" y="236" class="exact">精算</text>
+  <use href="#tracks" y="232"/>
+  <path d="M220 325V473" stroke="#a43541" class="threshold"/>
+  <text x="220" y="314" text-anchor="middle" class="approx bold">预测门槛 3</text>
+  <g stroke="#a43541" stroke-width="3" stroke-dasharray="3 4"><path d="M139 348H167M187 404H475"/></g>
+  <g fill="#a43541"><rect x="124" y="340" width="16" height="16"/><rect x="168" y="396" width="16" height="16"/><rect x="209" y="449" width="22" height="22" fill="none" stroke="#a43541" stroke-width="3"/></g>
+  <text x="148" y="412" class="approx bold">2</text><text x="501" y="412" class="bold">9</text>
+  <text x="659" y="356" class="muted">跳过</text><text x="659" y="412" class="approx bold">漏选</text><text x="659" y="468">精算</text>
+</svg>
+
+

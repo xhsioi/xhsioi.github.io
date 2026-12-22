@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img" aria-label="HyScale 单层注意力耗时逐步下降与端到端提速对照图">
+  <style>
+    @media (hover:hover) {
+      svg:hover :is(.bar-group,.pt-group) { opacity: .55; }
+      svg:hover :is(.bar-group,.pt-group):hover { opacity: 1; }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#1C1B18">1M 上下文单层注意力相对耗时（128 张 H20，Megatron-LM = 100）</text>
+
+  <g class="bar-group">
+    <title>Megatron-LM 基线: 100</title>
+    <text x="16" y="66" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">Megatron-LM 基线</text>
+    <rect x="215" y="50" width="380" height="24" fill="#D6D3CD" />
+    <text x="603" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">100</text>
+  </g>
+  <g class="bar-group">
+    <title>换上 FlashTopK（含 DoSA 剪枝与自适应切换）: 63（降 37%）</title>
+    <text x="16" y="110" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">+ FlashTopK 算子</text>
+    <rect x="215" y="94" width="239" height="24" fill="#6F8CB6" />
+    <text x="462" y="111" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">63（−37）</text>
+  </g>
+  <g class="bar-group">
+    <title>加上 Index Replay（省掉重计算里的第二次 Top-K）: 45（再降 18）</title>
+    <text x="16" y="154" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">+ 索引回放 Replay</text>
+    <rect x="215" y="138" width="171" height="24" fill="#46699B" />
+    <text x="394" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">45（−18）</text>
+  </g>
+  <g class="bar-group">
+    <title>加上通信重叠与稀疏算子优化: 34（总共省掉 66% 单层耗时）</title>
+    <text x="16" y="198" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A63">+ 通信重叠与稀疏算子</text>
+    <rect x="215" y="182" width="129" height="24" fill="#2B4C7E" />
+    <text x="352" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#1E3A63">34（总共 −66%）</text>
+  </g>
+
+  <line x1="16" y1="228" x2="684" y2="228" stroke="#DDDAD1" stroke-width="1" />
+  <text x="16" y="250" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#1C1B18">GLM-5.1 整模型单步训练加速（512 张 H20，BF16，全局 4M token）</text>
+  <line x1="345" y1="270" x2="345" y2="342" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="345" y="270" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#57534E">1.00×</text>
+
+  <g class="bar-group">
+    <title>256K 上下文相对 Megatron-LM 提速 1.23 倍</title>
+    <text x="16" y="294" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">256K 上下文</text>
+    <rect x="215" y="278" width="160" height="22" fill="#A8A29E" />
+    <text x="383" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">1.23×</text>
+  </g>
+  <g class="bar-group">
+    <title>1M 上下文相对 Megatron-LM 提速 2.07 倍</title>
+    <text x="16" y="330" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#831F20">1M 上下文</text>
+    <rect x="215" y="314" width="269" height="22" fill="#9E2A2B" />
+    <text x="492" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#831F20">2.07×</text>
+  </g>
+</svg>

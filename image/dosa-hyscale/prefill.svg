@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" role="img" aria-label="索引器时间占比与 DoSA 耗时拆解柱状图">
+  <style>
+    @media (hover:hover) {
+      svg:hover :is(.bar-group,.pt-group) { opacity: .55; }
+      svg:hover :is(.bar-group,.pt-group):hover { opacity: 1; }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#1C1B18">索引器占预填充 GPU 时间比例</text>
+  <g class="bar-group">
+    <title>GLM-5.2 (128K, 32头): 索引器占 23.6%</title>
+    <text x="16" y="64" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">GLM-5.2 · 128K</text>
+    <rect x="165" y="48" width="104" height="22" fill="#A8A29E" />
+    <text x="277" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="500" fill="#1C1B18">23.6%</text>
+  </g>
+  <g class="bar-group">
+    <title>GLM-5.2 (约 1M, 32头): 索引器占 73.0%</title>
+    <text x="16" y="106" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">GLM-5.2 · 1M</text>
+    <rect x="165" y="90" width="321" height="22" fill="#2B4C7E" />
+    <text x="494" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#1E3A63">73.0%</text>
+  </g>
+  <g class="bar-group">
+    <title>DeepSeek-V3.2 (约 1M, 64头): 索引器占 90.8%</title>
+    <text x="16" y="148" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">DeepSeek-V3.2 · 1M</text>
+    <rect x="165" y="132" width="400" height="22" fill="#9E2A2B" />
+    <text x="573" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#831F20">90.8%</text>
+  </g>
+
+  <line x1="16" y1="184" x2="684" y2="184" stroke="#DDDAD1" stroke-width="1" />
+
+  <text x="16" y="212" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#1C1B18">DoSA 检索耗时拆解（GLM-5.2，16K 查询 × 896K 键，基线 = 100）</text>
+
+  <g class="bar-group">
+    <title>Base（无剪枝、全量写回）: 相对耗时 100.0</title>
+    <text x="16" y="250" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">Base（全算全写）</text>
+    <rect x="210" y="234" width="380" height="22" fill="#D6D3CD" />
+    <text x="598" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">100.0</text>
+  </g>
+  <g class="bar-group">
+    <title>Full（仅稀疏写回，无上界剪枝）: 相对耗时 76.6</title>
+    <text x="16" y="288" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">仅稀疏写回（Full）</text>
+    <rect x="210" y="272" width="291" height="22" fill="#A8A29E" />
+    <text x="509" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">76.6</text>
+  </g>
+  <g class="bar-group">
+    <title>Dense（仅上界剪枝，无稀疏写回）: 相对耗时 62.6</title>
+    <text x="16" y="326" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#33312C">仅上界剪枝（Dense）</text>
+    <rect x="210" y="310" width="238" height="22" fill="#5A79A5" />
+    <text x="456" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#1C1B18">62.6</text>
+  </g>
+  <g class="bar-group">
+    <title>DoSA（上界剪枝 + 稀疏写回）: 相对耗时 52.7，比仅稀疏写回再省约 31%</title>
+    <text x="16" y="364" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A63">DoSA（剪枝+稀疏写回）</text>
+    <rect x="210" y="348" width="200" height="22" fill="#2B4C7E" />
+    <text x="418" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#1E3A63">52.7（再省 31%）</text>
+  </g>
+</svg>
